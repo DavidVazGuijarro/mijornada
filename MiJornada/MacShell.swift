@@ -45,7 +45,7 @@ extension View {
 }
 
 enum AppSection: String, CaseIterable, Identifiable {
-    case today, calendar, report, calculators, settings
+    case today, calendar, report, calculators, settings, help
 
     var id: String { rawValue }
 
@@ -56,6 +56,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .report: return "Informe"
         case .calculators: return "Calculadoras"
         case .settings: return "Ajustes"
+        case .help: return "Ayuda"
         }
     }
 
@@ -66,6 +67,7 @@ enum AppSection: String, CaseIterable, Identifiable {
         case .report: return "doc.text"
         case .calculators: return "function"
         case .settings: return "gearshape"
+        case .help: return "questionmark.circle"
         }
     }
 }
@@ -91,6 +93,7 @@ struct MacRootView: View {
             case .report: ReportView()
             case .calculators: CalculatorsView()
             case .settings: SettingsView()
+            case .help: NavigationStack { HelpView() }
             }
         }
         .onReceive(NotificationCenter.default.publisher(for: .mjSection)) { note in

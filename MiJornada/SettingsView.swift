@@ -55,6 +55,21 @@ struct SettingsView: View {
                     }
                 }
 
+                if show(.general) {
+                    Section {
+                        NavigationLink {
+                            HelpView()
+                        } label: {
+                            Label("Ayuda", systemImage: "questionmark.circle")
+                        }
+                        NavigationLink {
+                            AboutView()
+                        } label: {
+                            Label("Acerca de Mi Jornada", systemImage: "info.circle")
+                        }
+                    }
+                }
+
                 Group {
                 if show(.shift) {
                 Section {
