@@ -5,12 +5,18 @@ import SwiftData
 /// Identificadores de categorías y acciones de las notificaciones.
 enum NotificationKind {
     static let askOut = "ASK_OUT"      // "¿Has acabado?" (salida de la ubicación o fin del turno)
+    static let askOutBase = "ASK_OUT_BASE"   // vuelta a base pasada la hora de fin
+    static let askIn = "ASK_IN"              // "¿Empiezas la jornada?" a la hora de inicio del turno
+    static let lateOut = "LATE_OUT"          // salida de base más tarde de lo previsto
     static let autoIn = "AUTO_IN"      // "Entrada fichada" (con opción de deshacer)
 
     static let actionFinished = "FINISHED"
     static let actionStillWorking = "STILL_WORKING"
     static let actionUndo = "UNDO"
     static let actionIncident = "INCIDENT"
+    static let actionFinishedNow = "FINISHED_NOW"
+    static let actionStart = "START"
+    static let actionReason = "REASON"
 }
 
 /// Atiende las notificaciones y sus botones, incluso con la app cerrada.
@@ -33,7 +39,21 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
             textInputPlaceholder: L("¿Qué ha pasado?")
         )
 
+        let finishedNow = UNNotificationAction(identifier: NotificationKind.actionFinishedNow, title: L("Acabo ahora"), options: [])
+        let finishedArrival = UNNotificationAction(identifier: NotificationKind.actionFinished, title: L("Acabé al llegar"), options: [])
+        let start = UNNotificationAction(identifier: NotificationKind.actionStart, title: L("Fichar entrada"), options: [])
+        let reason = UNTextInputNotificationAction(
+            identifier: NotificationKind.actionReason,
+            title: L("Indicar motivo"),
+            options: [],
+            textInputButtonTitle: L("Guardar"),
+            textInputPlaceholder: L("Motivo")
+        )
+
         center.setNotificationCategories([
+            UNNotificationCategory(identifier: NotificationKind.askOutBase, actions: [finishedNow, finishedArrival, still, incident], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: NotificationKind.askIn, actions: [start], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: NotificationKind.lateOut, actions: [reason], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askOut, actions: [finished, still, incident], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.autoIn, actions: [undo], intentIdentifiers: [], options: [])
         ])
@@ -55,6 +75,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
         let info = response.notification.request.content.userInfo
         let time = (info["time"] as? Double).map { Date(timeIntervalSince1970: $0) } ?? Date()
         let typed = (response as? UNTextInputNotificationResponse)?.userText
+        let eventID = (info["eventID"] as? String).flatMap { UUID(uuidString: $0) }
         let entryID = (info["entryID"] as? String).flatMap { UUID(uuidString: $0) }
 
         await MainActor.run {
@@ -63,6 +84,19 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
             case NotificationKind.actionFinished:
                 // La salida se registra a la hora real del aviso, no a la de pulsar el botón.
                 ClockService.clockOut(context, at: min(time, Date()))
+            case NotificationKind.actionFinishedNow:
+                ClockService.clockOut(context, at: Date())
+            case NotificationKind.actionStart:
+                ClockService.clockIn(context, at: min(time, Date()))
+            case NotificationKind.actionReason:
+                let text = (typed ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                if !text.isEmpty, let eventID {
+                    let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.id == eventID })
+                    if let event = try? context.fetch(descriptor).first {
+                        event.note = text
+                        try? context.save()
+                    }
+                }
             case NotificationKind.actionUndo:
                 if let entryID { ClockService.deleteEntry(id: entryID, in: context) }
             case NotificationKind.actionIncident:

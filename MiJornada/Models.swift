@@ -49,11 +49,14 @@ final class BaseEvent {
     var time: Date = Date()
     /// `true` = sale de la base; `false` = vuelve a ella.
     var leaving: Bool = true
+    /// Motivo si, por ejemplo, saliste más tarde de lo previsto.
+    var note: String = ""
 
-    init(time: Date = Date(), leaving: Bool = true) {
+    init(time: Date = Date(), leaving: Bool = true, note: String = "") {
         self.id = UUID()
         self.time = time
         self.leaving = leaving
+        self.note = note
     }
 }
 

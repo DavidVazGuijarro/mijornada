@@ -1,5 +1,6 @@
 import Foundation
 import SwiftData
+import UserNotifications
 
 /// Contenedor de datos compartido: lo usan la app, los atajos, las notificaciones y la ubicación
 /// (que pueden despertar la app en segundo plano sin pasar por ninguna pantalla).
@@ -40,9 +41,18 @@ enum ClockService {
     }
 
     /// Anota una salida de base o una vuelta a ella.
-    static func logBaseEvent(_ context: ModelContext, leaving: Bool, at date: Date = Date()) {
-        context.insert(BaseEvent(time: date, leaving: leaving))
+    @discardableResult
+    static func logBaseEvent(_ context: ModelContext, leaving: Bool, at date: Date = Date()) -> BaseEvent {
+        let event = BaseEvent(time: date, leaving: leaving)
+        context.insert(event)
         try? context.save()
+        return event
+    }
+
+    /// ¿Hay ya alguna salida de base anotada desde `date`?
+    static func hasDeparture(since date: Date, in context: ModelContext) -> Bool {
+        let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.leaving && $0.time >= date })
+        return ((try? context.fetchCount(descriptor)) ?? 0) > 0
     }
 
     /// Hora prevista de fin para un turno que empezó en `start` (siguiente hora de fin de turno).
@@ -58,6 +68,7 @@ enum ClockService {
     @discardableResult
     static func clockIn(_ context: ModelContext, at date: Date = Date()) -> TimeEntry? {
         guard openEntries(context).isEmpty else { return nil }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["ask-start"])
         let entry = TimeEntry(start: date)
         context.insert(entry)
         try? context.save()

@@ -216,6 +216,11 @@ private struct TodayContent: View {
                             .foregroundStyle(.secondary)
                     }
                     .font(.callout)
+                    if !event.note.isEmpty {
+                        Text(event.note)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
