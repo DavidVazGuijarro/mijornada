@@ -134,16 +134,16 @@ private struct TodayContent: View {
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Hoy")
-            .sheet(item: $editing) { selection in
+            .mjSheet(item: $editing) { selection in
                 DayDetailView(day: selection.date)
             }
-            .sheet(isPresented: $showIncidentComposer) {
+            .mjSheet(isPresented: $showIncidentComposer) {
                 IncidentComposer()
             }
-            .sheet(item: $earlyStart) { early in
+            .mjSheet(item: $earlyStart) { early in
                 EarlyStartSheet(early: early)
             }
-            .sheet(item: $target) { item in
+            .mjSheet(item: $target) { item in
                 RecordEditorSheet(target: item)
             }
             .onAppear { PlaceEvents.reconcileStart(context) }

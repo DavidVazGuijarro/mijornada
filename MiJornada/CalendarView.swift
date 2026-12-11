@@ -112,10 +112,10 @@ struct CalendarView: View {
                         }
                     }
                 }
-                .sheet(item: $selection) { item in
+                .mjSheet(item: $selection) { item in
                     DayDetailView(day: item.date)
                 }
-                .sheet(isPresented: $showPaywall) {
+                .mjSheet(isPresented: $showPaywall) {
                     PaywallView()
                 }
                 .onReceive(NotificationCenter.default.publisher(for: .mjMove)) { note in

@@ -203,10 +203,10 @@ struct DayDetailView: View {
                 }
             }
             .onDisappear { if embedded { save() } }
-            .sheet(item: $tripSelection) { trip in
+            .mjSheet(item: $tripSelection) { trip in
                 TripDetailView(trip: trip)
             }
-            .sheet(item: $target) { item in
+            .mjSheet(item: $target) { item in
                 RecordEditorSheet(target: item)
             }
         }

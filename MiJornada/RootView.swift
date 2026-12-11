@@ -6,7 +6,7 @@ struct RootView: View {
 
     var body: some View {
         shell
-        .sheet(isPresented: $showSetup) {
+        .mjSheet(isPresented: $showSetup) {
             ShiftSetupView(isFirstRun: true)
         }
         .onAppear {

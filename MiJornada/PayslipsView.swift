@@ -101,10 +101,10 @@ struct PayslipsView: View {
             photoItem = nil
             readPhoto(item)
         }
-        .sheet(item: $review) { item in
+        .mjSheet(item: $review) { item in
             PayslipEditView(item: item)
         }
-        .sheet(isPresented: $showPaywall) {
+        .mjSheet(isPresented: $showPaywall) {
             PaywallView()
         }
         .alert("No se pudo leer", isPresented: Binding(
@@ -376,7 +376,7 @@ struct PayslipDetailView: View {
                 }
             }
         }
-        .sheet(item: $review) { item in
+        .mjSheet(item: $review) { item in
             PayslipEditView(item: item)
         }
     }

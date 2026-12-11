@@ -204,7 +204,7 @@ struct ReportView: View {
                 previewData = makePDF()
             }
             #endif
-            .sheet(isPresented: $showPaywall) {
+            .mjSheet(isPresented: $showPaywall) {
                 PaywallView()
             }
             .fileExporter(

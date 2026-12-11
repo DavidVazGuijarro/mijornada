@@ -43,6 +43,8 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Group {
+                if show(.shift) {
                 Section("Turno") {
                     Button {
                         showShiftSetup = true
@@ -53,7 +55,9 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                }
 
+                if show(.shift) {
                 Section("Jornada") {
                     Stepper(value: $dailyHours, in: 1...12, step: 0.5) {
                         LabeledContent("Horas por día", value: "\(dailyHours.formatted()) h")
@@ -65,7 +69,9 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                }
 
+                if show(.shift) {
                 Section("Recordatorios") {
                     Toggle("Avisar para fichar la entrada", isOn: $reminderInOn)
                     if reminderInOn {
@@ -79,7 +85,9 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                }
 
+                if show(.general) {
                 Section("Idioma") {
                     Picker("Idioma de la app", selection: $language) {
                         ForEach(AppLanguage.allCases) { option in
@@ -90,7 +98,9 @@ struct SettingsView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                }
 
+                if show(.shift) {
                 Section {
                     Toggle("Avisar si sigo con la entrada abierta al acabar el turno", isOn: $smartExit)
                 } header: {
@@ -98,9 +108,13 @@ struct SettingsView: View {
                 } footer: {
                     Text("Te pregunta si has acabado cuando pasa la hora de salida de tu turno. Si dices que sí, la salida se registra a esa hora.")
                 }
+                }
 
+                if show(.work) {
                 workTypeSection
+                }
 
+                if show(.work) {
                 #if os(iOS)
                 autoClockSection
                 #else
@@ -116,7 +130,12 @@ struct SettingsView: View {
                     Text("Dibuja tu base y la zona de trabajo en un mapa. La vigilancia automática solo funciona en el iPhone.")
                 }
                 #endif
+                }
 
+                }
+
+                Group {
+                if show(.general) {
                 Section {
                     TextField("Tu nombre", text: $reportName)
                     TextField("Empresa", text: $reportCompany)
@@ -125,7 +144,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Salen en la cabecera del PDF para que puedas firmarlo. Se guardan solo en este dispositivo.")
                 }
+                }
 
+                if show(.general) {
                 Section("Mi Jornada Pro") {
                     if pro.isPro {
                         Label("Pro activo", systemImage: "checkmark.seal")
@@ -143,7 +164,9 @@ struct SettingsView: View {
                         Task { await pro.restore() }
                     }
                 }
+                }
 
+                if show(.data) {
                 Section {
                     Button {
                         do {
@@ -170,7 +193,9 @@ struct SettingsView: View {
                 } footer: {
                     Text("Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta.")
                 }
+                }
 
+                if show(.data) {
                 Section {
                     Button("Borrar todos los datos", role: .destructive) { showWipeChoice = true }
                 } header: {
@@ -178,13 +203,17 @@ struct SettingsView: View {
                 } footer: {
                     Text("Elimina fichajes, descansos, incidencias, viajes, días marcados y nóminas de este dispositivo. Con la sincronización de iCloud de Pro, también se borran en tus otros dispositivos. Haz antes una copia de seguridad si quieres conservarlos.")
                 }
+                }
 
+                if show(.general) {
                 Section("Privacidad") {
                     Text("Tus datos se guardan en este dispositivo. No hay cuentas, anuncios ni analítica. Con Pro se sincronizan por tu iCloud, sin pasar por ningún servidor mío.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                }
 
+                if show(.data) {
                 #if DEBUG
                 Section {
                     NavigationLink {
@@ -196,15 +225,34 @@ struct SettingsView: View {
                     Text("Solo aparece en compilaciones de desarrollo.")
                 }
                 #endif
+                }
 
+                if show(.general) {
                 Section("Aviso") {
                     Text("Mi Jornada es un registro personal. Las cifras son estimaciones orientativas y no sustituyen el registro de la empresa ni el asesoramiento de un profesional.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+                }
+
+                }
             }
             .formStyle(.grouped)
+            .macReadable()
             .navigationTitle("Ajustes")
+            #if os(macOS)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Picker("Sección", selection: $tab) {
+                        ForEach(SettingsTab.allCases) { item in
+                            Text(item.title).tag(item)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    .frame(width: 340)
+                }
+            }
+            #endif
             .confirmationDialog("¿Qué quieres borrar?", isPresented: $showWipeChoice, titleVisibility: .visible) {
                 Button("Borrar los registros", role: .destructive) {
                     wipeSettings = false
@@ -227,10 +275,10 @@ struct SettingsView: View {
             } message: {
                 Text("Esta acción no se puede deshacer.")
             }
-            .sheet(isPresented: $showPaywall) {
+            .mjSheet(isPresented: $showPaywall) {
                 PaywallView()
             }
-            .sheet(isPresented: $showShiftSetup) {
+            .mjSheet(isPresented: $showShiftSetup) {
                 ShiftSetupView()
             }
             .onChange(of: language) {
@@ -281,6 +329,30 @@ struct SettingsView: View {
                 Text(pro.errorMessage ?? "")
             }
         }
+    }
+
+    private enum SettingsTab: String, CaseIterable, Identifiable {
+        case general, shift, work, data
+        var id: String { rawValue }
+        var title: LocalizedStringKey {
+            switch self {
+            case .general: return "General"
+            case .shift: return "Jornada"
+            case .work: return "Trabajo"
+            case .data: return "Datos"
+            }
+        }
+    }
+
+    @State private var tab: SettingsTab = .general
+
+    /// En el Mac los ajustes se reparten en pestañas; en iPhone y iPad salen todos seguidos.
+    private func show(_ target: SettingsTab) -> Bool {
+        #if os(macOS)
+        return tab == target
+        #else
+        return true
+        #endif
     }
 
     private func weekdayName(_ weekday: Int) -> String {

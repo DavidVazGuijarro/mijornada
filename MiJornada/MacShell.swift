@@ -14,6 +14,36 @@ extension Notification.Name {
     static let mjSection = Notification.Name("mjSection")
 }
 
+extension View {
+    /// Hojas con un tamaño decente en el Mac (en iPhone y iPad no cambia nada).
+    func mjSheet<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
+        sheet(isPresented: isPresented) { content().mjSheetFrame() }
+    }
+
+    func mjSheet<Item: Identifiable, Content: View>(item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
+        sheet(item: item) { value in content(value).mjSheetFrame() }
+    }
+
+    @ViewBuilder
+    func mjSheetFrame() -> some View {
+        #if os(macOS)
+        frame(minWidth: 520, idealWidth: 620, minHeight: 560, idealHeight: 680)
+        #else
+        self
+        #endif
+    }
+
+    /// En el Mac, los formularios no se estiran a todo lo ancho de la ventana.
+    @ViewBuilder
+    func macReadable(_ width: CGFloat = 760) -> some View {
+        #if os(macOS)
+        frame(maxWidth: width).frame(maxWidth: .infinity)
+        #else
+        self
+        #endif
+    }
+}
+
 enum AppSection: String, CaseIterable, Identifiable {
     case today, calendar, report, calculators, settings
 

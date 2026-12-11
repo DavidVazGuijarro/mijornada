@@ -24,6 +24,9 @@ struct ZoneDrawView: View {
     @State private var position: MapCameraPosition
     @State private var satellite = false
     @State private var panning = false
+    /// Vértice que se está arrastrando y dónde estaba en pantalla al empezar.
+    @State private var dragIndex: Int?
+    @State private var dragOrigin: CGPoint?
     @State private var query = ""
     @State private var searching = false
     @State private var message: String?
@@ -67,12 +70,26 @@ struct ZoneDrawView: View {
                                 .frame(width: 16, height: 16)
                                 .padding(8)
                                 .contentShape(Circle())
-                                .gesture(
-                                    DragGesture(minimumDistance: 1, coordinateSpace: .named("zoneMap"))
+                                .highPriorityGesture(
+                                    DragGesture(minimumDistance: 2, coordinateSpace: .named("zoneMap"))
                                         .onChanged { value in
-                                            guard index < points.count,
-                                                  let moved = proxy.convert(value.location, from: .named("zoneMap")) else { return }
+                                            // Se parte de donde estaba el punto y se suma lo arrastrado: así no salta
+                                            // aunque el punto se mueva debajo del dedo.
+                                            if dragIndex == nil {
+                                                guard index < points.count,
+                                                      let origin = proxy.convert(points[index], to: .named("zoneMap")) else { return }
+                                                dragIndex = index
+                                                dragOrigin = origin
+                                            }
+                                            guard dragIndex == index, let origin = dragOrigin, index < points.count,
+                                                  let moved = proxy.convert(
+                                                    CGPoint(x: origin.x + value.translation.width, y: origin.y + value.translation.height),
+                                                    from: .named("zoneMap")) else { return }
                                             points[index] = moved
+                                        }
+                                        .onEnded { _ in
+                                            dragIndex = nil
+                                            dragOrigin = nil
                                         }
                                 )
                         }
@@ -84,6 +101,7 @@ struct ZoneDrawView: View {
                     UserAnnotation()
                 }
                 .coordinateSpace(name: "zoneMap")
+                .mapInteractionModes(dragIndex == nil ? .all : [])
                 .mapStyle(satellite ? .hybrid : .standard)
                 .mapControls {
                     MapCompass()

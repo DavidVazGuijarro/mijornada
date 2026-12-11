@@ -110,6 +110,7 @@ struct VacationView: View {
             }
         }
         .formStyle(.grouped)
+        .macReadable()
         .navigationTitle("Vacaciones")
     }
 }
@@ -225,13 +226,14 @@ struct SettlementView: View {
             .foregroundStyle(.secondary)
         }
         .formStyle(.grouped)
+        .macReadable()
         .navigationTitle("Finiquito")
         .onAppear {
             if contractStart > 0 {
                 start = Date(timeIntervalSinceReferenceDate: contractStart)
             }
         }
-        .sheet(isPresented: $showPaywall) {
+        .mjSheet(isPresented: $showPaywall) {
             PaywallView()
         }
     }

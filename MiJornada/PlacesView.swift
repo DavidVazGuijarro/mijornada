@@ -76,7 +76,7 @@ struct PlacesView: View {
                 .disabled(places.count >= WorkPlace.maxPlaces)
             }
         }
-        .sheet(item: $editing) { place in
+        .mjSheet(item: $editing) { place in
             PlaceEditor(place: place, isNew: isNew) { saved in
                 if let index = places.firstIndex(where: { $0.id == saved.id }) {
                     places[index] = saved
