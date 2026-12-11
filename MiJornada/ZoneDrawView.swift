@@ -52,7 +52,7 @@ struct ZoneDrawView: View {
     var body: some View {
         NavigationStack {
             MapReader { proxy in
-                Map(position: $position) {
+                Map(position: $position, interactionModes: dragIndex == nil ? .all : []) {
                     if points.count >= 3 {
                         MapPolygon(coordinates: points)
                             .foregroundStyle(Color.blue.opacity(0.2))
@@ -101,7 +101,6 @@ struct ZoneDrawView: View {
                     UserAnnotation()
                 }
                 .coordinateSpace(name: "zoneMap")
-                .mapInteractionModes(dragIndex == nil ? .all : [])
                 .mapStyle(satellite ? .hybrid : .standard)
                 .mapControls {
                     MapCompass()
