@@ -241,7 +241,8 @@ private struct PlaceEditor: View {
             .zoneDrawCover(isPresented: $showDraw) {
                 ZoneDrawView(
                     initial: place.polygon ?? [],
-                    hint: hasLocation ? CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon) : nil
+                    hint: hasLocation ? CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon) : nil,
+                    compact: !place.isZone
                 ) { points in
                     place.setPolygon(points)
                     hasLocation = true

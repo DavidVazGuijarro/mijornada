@@ -7,6 +7,8 @@ struct ZoneDrawView: View {
     let initial: [ZonePoint]
     /// Dónde mirar al abrir si todavía no hay dibujo (por ejemplo, el centro de una zona circular).
     let hint: CLLocationCoordinate2D?
+    /// Bases: sitios pequeños. El mapa se acerca mucho más al abrir y al buscar.
+    var compact: Bool = false
     let onDone: ([ZonePoint]) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -26,7 +28,8 @@ struct ZoneDrawView: View {
     @State private var searching = false
     @State private var message: String?
 
-    init(initial: [ZonePoint], hint: CLLocationCoordinate2D?, onDone: @escaping ([ZonePoint]) -> Void) {
+    init(initial: [ZonePoint], hint: CLLocationCoordinate2D?, compact: Bool = false, onDone: @escaping ([ZonePoint]) -> Void) {
+        self.compact = compact
         self.initial = initial
         self.hint = hint
         self.onDone = onDone
@@ -34,7 +37,7 @@ struct ZoneDrawView: View {
         if initial.count >= 3 {
             _position = State(initialValue: .region(Self.region(fitting: initial)))
         } else if let hint, hint.latitude != 0 || hint.longitude != 0 {
-            _position = State(initialValue: .region(MKCoordinateRegion(center: hint, latitudinalMeters: 20_000, longitudinalMeters: 20_000)))
+            _position = State(initialValue: .region(MKCoordinateRegion(center: hint, latitudinalMeters: compact ? 500 : 20_000, longitudinalMeters: compact ? 500 : 20_000)))
         } else {
             _position = State(initialValue: .userLocation(fallback: .automatic))
         }
@@ -55,12 +58,23 @@ struct ZoneDrawView: View {
                         MapPolyline(coordinates: points)
                             .stroke(Color.blue, lineWidth: 2)
                     }
-                    ForEach(Array(points.enumerated()), id: \.offset) { _, coordinate in
+                    ForEach(Array(points.enumerated()), id: \.offset) { index, coordinate in
                         Annotation("", coordinate: coordinate) {
+                            // Cada vértice se puede arrastrar para afinar el contorno.
                             Circle()
                                 .fill(Color.white)
                                 .overlay(Circle().stroke(Color.blue, lineWidth: 2))
-                                .frame(width: 14, height: 14)
+                                .frame(width: 16, height: 16)
+                                .padding(8)
+                                .contentShape(Circle())
+                                .gesture(
+                                    DragGesture(minimumDistance: 1, coordinateSpace: .named("zoneMap"))
+                                        .onChanged { value in
+                                            guard index < points.count,
+                                                  let moved = proxy.convert(value.location, from: .named("zoneMap")) else { return }
+                                            points[index] = moved
+                                        }
+                                )
                         }
                     }
                     if stroke.count >= 2 {
@@ -69,6 +83,7 @@ struct ZoneDrawView: View {
                     }
                     UserAnnotation()
                 }
+                .coordinateSpace(name: "zoneMap")
                 .mapStyle(satellite ? .hybrid : .standard)
                 .mapControls {
                     MapCompass()
@@ -188,8 +203,8 @@ struct ZoneDrawView: View {
         if let message { return message }
         if mode == .points {
             return points.count < 3
-                ? L("Toca el mapa para poner los vértices de tu zona (mínimo 3).")
-                : (usable ? LF("%lld vértices. Sigue tocando para añadir más o pulsa Hecho.", points.count) : L("La zona es demasiado pequeña."))
+                ? L("Toca el mapa para poner los vértices de tu zona (mínimo 3). Puedes arrastrarlos para afinar.")
+                : (usable ? LF("%lld vértices. Sigue tocando para añadir más, arrastra los puntos para afinar o pulsa Hecho.", points.count) : L("La zona es demasiado pequeña."))
         }
         return panning
             ? L("Mueve el mapa y pulsa Dibujar para volver a trazar.")
@@ -222,7 +237,7 @@ struct ZoneDrawView: View {
             searching = false
             if let item = response?.mapItems.first {
                 let center = item.placemark.coordinate
-                position = .region(MKCoordinateRegion(center: center, latitudinalMeters: 25_000, longitudinalMeters: 25_000))
+                position = .region(MKCoordinateRegion(center: center, latitudinalMeters: compact ? 500 : 25_000, longitudinalMeters: compact ? 500 : 25_000))
                 message = nil
             } else {
                 message = L("No se encontró nada con esa búsqueda.")

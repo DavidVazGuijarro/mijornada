@@ -421,37 +421,37 @@
         }
       }
     },
-    "%lld vértices. Sigue tocando para añadir más o pulsa Hecho." : {
+    "%lld vértices. Sigue tocando para añadir más, arrastra los puntos para afinar o pulsa Hecho." : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld vèrtexs. Continua tocant per afegir-ne més o prem Fet."
+            "value" : "%lld vèrtexs. Segueix tocant per afegir-ne més, arrossega els punts per afinar o prem Fet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld corners. Keep tapping to add more or press Done."
+            "value" : "%lld corners. Keep tapping to add more, drag the points to fine-tune, or tap Done."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld vértices. Sigue tocando para añadir más o pulsa Hecho."
+            "value" : "%lld vértices. Sigue tocando para añadir más, arrastra los puntos para afinar o pulsa Hecho."
           }
         },
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld erpin. Segi ukitzen gehiago gehitzeko edo sakatu Eginda."
+            "value" : "%lld erpin. Jarraitu ukitzen gehiago gehitzeko, arrastatu puntuak doitzeko edo sakatu Eginda."
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%lld vértices. Segue tocando para engadir máis ou preme Feito."
+            "value" : "%lld vértices. Segue tocando para engadir máis, arrastra os puntos para afinar ou preme Feito."
           }
         }
       }
@@ -18201,37 +18201,37 @@
         }
       }
     },
-    "Toca el mapa para poner los vértices de tu zona (mínimo 3)." : {
+    "Toca el mapa para poner los vértices de tu zona (mínimo 3). Puedes arrastrarlos para afinar." : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el mapa per posar els vèrtexs de la teva zona (mínim 3)."
+            "value" : "Toca el mapa per posar els vèrtexs de la teva zona (mínim 3). Pots arrossegar-los per afinar."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap the map to place the corners of your zone (at least 3)."
+            "value" : "Tap the map to place your zone's corners (at least 3). You can drag them to fine-tune."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca el mapa para poner los vértices de tu zona (mínimo 3)."
+            "value" : "Toca el mapa para poner los vértices de tu zona (mínimo 3). Puedes arrastrarlos para afinar."
           }
         },
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukitu mapa zure eremuaren erpinak jartzeko (gutxienez 3)."
+            "value" : "Ukitu mapa zure eremuaren erpinak jartzeko (gutxienez 3). Arrastatu ditzakezu doitzeko."
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca o mapa para poñer os vértices da túa zona (mínimo 3)."
+            "value" : "Toca o mapa para poñer os vértices da túa zona (mínimo 3). Podes arrastralos para afinar."
           }
         }
       }
