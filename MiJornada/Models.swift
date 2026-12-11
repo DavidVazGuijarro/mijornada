@@ -60,6 +60,29 @@ final class BaseEvent {
     }
 }
 
+/// Parada larga durante el turno (modo conductor). Se clasifica como descanso o como trabajo.
+@Model
+final class Stop {
+    var id: UUID = UUID()
+    var start: Date = Date()
+    var end: Date?
+    /// "pending" (sin clasificar), "rest" (descanso) o "work" (era trabajo: espera, repostaje...).
+    var kind: String = "pending"
+    var note: String = ""
+
+    init(start: Date = Date(), end: Date? = nil, kind: String = "pending", note: String = "") {
+        self.id = UUID()
+        self.start = start
+        self.end = end
+        self.kind = kind
+        self.note = note
+    }
+
+    func duration(at now: Date) -> TimeInterval {
+        max(0, (end ?? now).timeIntervalSince(start))
+    }
+}
+
 /// Tipo de día especial (no se espera jornada).
 enum DayKind: String, CaseIterable, Identifiable {
     case vacation

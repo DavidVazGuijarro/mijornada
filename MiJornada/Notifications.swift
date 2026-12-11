@@ -8,6 +8,7 @@ enum NotificationKind {
     static let askOutBase = "ASK_OUT_BASE"   // vuelta a base pasada la hora de fin
     static let askIn = "ASK_IN"              // "¿Empiezas la jornada?" a la hora de inicio del turno
     static let lateOut = "LATE_OUT"          // salida de base más tarde de lo previsto
+    static let stop = "STOP"                 // parada larga detectada
     static let autoIn = "AUTO_IN"      // "Entrada fichada" (con opción de deshacer)
 
     static let actionFinished = "FINISHED"
@@ -17,6 +18,9 @@ enum NotificationKind {
     static let actionFinishedNow = "FINISHED_NOW"
     static let actionStart = "START"
     static let actionReason = "REASON"
+    static let actionRest = "REST"
+    static let actionWorkStop = "WORK_STOP"
+    static let actionStopNote = "STOP_NOTE"
 }
 
 /// Atiende las notificaciones y sus botones, incluso con la app cerrada.
@@ -50,7 +54,18 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
             textInputPlaceholder: L("Motivo")
         )
 
+        let rest = UNNotificationAction(identifier: NotificationKind.actionRest, title: L("Fue descanso"), options: [])
+        let workStop = UNNotificationAction(identifier: NotificationKind.actionWorkStop, title: L("Era trabajo"), options: [])
+        let stopNote = UNTextInputNotificationAction(
+            identifier: NotificationKind.actionStopNote,
+            title: L("Indicar motivo"),
+            options: [],
+            textInputButtonTitle: L("Guardar"),
+            textInputPlaceholder: L("Motivo")
+        )
+
         center.setNotificationCategories([
+            UNNotificationCategory(identifier: NotificationKind.stop, actions: [rest, workStop, stopNote], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askOutBase, actions: [finishedNow, finishedArrival, still, incident], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askIn, actions: [start], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.lateOut, actions: [reason], intentIdentifiers: [], options: []),
@@ -75,6 +90,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
         let info = response.notification.request.content.userInfo
         let time = (info["time"] as? Double).map { Date(timeIntervalSince1970: $0) } ?? Date()
         let typed = (response as? UNTextInputNotificationResponse)?.userText
+        let stopID = (info["stopID"] as? String).flatMap { UUID(uuidString: $0) }
         let eventID = (info["eventID"] as? String).flatMap { UUID(uuidString: $0) }
         let entryID = (info["entryID"] as? String).flatMap { UUID(uuidString: $0) }
 
@@ -97,6 +113,17 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
                         try? context.save()
                     }
                 }
+            case NotificationKind.actionRest, NotificationKind.actionWorkStop, NotificationKind.actionStopNote:
+                guard let stopID else { break }
+                let descriptor = FetchDescriptor<Stop>(predicate: #Predicate { $0.id == stopID })
+                guard let stop = try? context.fetch(descriptor).first else { break }
+                if action == NotificationKind.actionRest { stop.kind = "rest" }
+                if action == NotificationKind.actionWorkStop { stop.kind = "work" }
+                if action == NotificationKind.actionStopNote {
+                    let text = (typed ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !text.isEmpty { stop.note = text }
+                }
+                try? context.save()
             case NotificationKind.actionUndo:
                 if let entryID { ClockService.deleteEntry(id: entryID, in: context) }
             case NotificationKind.actionIncident:

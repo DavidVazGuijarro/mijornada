@@ -204,6 +204,7 @@ struct SettingsView: View {
                 Text("Centro de trabajo fijo").tag("fixed")
                 Text("Conductor: base y vehículo").tag("vehicle")
             }
+            .onChange(of: workPlace) { geofence.resumeIfNeeded() }
 
             Button {
                 geofence.saveCurrentLocation { ok in
@@ -241,7 +242,7 @@ struct SettingsView: View {
             Text("Fichaje automático")
         } footer: {
             if workPlace == "vehicle" {
-                Text("Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Al volver a base con el turno abierto te pregunta si has terminado. La ubicación se queda en tu dispositivo.")
+                Text("Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Anota salidas y vueltas a base y te pregunta por las paradas largas. La ubicación se queda en tu dispositivo.")
             } else {
                 Text("Ficha la entrada sola al llegar, a cualquier hora. Al salir de la zona no ficha: te pregunta si has acabado. La ubicación se queda en tu dispositivo.")
             }

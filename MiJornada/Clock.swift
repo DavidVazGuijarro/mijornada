@@ -5,7 +5,7 @@ import UserNotifications
 /// Contenedor de datos compartido: lo usan la app, los atajos, las notificaciones y la ubicación
 /// (que pueden despertar la app en segundo plano sin pasar por ninguna pantalla).
 enum AppContainer {
-    static let schema = Schema([TimeEntry.self, DayMark.self, Payslip.self, Incident.self, BaseEvent.self])
+    static let schema = Schema([TimeEntry.self, DayMark.self, Payslip.self, Incident.self, BaseEvent.self, Stop.self])
 
     static let shared: ModelContainer = {
         // La sincronización con iCloud es una ventaja Pro. Se decide al arrancar,

@@ -65,6 +65,7 @@ private struct TodayContent: View {
     @Query private var recentIncidents: [Incident]
 
     @Query private var recentBase: [BaseEvent]
+    @Query private var recentStops: [Stop]
 
     @State private var editing: DaySelection?
     @State private var showIncidentComposer = false
@@ -78,6 +79,7 @@ private struct TodayContent: View {
             sort: \TimeEntry.start
         )
         _marks = Query(filter: #Predicate<DayMark> { $0.day >= from })
+        _recentStops = Query(filter: #Predicate<Stop> { $0.start >= from }, sort: \Stop.start)
         _recentBase = Query(filter: #Predicate<BaseEvent> { $0.time >= from }, sort: \BaseEvent.time)
         _recentIncidents = Query(filter: #Predicate<Incident> { $0.start >= from }, sort: \Incident.start)
     }
@@ -177,9 +179,13 @@ private struct TodayContent: View {
                 detailLine(figures: figures)
             }
 
+            clocksSection(now: now)
+
             incidentsSection
 
             baseSection
+
+            stopsSection(now: now)
 
             entriesSection(now: now)
 
@@ -188,6 +194,92 @@ private struct TodayContent: View {
             } label: {
                 Label("Editar el día", systemImage: "pencil")
             }
+        }
+    }
+
+    private var focusStops: [Stop] {
+        let from = Calendar.current.startOfDay(for: focusDay)
+        let to = from.addingTimeInterval(30 * 3600)
+        return recentStops.filter { $0.start >= from && $0.start < to }
+    }
+
+    @ViewBuilder
+    private func clocksSection(now: Date) -> some View {
+        let clocks = ShiftClocks.compute(entries: focusEntries, stops: focusStops, incidents: focusIncidents, now: now)
+        if clocks.registered > 0 {
+            VStack(spacing: 8) {
+                clockRow("Tiempo trabajado", clocks.worked, systemImage: "figure.walk")
+                clockRow("Descansando", clocks.rest, systemImage: "cup.and.saucer")
+                clockRow("En incidencia", clocks.incident, systemImage: "exclamationmark.bubble")
+                if clocks.pending > 0 {
+                    clockRow("Paradas sin clasificar", clocks.pending, systemImage: "questionmark.circle")
+                }
+                Text("El tiempo en incidencia cuenta como trabajado. Las paradas sin clasificar cuentan como trabajado hasta que indiques si fueron descanso.")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+        }
+    }
+
+    private func clockRow(_ title: LocalizedStringKey, _ seconds: TimeInterval, systemImage: String) -> some View {
+        HStack {
+            Label(title, systemImage: systemImage)
+            Spacer()
+            Text(Fmt.clock(seconds))
+                .font(.system(.body, design: .rounded).weight(.semibold))
+                .monospacedDigit()
+        }
+    }
+
+    @ViewBuilder
+    private func stopsSection(now: Date) -> some View {
+        let stops = focusStops
+        if !stops.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Paradas largas")
+                    .font(.headline)
+                ForEach(stops) { stop in
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text("\(stop.start.formatted(date: .omitted, time: .standard)) – \((stop.end ?? now).formatted(date: .omitted, time: .standard))")
+                                .monospacedDigit()
+                            Spacer()
+                            Text(Fmt.clock(stop.duration(at: now)))
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
+                        .font(.callout)
+                        HStack {
+                            if stop.kind == "rest" {
+                                Label("Descanso", systemImage: "cup.and.saucer")
+                            } else if stop.kind == "work" {
+                                Label("Trabajo", systemImage: "briefcase")
+                            } else {
+                                Label("Sin clasificar", systemImage: "questionmark.circle")
+                            }
+                            Spacer()
+                            Menu {
+                                Button("Fue descanso") { stop.kind = "rest"; try? context.save() }
+                                Button("Era trabajo") { stop.kind = "work"; try? context.save() }
+                                Button("Eliminar", role: .destructive) { context.delete(stop); try? context.save() }
+                            } label: {
+                                Image(systemName: "ellipsis.circle")
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        if !stop.note.isEmpty {
+                            Text(stop.note).font(.caption)
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
         }
     }
 
@@ -211,7 +303,7 @@ private struct TodayContent: View {
                             .foregroundStyle(.secondary)
                         if event.leaving { Text("Salida de base") } else { Text("Vuelta a base") }
                         Spacer()
-                        Text(event.time.formatted(date: .omitted, time: .shortened))
+                        Text(event.time.formatted(date: .omitted, time: .standard))
                             .monospacedDigit()
                             .foregroundStyle(.secondary)
                     }

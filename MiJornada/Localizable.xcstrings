@@ -3746,6 +3746,76 @@
         }
       }
     },
+    "Parada de %lld min": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parada de %lld min"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min stop"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parada de %lld min"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parada de %lld min"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutuko geldialdia"
+          }
+        }
+      }
+    },
+    "De %@ a %@. ¿Qué ha sido?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ a %@. ¿Qué ha sido?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From %@ to %@. What was it?"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ a %@. Què ha estat?"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De %@ a %@. Que foi?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ - %@. Zer izan da?"
+          }
+        }
+      }
+    },
     "Has vuelto a la base. ¿Has terminado la jornada?": {
       "extractionState": "manual",
       "localizations": {
@@ -4302,6 +4372,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adierazi arrazoia"
+          }
+        }
+      }
+    },
+    "Fue descanso": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fue descanso"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was a break"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ha estat descans"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foi descanso"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsedena izan da"
+          }
+        }
+      }
+    },
+    "Era trabajo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Era trabajo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was work"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Era feina"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Era traballo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lana zen"
           }
         }
       }
@@ -9591,37 +9731,37 @@
         }
       }
     },
-    "Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Al volver a base con el turno abierto te pregunta si has terminado. La ubicación se queda en tu dispositivo.": {
+    "Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Anota salidas y vueltas a base y te pregunta por las paradas largas. La ubicación se queda en tu dispositivo.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Al volver a base con el turno abierto te pregunta si has terminado. La ubicación se queda en tu dispositivo."
+            "value": "Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Anota salidas y vueltas a base y te pregunta por las paradas largas. La ubicación se queda en tu dispositivo."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It clocks you in when you leave the base, using your shift start time even if you arrive earlier. When you return to base with the shift open it asks whether you are done. Your location stays on your device."
+            "value": "It clocks you in when you leave the base, using your shift start time even if you arrive earlier. It logs departures and returns to base and asks about long stops. Your location stays on your device."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fitxa l'entrada en sortir de la base, amb l'hora d'inici del teu torn encara que arribis abans. En tornar a la base amb el torn obert et pregunta si has acabat. La ubicació es queda al teu dispositiu."
+            "value": "Fitxa l'entrada en sortir de la base, amb l'hora d'inici del teu torn encara que arribis abans. Anota sortides i tornades a la base i et pregunta per les parades llargues. La ubicació es queda al teu dispositiu."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ficha a entrada ao saír da base, coa hora de inicio da túa quenda aínda que cheges antes. Ao volver á base coa quenda aberta pregúntache se rematache. A ubicación queda no teu dispositivo."
+            "value": "Ficha a entrada ao saír da base, coa hora de inicio da túa quenda aínda que cheges antes. Anota saídas e voltas á base e pregúntache polas paradas longas. A ubicación queda no teu dispositivo."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Basetik irtetean sarrera fitxatzen du, zure txandaren hasiera-orduarekin, lehenago iritsi arren. Basera txanda irekita duzula itzultzean amaitu duzun galdetzen dizu. Kokalekua zure gailuan geratzen da."
+            "value": "Basetik irtetean sarrera fitxatzen du, zure txandaren hasiera-orduarekin, lehenago iritsi arren. Basetik irtenaldiak eta itzulerak erregistratzen ditu eta geldialdi luzeei buruz galdetzen dizu. Kokalekua zure gailuan geratzen da."
           }
         }
       }
@@ -11131,6 +11271,216 @@
         }
       }
     },
+    "El tiempo en incidencia cuenta como trabajado. Las paradas sin clasificar cuentan como trabajado hasta que indiques si fueron descanso.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El tiempo en incidencia cuenta como trabajado. Las paradas sin clasificar cuentan como trabajado hasta que indiques si fueron descanso."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time in an incident counts as worked. Unclassified stops count as worked until you say whether they were a break."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El temps en incidència compta com a treballat. Les parades sense classificar compten com a treballades fins que indiquis si van ser descans."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O tempo en incidencia conta como traballado. As paradas sen clasificar contan como traballadas ata que indiques se foron descanso."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gorabeheran emandako denbora lan gisa kontatzen da. Sailkatu gabeko geldialdiak lan gisa kontatzen dira atsedena izan zen adierazi arte."
+          }
+        }
+      }
+    },
+    "Paradas largas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paradas largas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long stops"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parades llargues"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paradas longas"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldialdi luzeak"
+          }
+        }
+      }
+    },
+    "Descanso": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Break"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descans"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descanso"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atsedena"
+          }
+        }
+      }
+    },
+    "Trabajo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trabajo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feina"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traballo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lana"
+          }
+        }
+      }
+    },
+    "Sin clasificar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin clasificar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unclassified"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sense classificar"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sen clasificar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sailkatu gabe"
+          }
+        }
+      }
+    },
+    "Eliminar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu"
+          }
+        }
+      }
+    },
     "Movimientos de base": {
       "extractionState": "manual",
       "localizations": {
@@ -11897,6 +12247,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sartu"
+          }
+        }
+      }
+    },
+    "Tiempo trabajado": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiempo trabajado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time worked"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps treballat"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tempo traballado"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lan-denbora"
+          }
+        }
+      }
+    },
+    "Descansando": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descansando"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resting"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descansant"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descansando"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atseden hartzen"
+          }
+        }
+      }
+    },
+    "En incidencia": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En incidencia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In incident"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En incidència"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En incidencia"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gorabeheran"
+          }
+        }
+      }
+    },
+    "Paradas sin clasificar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paradas sin clasificar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unclassified stops"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parades sense classificar"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paradas sen clasificar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sailkatu gabeko geldialdiak"
           }
         }
       }

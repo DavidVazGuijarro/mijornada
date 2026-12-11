@@ -105,9 +105,12 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         region.notifyOnEntry = true
         region.notifyOnExit = true
         manager.startMonitoring(for: region)
+        // Paradas largas fuera de la base (solo modo conductor).
+        if isVehicleMode { manager.startMonitoringVisits() }
     }
 
     func stopMonitoring() {
+        manager.stopMonitoringVisits()
         for region in manager.monitoredRegions where region.identifier == regionID {
             manager.stopMonitoring(for: region)
         }
@@ -212,6 +215,42 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         UNUserNotificationCenter.current().add(request)
     }
 
+    /// Parada mínima que se considera "larga" y de la que se pregunta el motivo.
+    private let minStop: TimeInterval = 9 * 60
+
+    private func handleVisit(arrival: Date, departure: Date, coordinate: CLLocationCoordinate2D) {
+        guard isEnabled, isVehicleMode, hasSavedLocation else { return }
+        guard arrival != .distantPast, departure != .distantFuture, departure.timeIntervalSince(arrival) >= minStop else { return }
+
+        // Las paradas en la propia base ya quedan reflejadas por las salidas y vueltas.
+        let defaults = UserDefaults.standard
+        let base = CLLocation(latitude: defaults.double(forKey: Prefs.geoLat), longitude: defaults.double(forKey: Prefs.geoLon))
+        let here = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        guard here.distance(from: base) > radius + 100 else { return }
+
+        let context = AppContainer.shared.mainContext
+        // Solo cuenta si ocurrió durante un turno.
+        let entries = (try? context.fetch(FetchDescriptor<TimeEntry>())) ?? []
+        guard entries.contains(where: { $0.start <= arrival && ($0.end ?? Date()) >= arrival }) else { return }
+        let existing = (try? context.fetch(FetchDescriptor<Stop>())) ?? []
+        guard !existing.contains(where: { abs($0.start.timeIntervalSince(arrival)) < 60 }) else { return }
+
+        let stop = Stop(start: arrival, end: departure)
+        context.insert(stop)
+        try? context.save()
+
+        let minutes = Int(departure.timeIntervalSince(arrival) / 60)
+        NotificationCoordinator.post(
+            id: "stop-\(stop.id.uuidString)",
+            title: LF("Parada de %lld min", minutes),
+            body: LF("De %@ a %@. ¿Qué ha sido?",
+                     arrival.formatted(date: .omitted, time: .standard),
+                     departure.formatted(date: .omitted, time: .standard)),
+            category: NotificationKind.stop,
+            userInfo: ["stopID": stop.id.uuidString]
+        )
+    }
+
     private func handleEnter() {
         guard isEnabled else { return }
         let context = AppContainer.shared.mainContext
@@ -276,6 +315,13 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     nonisolated func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
         Task { @MainActor in self.handleExit() }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didVisit visit: CLVisit) {
+        let arrival = visit.arrivalDate
+        let departure = visit.departureDate
+        let coordinate = visit.coordinate
+        Task { @MainActor in self.handleVisit(arrival: arrival, departure: departure, coordinate: coordinate) }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
