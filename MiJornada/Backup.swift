@@ -28,6 +28,7 @@ struct BackupFile: Codable {
     struct IncidentDTO: Codable { var id: UUID; var start: Date; var end: Date?; var text: String }
     struct BaseDTO: Codable { var id: UUID; var time: Date; var leaving: Bool; var note: String; var place: String; var isZone: Bool; var askReason: Bool? }
     struct StopDTO: Codable { var id: UUID; var start: Date; var end: Date?; var kind: String; var note: String }
+    struct TripDTO: Codable { var id: UUID; var start: Date; var end: Date?; var note: String; var route: Data }
     struct PayslipDTO: Codable { var id: UUID; var createdAt: Date; var draft: PayslipDraft }
 
     var version = 1
@@ -37,6 +38,7 @@ struct BackupFile: Codable {
     var incidents: [IncidentDTO] = []
     var baseEvents: [BaseDTO] = []
     var stops: [StopDTO] = []
+    var trips: [TripDTO]? = nil
     var payslips: [PayslipDTO] = []
     /// Ajustes (horario, turno, lugares...) en texto.
     var settings: [String: String] = [:]
@@ -72,6 +74,9 @@ enum Backup {
         }
         file.stops = try context.fetch(FetchDescriptor<Stop>()).map {
             .init(id: $0.id, start: $0.start, end: $0.end, kind: $0.kind, note: $0.note)
+        }
+        file.trips = try context.fetch(FetchDescriptor<Trip>()).map {
+            .init(id: $0.id, start: $0.start, end: $0.end, note: $0.note, route: $0.routeData)
         }
         file.payslips = try context.fetch(FetchDescriptor<Payslip>()).map {
             .init(id: $0.id, createdAt: $0.createdAt, draft: $0.draft)
@@ -128,6 +133,14 @@ enum Backup {
         let stopIDs = Set(try context.fetch(FetchDescriptor<Stop>()).map(\.id))
         for dto in file.stops where !stopIDs.contains(dto.id) {
             let item = Stop(start: dto.start, end: dto.end, kind: dto.kind, note: dto.note)
+            item.id = dto.id
+            context.insert(item)
+            added += 1
+        }
+        let tripIDs = Set(try context.fetch(FetchDescriptor<Trip>()).map(\.id))
+        for dto in file.trips ?? [] where !tripIDs.contains(dto.id) {
+            let item = Trip(start: dto.start, end: dto.end, note: dto.note)
+            item.routeData = dto.route
             item.id = dto.id
             context.insert(item)
             added += 1

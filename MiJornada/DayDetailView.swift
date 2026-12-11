@@ -14,6 +14,8 @@ struct DayDetailView: View {
     @Query private var incidents: [Incident]
     @Query private var nearbyStops: [Stop]
     @Query private var nearbyBase: [BaseEvent]
+    @Query private var nearbyTrips: [Trip]
+    @State private var tripSelection: Trip?
     @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
     @State private var target: EditTarget?
 
@@ -34,6 +36,7 @@ struct DayDetailView: View {
             sort: \Incident.start
         )
         _nearbyStops = Query(filter: #Predicate<Stop> { $0.start >= from && $0.start < to }, sort: \Stop.start)
+        _nearbyTrips = Query(filter: #Predicate<Trip> { $0.start >= from && $0.start < to }, sort: \Trip.start)
         _nearbyBase = Query(filter: #Predicate<BaseEvent> { $0.time >= from && $0.time < to }, sort: \BaseEvent.time)
     }
 
@@ -51,6 +54,7 @@ struct DayDetailView: View {
     private var dayIncidents: [Incident] { incidents.filter { dayWindow.contains($0.start) } }
     private var dayStops: [Stop] { nearbyStops.filter { dayWindow.contains($0.start) } }
     private var dayBase: [BaseEvent] { nearbyBase.filter { dayWindow.contains($0.time) } }
+    private var dayTrips: [Trip] { nearbyTrips.filter { dayWindow.contains($0.start) } }
     private var dayRests: [Stop] { dayStops.filter { $0.kind == "rest" } }
     private var dayOtherStops: [Stop] { dayStops.filter { $0.kind != "rest" } }
 
@@ -133,6 +137,17 @@ struct DayDetailView: View {
                     }
                 }
 
+                if !dayTrips.isEmpty {
+                    Section("Viajes") {
+                        ForEach(dayTrips) { trip in
+                            Button { tripSelection = trip } label: {
+                                TripRow(trip: trip).contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
+
                 if isVehicle || !dayBase.isEmpty {
                     Section("Movimientos de base") {
                         if dayBase.isEmpty {
@@ -176,6 +191,9 @@ struct DayDetailView: View {
                         dismiss()
                     }
                 }
+            }
+            .sheet(item: $tripSelection) { trip in
+                TripDetailView(trip: trip)
             }
             .sheet(item: $target) { item in
                 RecordEditorSheet(target: item)

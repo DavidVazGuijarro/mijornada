@@ -31,6 +31,7 @@ struct MiJornadaApp: App {
                         ShiftSync.refresh(AppContainer.shared.mainContext)
                         #if os(iOS)
                         GeofenceManager.shared.evaluateNow()
+                        TripRecorder.shared.resumeIfNeeded(AppContainer.shared.mainContext)
                         #endif
                     }
                 }

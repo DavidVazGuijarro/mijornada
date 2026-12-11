@@ -11,6 +11,7 @@ struct ReportView: View {
     @Query(sort: \Incident.start) private var incidents: [Incident]
     @Query(sort: \BaseEvent.time) private var baseEvents: [BaseEvent]
     @Query(sort: \Stop.start) private var stops: [Stop]
+    @Query(sort: \Trip.start) private var trips: [Trip]
     @AppStorage(Prefs.reportName) private var reportName = ""
     @AppStorage(Prefs.reportCompany) private var reportCompany = ""
 
@@ -225,7 +226,7 @@ struct ReportView: View {
             }
             exportData = data
         } else {
-            exportData = ExportService.csv(entries: monthEntries, incidents: monthIncidents, baseEvents: monthBase, stops: monthStops)
+            exportData = ExportService.csv(entries: monthEntries, incidents: monthIncidents, baseEvents: monthBase, stops: monthStops, trips: monthTrips)
         }
         exportType = type
         exportName = "MiJornada-\(monthStamp)"
@@ -241,6 +242,11 @@ struct ReportView: View {
     private var monthBase: [BaseEvent] {
         let end = Calendar.current.date(byAdding: .day, value: 1, to: monthEnd) ?? monthEnd
         return baseEvents.filter { $0.time >= month && $0.time < end }
+    }
+
+    private var monthTrips: [Trip] {
+        let end = Calendar.current.date(byAdding: .day, value: 1, to: monthEnd) ?? monthEnd
+        return trips.filter { $0.start >= month && $0.start < end }
     }
 
     private var monthStops: [Stop] {

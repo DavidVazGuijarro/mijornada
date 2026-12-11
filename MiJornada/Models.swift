@@ -212,3 +212,33 @@ struct DaySelection: Identifiable {
     let date: Date
     var id: TimeInterval { date.timeIntervalSinceReferenceDate }
 }
+
+/// Un viaje (un servicio con recorrido): hora de inicio y fin y el recorrido grabado con la ubicación.
+/// El recorrido se guarda como datos comprimidos de puntos (ver `TripPoint`).
+@Model
+final class Trip {
+    var id: UUID = UUID()
+    var start: Date = Date()
+    var end: Date?
+    var note: String = ""
+    @Attribute(.externalStorage) var routeData: Data = Data()
+
+    init(start: Date = Date(), end: Date? = nil, note: String = "", points: [TripPoint] = []) {
+        self.id = UUID()
+        self.start = start
+        self.end = end
+        self.note = note
+        self.routeData = TripRoute.encode(points)
+    }
+
+    var isOpen: Bool { end == nil }
+
+    var points: [TripPoint] {
+        get { TripRoute.decode(routeData) }
+        set { routeData = TripRoute.encode(newValue) }
+    }
+
+    func summary(now: Date = Date()) -> TripSummary {
+        TripStats.summary(points: points, start: start, end: end ?? now)
+    }
+}

@@ -43,7 +43,7 @@ struct ReportTotal: Identifiable {
 
 enum ExportService {
     /// CSV con separador ";" (Excel en español) y BOM para que respete los acentos.
-    static func csv(entries: [TimeEntry], incidents: [Incident] = [], baseEvents: [BaseEvent] = [], stops: [Stop] = []) -> Data {
+    static func csv(entries: [TimeEntry], incidents: [Incident] = [], baseEvents: [BaseEvent] = [], stops: [Stop] = [], trips: [Trip] = []) -> Data {
         let dayFormatter = DateFormatter()
         dayFormatter.dateFormat = "yyyy-MM-dd"
         let timeFormatter = DateFormatter()
@@ -115,6 +115,25 @@ enum ExportService {
                     stop.end.map { timeFormatter.string(from: $0) } ?? "",
                     String(Int((stop.duration(at: Date()) / 60).rounded())),
                     escape(stop.note)
+                ]
+                lines.append(columns.joined(separator: ";"))
+            }
+        }
+        if !trips.isEmpty {
+            lines.append("")
+            lines.append([L("Viaje"), L("Fecha"), L("Inicio"), L("Fin"), L("Kilómetros"), L("Velocidad máxima (km/h)"), L("Velocidad media en marcha (km/h)"), L("Paradas"), L("Nota")].joined(separator: ";"))
+            for trip in trips.sorted(by: { $0.start < $1.start }) {
+                let info = trip.summary()
+                let columns = [
+                    L("Viaje"),
+                    dayFormatter.string(from: trip.start),
+                    timeFormatter.string(from: trip.start),
+                    trip.end.map { timeFormatter.string(from: $0) } ?? "",
+                    String(format: "%.2f", info.distance / 1000),
+                    String(Int((info.maxSpeed * 3.6).rounded())),
+                    String(Int((info.movingAverageSpeed * 3.6).rounded())),
+                    String(info.stops.count),
+                    escape(trip.note)
                 ]
                 lines.append(columns.joined(separator: ";"))
             }

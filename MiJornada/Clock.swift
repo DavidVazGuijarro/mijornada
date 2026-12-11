@@ -5,7 +5,7 @@ import UserNotifications
 /// Contenedor de datos compartido: lo usan la app, los atajos, las notificaciones y la ubicación
 /// (que pueden despertar la app en segundo plano sin pasar por ninguna pantalla).
 enum AppContainer {
-    static let schema = Schema([TimeEntry.self, DayMark.self, Payslip.self, Incident.self, BaseEvent.self, Stop.self])
+    static let schema = Schema([TimeEntry.self, DayMark.self, Payslip.self, Incident.self, BaseEvent.self, Stop.self, Trip.self])
 
     static let shared: ModelContainer = {
         // La sincronización con iCloud es una ventaja Pro. Se decide al arrancar,
@@ -116,6 +116,47 @@ enum ClockService {
         ShiftSync.refresh(context)
     }
 
+    // MARK: - Viajes
+
+    static func openTrips(_ context: ModelContext) -> [Trip] {
+        let descriptor = FetchDescriptor<Trip>(predicate: #Predicate { $0.end == nil })
+        return (try? context.fetch(descriptor)) ?? []
+    }
+
+    /// "Viaje en curso": empieza a grabar el recorrido. Cuenta como servicio activo (no como fuera de zona).
+    /// Solo con un turno abierto y sin otro viaje en curso.
+    @discardableResult
+    static func startTrip(_ context: ModelContext, at date: Date = Date()) -> Trip? {
+        guard !openEntries(context).isEmpty, openTrips(context).isEmpty else { return nil }
+        for item in openReturns(context) { item.end = max(date, item.start) }
+        if openServices(context).isEmpty {
+            context.insert(Stop(start: date, end: nil, kind: "service"))
+        }
+        let trip = Trip(start: date)
+        context.insert(trip)
+        try? context.save()
+        #if os(iOS)
+        TripRecorder.shared.begin(tripID: trip.id)
+        #endif
+        ShiftSync.refresh(context)
+        return trip
+    }
+
+    /// "Viaje finalizado": guarda el recorrido y termina el servicio.
+    static func finishTrip(_ context: ModelContext, at date: Date = Date()) {
+        for trip in openTrips(context) { finish(trip, at: date) }
+        for service in openServices(context) { service.end = max(date, service.start) }
+        try? context.save()
+        ShiftSync.refresh(context)
+    }
+
+    private static func finish(_ trip: Trip, at date: Date) {
+        #if os(iOS)
+        if let points = TripRecorder.shared.end(tripID: trip.id) { trip.points = points }
+        #endif
+        trip.end = max(date, trip.start)
+    }
+
     /// Regresos a la zona de trabajo todavía en curso (se pulsó "Vuelta a zona de trabajo" y aún no has llegado).
     static func openReturns(_ context: ModelContext) -> [Stop] {
         let descriptor = FetchDescriptor<Stop>(predicate: #Predicate { $0.end == nil && $0.kind == "return" })
@@ -199,6 +240,9 @@ enum ClockService {
         }
         for stop in openStops(context) + openServices(context) + openReturns(context) {
             stop.end = max(date, stop.start)
+        }
+        for trip in openTrips(context) {
+            finish(trip, at: date)
         }
         try? context.save()
         Reminders.cancelSmartExit()

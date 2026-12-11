@@ -46,6 +46,9 @@
 		D8CD796243F75E89E31AEC3A /* ShiftSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF8F35072853A8C56651810 /* ShiftSync.swift */; };
 		9E1A4301B467C04EF41A31DD /* SimulationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08840798CB3DB7D66A9BF74A /* SimulationView.swift */; };
 		72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC0E3BE7ACAE962979A069A /* TodayView.swift */; };
+		F1631B16FD79824B993B409C /* TripRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 188BDC30513308BAF8D8432D /* TripRecorder.swift */; };
+		71452776C3B39EEF7E00ACFA /* TripStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = FECC80C700A61903080DD9A1 /* TripStats.swift */; };
+		C53BB22BBBD4EEF105D05A00 /* TripViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C45F256E7C0605D329CF948 /* TripViews.swift */; };
 		FB0CE19D5350404DEAC50FD1 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */; };
 		A54E9DB02C00724FCC0BBF82 /* WorkPlaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */; };
 		8DDC50E3501016B7EE1F233D /* ZoneDrawView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB69AE9C20006725C04029F /* ZoneDrawView.swift */; };
@@ -98,6 +101,9 @@
 		EEF8F35072853A8C56651810 /* ShiftSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSync.swift; sourceTree = "<group>"; };
 		08840798CB3DB7D66A9BF74A /* SimulationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationView.swift; sourceTree = "<group>"; };
 		2BC0E3BE7ACAE962979A069A /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		188BDC30513308BAF8D8432D /* TripRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripRecorder.swift; sourceTree = "<group>"; };
+		FECC80C700A61903080DD9A1 /* TripStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripStats.swift; sourceTree = "<group>"; };
+		5C45F256E7C0605D329CF948 /* TripViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripViews.swift; sourceTree = "<group>"; };
 		AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkPlaces.swift; sourceTree = "<group>"; };
 		9CB69AE9C20006725C04029F /* ZoneDrawView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneDrawView.swift; sourceTree = "<group>"; };
@@ -174,6 +180,9 @@
 				EEF8F35072853A8C56651810 /* ShiftSync.swift */,
 				08840798CB3DB7D66A9BF74A /* SimulationView.swift */,
 				2BC0E3BE7ACAE962979A069A /* TodayView.swift */,
+				188BDC30513308BAF8D8432D /* TripRecorder.swift */,
+				FECC80C700A61903080DD9A1 /* TripStats.swift */,
+				5C45F256E7C0605D329CF948 /* TripViews.swift */,
 				AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */,
 				FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */,
 				9CB69AE9C20006725C04029F /* ZoneDrawView.swift */,
@@ -313,6 +322,9 @@
 				D8CD796243F75E89E31AEC3A /* ShiftSync.swift in Sources */,
 				9E1A4301B467C04EF41A31DD /* SimulationView.swift in Sources */,
 				72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */,
+				F1631B16FD79824B993B409C /* TripRecorder.swift in Sources */,
+				71452776C3B39EEF7E00ACFA /* TripStats.swift in Sources */,
+				C53BB22BBBD4EEF105D05A00 /* TripViews.swift in Sources */,
 				FB0CE19D5350404DEAC50FD1 /* WatchBridge.swift in Sources */,
 				A54E9DB02C00724FCC0BBF82 /* WorkPlaces.swift in Sources */,
 				8DDC50E3501016B7EE1F233D /* ZoneDrawView.swift in Sources */,

@@ -241,6 +241,8 @@ private struct TodayContent: View {
 
             zoneSection(now: now)
 
+            TripSection(isVehicle: isVehicle, isWorking: isWorking)
+
             incidentsSection
 
             baseSection

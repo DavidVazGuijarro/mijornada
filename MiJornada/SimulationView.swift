@@ -68,6 +68,22 @@ struct SimulationView: View {
                     ClockService.toggleService(context)
                     say(L("Servicio activo alternado (solo con turno abierto)."))
                 }
+                Button("Inicio o fin de viaje") {
+                    if ClockService.openTrips(context).isEmpty {
+                        ClockService.startTrip(context)
+                        say("Viaje iniciado (solo con turno abierto).")
+                    } else {
+                        ClockService.finishTrip(context)
+                        say("Viaje terminado.")
+                    }
+                }
+                Button("Añadir viaje de ejemplo") {
+                    let now = Date()
+                    let trip = Trip(start: now.addingTimeInterval(-1500), end: now, points: SampleTrip.make(end: now))
+                    context.insert(trip)
+                    try? context.save()
+                    say("Viaje de ejemplo añadido.")
+                }
                 Button("Pulsar Vuelta a zona de trabajo") {
                     ClockService.startReturn(context)
                     say(L("Regreso a la zona iniciado (solo con turno abierto)."))
@@ -149,6 +165,26 @@ struct SimulationView: View {
         try? context.save()
         ShiftSync.refresh(context)
         say(L("Datos de ejemplo borrados."))
+    }
+}
+
+/// Recorrido sintético para probar la pantalla de viajes sin salir a la calle.
+enum SampleTrip {
+    static func make(end: Date) -> [TripPoint] {
+        var result: [TripPoint] = []
+        var lat = 41.4300, lon = 2.2150
+        var t = end.timeIntervalSinceReferenceDate - 1500
+        for step in 0..<150 {
+            let stopped = (60..<75).contains(step)
+            let speed = stopped ? 0.0 : 8 + 6 * sin(Double(step) / 9)
+            if !stopped {
+                lat += speed * 10 * 0.8e-5 / 10 * 0.9
+                lon += speed * 10 * 0.5e-5 / 10
+            }
+            result.append(TripPoint(t: t, lat: lat, lon: lon, speed: speed, acc: 5).rounded())
+            t += 10
+        }
+        return result
     }
 }
 #endif
