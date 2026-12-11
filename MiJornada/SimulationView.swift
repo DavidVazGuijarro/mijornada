@@ -8,12 +8,21 @@ import CoreLocation
 /// que llegarían desde un widget, la isla dinámica o el reloj, para poder probar todo sin salir a la calle.
 struct SimulationView: View {
     @Environment(\.modelContext) private var context
+    @EnvironmentObject private var pro: ProStore
+    @AppStorage(ProStore.debugForceKey) private var forcePro = false
     @State private var message: String?
 
     private let farAway = CLLocationCoordinate2D(latitude: 40.4168, longitude: -3.7038)
 
     var body: some View {
         Form {
+            Section {
+                Toggle("Forzar Pro (solo pruebas)", isOn: $forcePro)
+                    .onChange(of: forcePro) { pro.debugSetForced(forcePro) }
+            } footer: {
+                Text("Activa todo lo de Pro sin comprar. La sincronización con iCloud solo se activa al reiniciar la app.")
+            }
+
             Section {
                 Button("Pedir permiso de notificaciones") {
                     Task {

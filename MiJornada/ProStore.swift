@@ -95,7 +95,20 @@ final class ProStore: ObservableObject {
         await transaction.finish()
     }
 
+    #if DEBUG
+    /// Solo desarrollo: fuerza Pro sin comprar nada (se activa desde el panel de simulación).
+    static let debugForceKey = "debugForcePro"
+
+    func debugSetForced(_ on: Bool) {
+        UserDefaults.standard.set(on, forKey: Self.debugForceKey)
+        Task { await updateEntitlements() }
+    }
+    #endif
+
     private func setPro(_ value: Bool) {
+        #if DEBUG
+        let value = value || UserDefaults.standard.bool(forKey: Self.debugForceKey)
+        #endif
         isPro = value
         UserDefaults.standard.set(value, forKey: Prefs.isProCached)
     }
