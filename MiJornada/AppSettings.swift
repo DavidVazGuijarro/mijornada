@@ -32,6 +32,8 @@ enum Prefs {
     static let baseArrivedAt = "baseArrivedAt"
     /// En modo conductor: empezar a contar sola a la hora de inicio si ya estás en base.
     static let autoStartAtBase = "autoStartAtBase"
+    /// Avisar con una notificación cada vez que se detecta una llegada o salida de base (por defecto, sí).
+    static let baseNotices = "baseNotices"
     /// Si deshaces el inicio automático, la hora que has rechazado (segundos desde 1970).
     static let autoStartDismissed = "autoStartDismissed"
     /// Listas de motivos editables (incidencias rápidas y salidas tardías de base).

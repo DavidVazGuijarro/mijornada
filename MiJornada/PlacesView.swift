@@ -161,7 +161,7 @@ private struct PlaceEditor: View {
                     if place.isZone {
                         Text("Zona de trabajo: el área donde trabajas, por ejemplo la que te marca la empresa. Se anotan tus entradas y salidas durante el turno y el tiempo que pasas fuera de ella.")
                     } else {
-                        Text("Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir.")
+                        Text("Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir. Si el parking es subterráneo, incluye en el dibujo la rampa de entrada: bajo tierra no hay GPS.")
                     }
                 }
 

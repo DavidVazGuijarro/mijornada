@@ -17,6 +17,24 @@ enum PlaceEvents {
         UserDefaults.standard.object(forKey: Prefs.autoStartAtBase) as? Bool ?? true
     }
 
+    static var baseNoticesEnabled: Bool {
+        UserDefaults.standard.object(forKey: Prefs.baseNotices) as? Bool ?? true
+    }
+
+    /// Avisa de que se ha detectado una llegada o salida de base, con la hora anotada.
+    private static func noticeBase(entering: Bool, place: String, at time: Date) {
+        guard baseNoticesEnabled else { return }
+        let hour = time.formatted(date: .omitted, time: .shortened)
+        let name = place.isEmpty ? L("la base") : place
+        NotificationCoordinator.post(
+            id: "base-event",
+            title: entering ? L("Llegada a base") : L("Salida de base"),
+            body: entering ? LF("Has llegado a %@ a las %@.", name, hour) : LF("Has salido de %@ a las %@.", name, hour),
+            category: "BASE_EVENT",
+            userInfo: ["time": time.timeIntervalSince1970]
+        )
+    }
+
     /// Nombre de la base cuando solo hay una guardada; vacío si hay varias o ninguna
     /// (con los botones manuales no sabemos en cuál estás).
     static func defaultBaseName() -> String {
@@ -178,8 +196,37 @@ enum PlaceEvents {
     /// Parada mínima que se considera "larga" y de la que se pregunta el motivo.
     private static let minStop: TimeInterval = 9 * 60
 
+    /// Red de seguridad para la base: si el sistema detecta que has estado parado junto a ella (también bajo tierra,
+    /// donde no hay GPS), anota la llegada y la salida con sus horas reales aunque el aviso de la región no llegara.
+    private static func inferBase(arrival: Date, departure: Date, coordinate: CLLocationCoordinate2D) {
+        guard isVehicleMode else { return }
+        let here = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        let bases = WorkPlaces.load().filter { !$0.isZone }
+        guard let base = bases.first(where: { place in
+            ZoneGeometry.contains(place, lat: coordinate.latitude, lon: coordinate.longitude)
+                || here.distance(from: CLLocation(latitude: place.lat, longitude: place.lon)) <= place.radius + 150
+        }) else { return }
+        let context = AppContainer.shared.mainContext
+        let now = Date()
+        if arrival != .distantPast, arrival <= now {
+            let last = ClockService.lastBaseEvent(context)
+            if last == nil || (last?.leaving == true && (last?.time ?? .distantPast) < arrival) {
+                enter(place: base.name, at: arrival, auto: true)
+                UserDefaults.standard.set(1, forKey: "baseIn-\(base.id.uuidString)")
+            }
+        }
+        if departure != .distantFuture, departure <= now {
+            let last = ClockService.lastBaseEvent(context)
+            if let last, !last.leaving, last.time < departure {
+                exit(place: base.name, at: departure, auto: true)
+                UserDefaults.standard.set(0, forKey: "baseIn-\(base.id.uuidString)")
+            }
+        }
+    }
+
     @discardableResult
     static func visit(arrival: Date, departure: Date, coordinate: CLLocationCoordinate2D) -> Bool {
+        inferBase(arrival: arrival, departure: departure, coordinate: coordinate)
         guard arrival != .distantPast, departure != .distantFuture, departure.timeIntervalSince(arrival) >= minStop else { return false }
 
         // Las paradas en la propia base ya quedan reflejadas por las salidas y vueltas.
@@ -230,12 +277,12 @@ enum PlaceEvents {
             GeofenceManager.shared.evaluateNow()
             GeofenceManager.shared.syncTracking()
             #else
-            if entering { enter(place: place.name) } else { exit(place: place.name) }
+            if entering { enter(place: place.name, auto: true) } else { exit(place: place.name, auto: true) }
             #endif
         } else if entering {
-            enter(place: place.name)
+            enter(place: place.name, auto: true)
         } else {
-            exit(place: place.name)
+            exit(place: place.name, auto: true)
         }
     }
 
@@ -259,7 +306,7 @@ enum PlaceEvents {
                 // Primera lectura estando ya dentro: solo se anota si el último movimiento no fue ya una llegada.
                 let last = ClockService.lastBaseEvent(AppContainer.shared.mainContext)
                 if previous != nil || last == nil || last?.leaving == true {
-                    enter(place: base.name, at: when)
+                    enter(place: base.name, at: when, auto: true)
                 }
             } else {
                 guard previous == 1 else {
@@ -269,7 +316,7 @@ enum PlaceEvents {
                 let away = ZoneGeometry.edgeDistance(polygon, lat: coordinate.latitude, lon: coordinate.longitude)
                 guard away >= baseExitMargin else { continue }
                 defaults.set(0, forKey: key)
-                exit(place: base.name, at: when)
+                exit(place: base.name, at: when, auto: true)
             }
         }
     }
@@ -324,10 +371,11 @@ enum PlaceEvents {
         return event
     }
 
-    static func enter(place: String, at time: Date = Date()) {
+    static func enter(place: String, at time: Date = Date(), auto: Bool = false) {
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
             let now = time
+            if auto { noticeBase(entering: true, place: place, at: now) }
             ClockService.logBaseEvent(context, leaving: false, at: now, place: place)
             if ClockService.openEntries(context).isEmpty {
                 // Llegas a base: se anota. La jornada empieza a la hora de inicio de tu turno.
@@ -346,10 +394,11 @@ enum PlaceEvents {
         notifyClockedIn(entry, body: LF("Has llegado al trabajo: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
     }
 
-    static func exit(place: String, at time: Date = Date()) {
+    static func exit(place: String, at time: Date = Date(), auto: Bool = false) {
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
             let now = time
+            if auto { noticeBase(entering: false, place: place, at: now) }
             let open = ClockService.openEntries(context)
             let firstDeparture = open.map(\.start).min().map { !ClockService.hasDeparture(since: $0, in: context) } ?? true
             let event = ClockService.logBaseEvent(context, leaving: true, at: now, place: place)

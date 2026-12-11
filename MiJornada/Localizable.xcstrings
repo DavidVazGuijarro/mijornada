@@ -1646,6 +1646,41 @@
         }
       }
     },
+    "Avisarme al llegar y salir de base" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisa'm en arribar i sortir de base"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify me when I arrive at and leave base"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisarme al llegar y salir de base"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abisatu basera iristean eta irtetean"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisarme ao chegar e saír da base"
+          }
+        }
+      }
+    },
     "Aviso" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2171,37 +2206,37 @@
         }
       }
     },
-    "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir." : {
+    "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir. Si el parking es subterráneo, incluye en el dibujo la rampa de entrada: bajo tierra no hay GPS." : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: el lloc on comences i acabes la jornada, per exemple on reculls el cotxe. Si un cercle toca una carretera, dibuixa-la al mapa perquè passar per la via no compti com entrar o sortir."
+            "value" : "Base: el lloc on comences i acabes la jornada, per exemple on reculls el cotxe. Si un cercle toca una carretera, dibuixa-la al mapa perquè passar per la via no compti com entrar o sortir. Si el pàrquing és subterrani, inclou al dibuix la rampa d'entrada: sota terra no hi ha GPS."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: the place where you start and end your shift, for example where you pick up the car. If a circle touches a road, draw the base on the map so driving past on that road doesn't count as entering or leaving."
+            "value" : "Base: the place where you start and end your shift, for example where you pick up the car. If a circle touches a road, draw the base on the map so driving past on that road doesn't count as entering or leaving. If the car park is underground, include the entrance ramp in the drawing: there is no GPS underground."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir."
+            "value" : "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir. Si el parking es subterráneo, incluye en el dibujo la rampa de entrada: bajo tierra no hay GPS."
           }
         },
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basea: lanaldia hasi eta amaitzen duzun lekua, adibidez autoa hartzen duzuna. Zirkulu batek errepide bat ukitzen badu, marraztu basea mapan, errepidetik pasatzea sartzea edo irtetea izan ez dadin."
+            "value" : "Basea: lanaldia hasi eta amaitzen duzun lekua, adibidez autoa hartzen duzuna. Zirkulu batek errepide bat ukitzen badu, marraztu basea mapan, errepidetik pasatzeak sartzea edo irtetea izan ez dadin. Aparkalekua lur azpian badago, sartu marrazkian sarrerako arrapala: lur azpian ez dago GPSrik."
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: o sitio onde empezas e acabas a xornada, por exemplo onde recolles o coche. Se un círculo toca unha estrada, debúxaa no mapa para que pasar pola vía non conte como entrar ou saír."
+            "value" : "Base: o sitio onde empezas e acabas a xornada, por exemplo onde recolles o coche. Se un círculo toca unha estrada, debúxaa no mapa para que pasar pola vía non conte como entrar ou saír. Se o aparcadoiro é subterráneo, inclúe no debuxo a rampla de entrada: baixo terra non hai GPS."
           }
         }
       }
@@ -2937,6 +2972,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Con 14 pagas, a extra xérase por semestres naturais (de xaneiro a xuño e de xullo a decembro)."
+          }
+        }
+      }
+    },
+    "Concede la ubicación «Siempre» en los Ajustes de iOS para que anote tus llegadas y salidas." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concedeix la ubicació «Sempre» als Ajustos d'iOS perquè anoti les teves arribades i sortides."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow \"Always\" location in iOS Settings so it can log your arrivals and departures."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concede la ubicación «Siempre» en los Ajustes de iOS para que anote tus llegadas y salidas."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eman «Beti» kokapena iOSko Ezarpenetan zure iritsierak eta irteerak erregistratzeko."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Concede a ubicación «Sempre» nos Axustes de iOS para que anote as túas chegadas e saídas."
           }
         }
       }
@@ -8261,6 +8331,41 @@
         }
       }
     },
+    "Has llegado a %@ a las %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has arribat a %@ a les %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You arrived at %@ at %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has llegado a %@ a las %@."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@(e)ra iritsi zara %@(e)tan."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chegaches a %@ ás %@."
+          }
+        }
+      }
+    },
     "Has llegado al trabajo: entrada a las %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -8292,6 +8397,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chegaches ao traballo: entrada ás %@."
+          }
+        }
+      }
+    },
+    "Has salido de %@ a las %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has sortit de %@ a les %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You left %@ at %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has salido de %@ a las %@."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@(e)tik irten zara %@(e)tan."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saíches de %@ ás %@."
           }
         }
       }
@@ -10676,6 +10816,41 @@
         }
       }
     },
+    "La detección automática de base no está activa" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La detecció automàtica de base no està activa"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic base detection is off"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La detección automática de base no está activa"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basearen detekzio automatikoa ez dago aktibo"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A detección automática de base non está activa"
+          }
+        }
+      }
+    },
     "La indemnización es una función Pro." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -11302,6 +11477,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feito"
+          }
+        }
+      }
+    },
+    "Llegada a base" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arribada a base"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrived at base"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegada a base"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basera iritsiera"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chegada á base"
           }
         }
       }
@@ -16253,7 +16463,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Left the base"
+            "value" : "Left base"
           }
         },
         "es" : {
@@ -16265,13 +16475,13 @@
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basetik irtetea"
+            "value" : "Basetik irteera"
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saída de base"
+            "value" : "Saída da base"
           }
         }
       }
@@ -20682,6 +20892,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "indefinido"
+          }
+        }
+      }
+    },
+    "la base" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la base"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the base"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "la base"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "basea"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a base"
           }
         }
       }

@@ -31,6 +31,7 @@ struct SettingsView: View {
     #endif
     @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
     @AppStorage(Prefs.autoStartAtBase) private var autoStartAtBase = true
+    @AppStorage(Prefs.baseNotices) private var baseNotices = true
     @State private var language = AppLanguage.stored
 
     /// Lunes a domingo (valores de `Calendar.weekday`).
@@ -446,6 +447,10 @@ struct SettingsView: View {
                 PlacesView()
             } label: {
                 Label("Bases y zonas", systemImage: "mappin.and.ellipse")
+            }
+
+            if workPlace == "vehicle" {
+                Toggle("Avisarme al llegar y salir de base", isOn: $baseNotices)
             }
 
             if geofenceOn && !geofence.isAlways {

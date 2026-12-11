@@ -54,6 +54,10 @@ private struct TodayContent: View {
 
     @Environment(\.modelContext) private var context
     private let reader = RulesReader()
+    #if os(iOS)
+    @ObservedObject private var geofence = GeofenceManager.shared
+    @AppStorage(Prefs.geofenceOn) private var geofenceOn = false
+    #endif
 
     @Query private var recentEntries: [TimeEntry]
     @Query private var marks: [DayMark]
@@ -169,6 +173,8 @@ private struct TodayContent: View {
             Text(headerTitle)
                 .font(.title3)
                 .foregroundStyle(.secondary)
+
+            autoWarning
 
             if let old = forgottenEntry {
                 HStack(spacing: 8) {
@@ -308,6 +314,34 @@ private struct TodayContent: View {
     }
 
     // MARK: - Modo conductor
+
+    /// Aviso cuando la detección automática de base no puede funcionar por falta de permiso.
+    @ViewBuilder
+    private var autoWarning: some View {
+        #if os(iOS)
+        if geofenceOn && !geofence.isAlways {
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+            } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "location.slash.fill").foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("La detección automática de base no está activa").font(.footnote.weight(.semibold))
+                        Text("Concede la ubicación «Siempre» en los Ajustes de iOS para que anote tus llegadas y salidas.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.leading)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: "chevron.right").font(.caption.weight(.bold)).foregroundStyle(.tertiary)
+                }
+                .padding(12)
+                .mjCardBackground(tint: .orange)
+            }
+            .buttonStyle(.plain)
+        }
+        #endif
+    }
 
     @ViewBuilder
     private var baseButtons: some View {
