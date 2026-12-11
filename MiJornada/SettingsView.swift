@@ -43,9 +43,17 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                if show(.general) {
+                    Section {
+                        SettingsHero(dailyHours: dailyHours, days: weekdayOrder.filter { mask & (1 << ($0 - 1)) != 0 }.count, isPro: pro.isPro)
+                            .listRowInsets(EdgeInsets())
+                            .listRowBackground(Color.clear)
+                    }
+                }
+
                 Group {
                 if show(.shift) {
-                Section("Turno") {
+                Section {
                     Button {
                         showShiftSetup = true
                     } label: {
@@ -54,11 +62,13 @@ struct SettingsView: View {
                     Text("Días, horas de entrada y salida, hora de pago, descanso y horas nocturnas.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    MJTitle("Turno", systemImage: "moon.stars").textCase(nil)
                 }
                 }
 
                 if show(.shift) {
-                Section("Jornada") {
+                Section {
                     Stepper(value: $dailyHours, in: 1...12, step: 0.5) {
                         LabeledContent("Horas por día", value: "\(dailyHours.formatted()) h")
                     }
@@ -68,11 +78,13 @@ struct SettingsView: View {
                     Text("Marca los días en que EMPIEZAS a trabajar.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    MJTitle("Jornada", systemImage: "calendar.badge.clock").textCase(nil)
                 }
                 }
 
                 if show(.shift) {
-                Section("Recordatorios") {
+                Section {
                     Toggle("Avisar para fichar la entrada", isOn: $reminderInOn)
                     if reminderInOn {
                         DatePicker("Hora de entrada", selection: timeBinding($reminderInMinutes), displayedComponents: .hourAndMinute)
@@ -84,11 +96,13 @@ struct SettingsView: View {
                     Text("Los avisos se repiten los días laborables que hayas marcado.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    MJTitle("Recordatorios", systemImage: "bell").textCase(nil)
                 }
                 }
 
                 if show(.general) {
-                Section("Idioma") {
+                Section {
                     Picker("Idioma de la app", selection: $language) {
                         ForEach(AppLanguage.allCases) { option in
                             Text(option.displayName).tag(option)
@@ -97,6 +111,8 @@ struct SettingsView: View {
                     Text("El cambio se aplica al volver a abrir la app.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    MJTitle("Idioma", systemImage: "globe").textCase(nil)
                 }
                 }
 
@@ -104,7 +120,7 @@ struct SettingsView: View {
                 Section {
                     Toggle("Avisar si sigo con la entrada abierta al acabar el turno", isOn: $smartExit)
                 } header: {
-                    Text("Aviso de fin de turno")
+                    MJTitle("Aviso de fin de turno", systemImage: "bell.badge").textCase(nil)
                 } footer: {
                     Text("Te pregunta si has acabado cuando pasa la hora de salida de tu turno. Si dices que sí, la salida se registra a esa hora.")
                 }
@@ -125,7 +141,7 @@ struct SettingsView: View {
                         Label("Bases y zonas", systemImage: "mappin.and.ellipse")
                     }
                 } header: {
-                    Text("Zonas de trabajo")
+                    MJTitle("Zonas de trabajo", systemImage: "map").textCase(nil)
                 } footer: {
                     Text("Dibuja tu base y la zona de trabajo en un mapa. La vigilancia automática solo funciona en el iPhone.")
                 }
@@ -140,14 +156,14 @@ struct SettingsView: View {
                     TextField("Tu nombre", text: $reportName)
                     TextField("Empresa", text: $reportCompany)
                 } header: {
-                    Text("Datos del informe")
+                    MJTitle("Datos del informe", systemImage: "doc.text").textCase(nil)
                 } footer: {
                     Text("Salen en la cabecera del PDF para que puedas firmarlo. Se guardan solo en este dispositivo.")
                 }
                 }
 
                 if show(.general) {
-                Section("Mi Jornada Pro") {
+                Section {
                     if pro.isPro {
                         Label("Pro activo", systemImage: "checkmark.seal")
                         Text("La sincronización con iCloud se activa al reiniciar la app. Necesitas iniciar sesión en iCloud en este dispositivo.")
@@ -163,6 +179,8 @@ struct SettingsView: View {
                     Button("Restaurar compras") {
                         Task { await pro.restore() }
                     }
+                } header: {
+                    MJTitle("Mi Jornada Pro", systemImage: "sparkles").textCase(nil)
                 }
                 }
 
@@ -189,7 +207,7 @@ struct SettingsView: View {
                             .foregroundStyle(.secondary)
                     }
                 } header: {
-                    Text("Copia de seguridad")
+                    MJTitle("Copia de seguridad", systemImage: "externaldrive").textCase(nil)
                 } footer: {
                     Text("Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta.")
                 }
@@ -199,17 +217,19 @@ struct SettingsView: View {
                 Section {
                     Button("Borrar todos los datos", role: .destructive) { showWipeChoice = true }
                 } header: {
-                    Text("Borrar datos")
+                    MJTitle("Borrar datos", systemImage: "trash").textCase(nil)
                 } footer: {
                     Text("Elimina fichajes, descansos, incidencias, viajes, días marcados y nóminas de este dispositivo. Con la sincronización de iCloud de Pro, también se borran en tus otros dispositivos. Haz antes una copia de seguridad si quieres conservarlos.")
                 }
                 }
 
                 if show(.general) {
-                Section("Privacidad") {
+                Section {
                     Text("Tus datos se guardan en este dispositivo. No hay cuentas, anuncios ni analítica. Con Pro se sincronizan por tu iCloud, sin pasar por ningún servidor mío.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    MJTitle("Privacidad", systemImage: "lock.shield").textCase(nil)
                 }
                 }
 
@@ -228,16 +248,20 @@ struct SettingsView: View {
                 }
 
                 if show(.general) {
-                Section("Aviso") {
+                Section {
                     Text("Mi Jornada es un registro personal. Las cifras son estimaciones orientativas y no sustituyen el registro de la empresa ni el asesoramiento de un profesional.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                } header: {
+                    MJTitle("Aviso", systemImage: "info.circle").textCase(nil)
                 }
                 }
 
                 }
             }
             .formStyle(.grouped)
+            .scrollContentBackground(.hidden)
+            .mjPageBackground()
             .macReadable()
             .navigationTitle("Ajustes")
             #if os(macOS)
@@ -392,7 +416,7 @@ struct SettingsView: View {
                 }
             }
         } header: {
-            Text("Tipo de trabajo")
+            MJTitle("Tipo de trabajo", systemImage: "briefcase").textCase(nil)
         } footer: {
             if workPlace == "vehicle" {
                 Text("Modo conductor: botones de entrada y salida de base, incidencias rápidas y paradas. El fin de jornada siempre lo marcas tú.")
@@ -430,7 +454,7 @@ struct SettingsView: View {
                     .foregroundStyle(.orange)
             }
         } header: {
-            Text("Fichaje automático")
+            MJTitle("Fichaje automático", systemImage: "location.circle").textCase(nil)
         } footer: {
             if workPlace == "vehicle" {
                 Text("Anota llegadas y salidas de base y te pregunta por las paradas largas. La jornada cuenta desde la hora de inicio de tu turno aunque llegues antes. La ubicación se queda en tu dispositivo.")
@@ -440,4 +464,34 @@ struct SettingsView: View {
         }
     }
     #endif
+}
+
+/// Cabecera de Ajustes: la marca, el turno de un vistazo y el estado de Pro.
+private struct SettingsHero: View {
+    let dailyHours: Double
+    let days: Int
+    let isPro: Bool
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: "moon.stars.fill")
+                .font(.system(size: 30, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 64, height: 64)
+                .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.white.opacity(0.18)))
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Mi Jornada")
+                    .font(.title2.weight(.bold))
+                    .foregroundStyle(.white)
+                Text(LF("%@ h al día · %lld días a la semana", dailyHours.formatted(), days))
+                    .font(.subheadline)
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(MJ.brand))
+        .shadow(color: MJ.accent.opacity(0.3), radius: 14, y: 6)
+    }
 }

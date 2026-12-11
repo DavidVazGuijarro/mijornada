@@ -151,6 +151,7 @@ struct CalendarView: View {
                 totalsCard(totals)
 
                 if mode == .month {
+                  VStack(spacing: 12) {
                     MonthHeader(month: $month) { showPaywall = true }
 
                     LazyVGrid(columns: columns, spacing: 6) {
@@ -182,8 +183,15 @@ struct CalendarView: View {
                     }
 
                     legend(days: days, today: today)
+                  }
+                  .padding(14)
+                  .mjCardBackground()
                 } else {
-                    weekSection(wide: wide)
+                    VStack(spacing: 12) {
+                        weekSection(wide: wide)
+                    }
+                    .padding(14)
+                    .mjCardBackground()
                 }
 
                 if selecting { selectionBar }
@@ -206,21 +214,29 @@ struct CalendarView: View {
     // MARK: - Totales
 
     private func totalsCard(_ totals: PeriodTotals) -> some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), spacing: 8)], spacing: 8) {
-            StatTile(title: "Trabajado", value: Fmt.hm(totals.worked))
-            StatTile(title: "Saldo del mes", value: Fmt.signed(totals.balance), tint: totals.balance >= 0 ? .green : .orange)
-            if totals.night > 0 {
-                StatTile(title: "Nocturnas", value: Fmt.hm(totals.night))
-            }
-            if totals.extraDays > 0 {
-                StatTile(title: "Jornadas extra", value: "\(totals.extraDays) · \(Fmt.euros(totals.extraAmount))", tint: .orange)
-            }
-            if totals.vacationDays + totals.sickDays + totals.holidayDays > 0 {
-                StatTile(
-                    title: "Vacaciones / baja / festivos",
-                    value: "\(totals.vacationDays) / \(totals.sickDays) / \(totals.holidayDays)",
-                    tint: .red
-                )
+        VStack(spacing: 10) {
+            HeroSummary(
+                title: "Trabajado",
+                value: Fmt.hm(totals.worked),
+                items: [
+                    (title: "Saldo del mes", value: Fmt.signed(totals.balance)),
+                    (title: "Nocturnas", value: Fmt.hm(totals.night)),
+                    (title: "Días trabajados", value: "\(totals.daysWorked)")
+                ]
+            )
+            if totals.extraDays > 0 || totals.vacationDays + totals.sickDays + totals.holidayDays > 0 {
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 8)], spacing: 8) {
+                    if totals.extraDays > 0 {
+                        StatTile(title: "Jornadas extra", value: "\(totals.extraDays) · \(Fmt.euros(totals.extraAmount))", tint: .orange)
+                    }
+                    if totals.vacationDays + totals.sickDays + totals.holidayDays > 0 {
+                        StatTile(
+                            title: "Vacaciones / baja / festivos",
+                            value: "\(totals.vacationDays) / \(totals.sickDays) / \(totals.holidayDays)",
+                            tint: .red
+                        )
+                    }
+                }
             }
         }
     }

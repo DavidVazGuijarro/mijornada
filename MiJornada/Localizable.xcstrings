@@ -71,6 +71,41 @@
         }
       }
     },
+    "%@ h al día · %lld días a la semana" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h al dia · %lld dies a la setmana"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h a day · %lld days a week"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h al día · %lld días a la semana"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ordu egunean · %lld egun astean"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ h ao día · %lld días á semana"
+          }
+        }
+      }
+    },
     "%@ km²" : {
       "extractionState" : "manual",
       "localizations" : {
