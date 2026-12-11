@@ -61,4 +61,13 @@ final class ShiftSnapshotTests: XCTestCase {
         snapshot.apply(ShiftCommand(kind: .baseLeave, time: t0.addingTimeInterval(60)))
         XCTAssertFalse(snapshot.inBase)
     }
+
+    func testClosedShiftCannotRestartUntilUnlocked() {
+        var snapshot = ShiftSnapshot()
+        snapshot.startLockedUntil = t0.addingTimeInterval(3600)
+        snapshot.apply(ShiftCommand(kind: .toggle, time: t0))                         // bloqueado: no hace nada
+        XCTAssertFalse(snapshot.isWorking)
+        snapshot.apply(ShiftCommand(kind: .toggle, time: t0.addingTimeInterval(3600))) // ya es la hora
+        XCTAssertTrue(snapshot.isWorking)
+    }
 }

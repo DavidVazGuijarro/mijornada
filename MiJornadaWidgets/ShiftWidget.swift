@@ -42,8 +42,10 @@ struct ShiftWidgetView: View {
                     if snapshot.isWorking {
                         LiveTime(anchor: snapshot.workedAnchor, fixed: snapshot.workedFrozen ?? 0)
                             .font(.title3.monospacedDigit())
+                    } else if snapshot.isStartLocked(at: entry.date), let until = snapshot.startLockedUntil {
+                        StartLockNote(until: until)
                     } else {
-                        Text("Toca para fichar la entrada").font(.caption)
+                        Text("Toca para iniciar la jornada").font(.caption)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -57,14 +59,18 @@ struct ShiftWidgetView: View {
                             LiveTime(anchor: snapshot.workedAnchor, fixed: snapshot.workedFrozen ?? 0)
                                 .font(.system(.title, design: .rounded).weight(.semibold))
                                 .monospacedDigit()
-                            Text("Toca para fichar la salida")
+                            Text("Toca para finalizar la jornada")
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
                         } else {
                             Spacer(minLength: 0)
-                            Text("Toca para fichar la entrada")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                            if snapshot.isStartLocked(at: entry.date), let until = snapshot.startLockedUntil {
+                                StartLockNote(until: until)
+                            } else {
+                                Text("Toca para iniciar la jornada")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)

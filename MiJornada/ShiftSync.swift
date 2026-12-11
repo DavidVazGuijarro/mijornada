@@ -12,6 +12,7 @@ enum ShiftSync {
         var snapshot = ShiftSnapshot()
         snapshot.vehicleMode = PlaceEvents.isVehicleMode
         snapshot.inBase = ClockService.isInBase(context)
+        snapshot.startLockedUntil = ClockService.startLockedUntil(context, now: now)
 
         // Turno en curso
         if let open = ClockService.openEntries(context).min(by: { $0.start < $1.start }) {

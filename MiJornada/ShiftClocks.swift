@@ -38,3 +38,19 @@ struct ShiftClocks: Equatable {
         return max(0, to.timeIntervalSince(from))
     }
 }
+
+/// Tras acabar una jornada no se puede iniciar otra hasta la siguiente hora de inicio configurada.
+enum StartLock {
+    /// Primera hora de inicio (`minutes` desde medianoche) posterior al fin del último turno.
+    static func nextStart(after end: Date, minutes: Int, calendar: Calendar = .current) -> Date? {
+        var day = calendar.startOfDay(for: end)
+        for _ in 0..<3 {
+            if let candidate = calendar.date(byAdding: .minute, value: minutes, to: day), candidate > end {
+                return candidate
+            }
+            guard let next = calendar.date(byAdding: .day, value: 1, to: day) else { return nil }
+            day = next
+        }
+        return nil
+    }
+}

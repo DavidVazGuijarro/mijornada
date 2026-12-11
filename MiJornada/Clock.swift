@@ -108,10 +108,25 @@ enum ClockService {
         ShiftSync.refresh(context)
     }
 
-    /// Ficha la entrada si no hay ya un turno abierto. Devuelve el tramo creado.
+    /// Hasta cuándo no se puede iniciar jornada: acabado un turno, no se abre otro hasta la siguiente hora de
+    /// inicio configurada. `early` adelanta ese momento (se usa en los fichajes automáticos por ubicación,
+    /// para que llegar un poco antes no se pierda). `nil` si se puede iniciar ya.
+    static func startLockedUntil(_ context: ModelContext, now: Date = Date(), early: TimeInterval = 0) -> Date? {
+        guard let minutes = UserDefaults.standard.object(forKey: Prefs.shiftStart) as? Int, minutes >= 0 else { return nil }
+        let from = now.addingTimeInterval(-3 * 86_400)
+        let recent = (try? context.fetch(FetchDescriptor<TimeEntry>(predicate: #Predicate { $0.start >= from }))) ?? []
+        guard let lastEnd = recent.compactMap(\.end).max(),
+              let next = StartLock.nextStart(after: lastEnd, minutes: minutes) else { return nil }
+        let until = next.addingTimeInterval(-early)
+        return until > now ? until : nil
+    }
+
+    /// Ficha la entrada si no hay ya un turno abierto y no está cerrada la jornada de hoy.
+    /// Devuelve el tramo creado.
     @discardableResult
-    static func clockIn(_ context: ModelContext, at date: Date = Date()) -> TimeEntry? {
+    static func clockIn(_ context: ModelContext, at date: Date = Date(), automatic: Bool = false) -> TimeEntry? {
         guard openEntries(context).isEmpty else { return nil }
+        guard startLockedUntil(context, now: date, early: automatic ? 3600 : 0) == nil else { return nil }
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["ask-start"])
         let entry = TimeEntry(start: date)
         context.insert(entry)
@@ -141,8 +156,7 @@ enum ClockService {
     @discardableResult
     static func toggle(_ context: ModelContext, at date: Date = Date()) -> Bool {
         if openEntries(context).isEmpty {
-            clockIn(context, at: date)
-            return true
+            return clockIn(context, at: date) != nil
         }
         clockOut(context, at: date)
         return false

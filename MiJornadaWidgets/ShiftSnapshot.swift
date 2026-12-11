@@ -37,6 +37,13 @@ struct ShiftSnapshot: Codable, Equatable {
     /// Modo conductor: hay botones de base. `inBase` es el último movimiento de base conocido.
     var vehicleMode = false
     var inBase = false
+    /// Acabada la jornada, no se puede iniciar otra hasta esta hora (la siguiente hora de inicio).
+    var startLockedUntil: Date?
+
+    func isStartLocked(at date: Date) -> Bool {
+        guard !isWorking, let startLockedUntil else { return false }
+        return startLockedUntil > date
+    }
 
     var weekWorked: Double = 0
     var weekExpected: Double = 0
@@ -78,7 +85,7 @@ struct ShiftSnapshot: Codable, Equatable {
         let time = command.time
         switch command.kind {
         case .toggle:
-            if isWorking { finish(at: time) } else { begin(at: time) }
+            if isWorking { finish(at: time) } else if !isStartLocked(at: time) { begin(at: time) }
         case .finish:
             if isWorking { finish(at: time) }
         case .incident:

@@ -130,4 +130,23 @@ final class CalcTests: XCTestCase {
         let figures = Calc.dayFigures(day: date(2026, 12, 6), entries: [entry], rules: nightRules, rests: [first, second], now: date(2026, 12, 7, 6), calendar: calendar)
         XCTAssertEqual(figures.worked, 9 * 3600 - 40 * 60, accuracy: 1)
     }
+
+    // MARK: - Bloqueo de inicio
+
+    func testStartLockAfterNightShiftEndsAtNextStartTime() {
+        // Acaba el lunes a las 05:11: la siguiente jornada, el lunes a las 19:40.
+        let next = StartLock.nextStart(after: date(2026, 12, 7, 5, 11), minutes: 19 * 60 + 40, calendar: calendar)
+        XCTAssertEqual(next, date(2026, 12, 7, 19, 40))
+    }
+
+    func testStartLockAfterStartTimeMovesToNextDay() {
+        // Acaba a las 20:30, ya pasada la hora de inicio de hoy: hasta mañana.
+        let next = StartLock.nextStart(after: date(2026, 12, 7, 20, 30), minutes: 19 * 60 + 40, calendar: calendar)
+        XCTAssertEqual(next, date(2026, 12, 8, 19, 40))
+    }
+
+    func testStartLockForDayShift() {
+        let next = StartLock.nextStart(after: date(2026, 12, 7, 16, 0), minutes: 8 * 60, calendar: calendar)
+        XCTAssertEqual(next, date(2026, 12, 8, 8, 0))
+    }
 }

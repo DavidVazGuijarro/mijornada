@@ -35,11 +35,14 @@ struct DayWidgetView: View {
 
             HStack(spacing: 8) {
                 if snapshot.isWorking {
-                    WidgetButton(intent: ToggleShiftIntent(), title: "Salir", symbol: "stop.fill", tint: .red)
+                    WidgetButton(intent: ToggleShiftIntent(), title: "Finalizar", symbol: "stop.fill", tint: .red)
                     WidgetButton(intent: RestIntent(), title: snapshot.onRest ? "Seguir" : "Descanso", symbol: snapshot.onRest ? "play.fill" : "cup.and.saucer", tint: .blue)
                     WidgetButton(intent: IncidentIntent(), title: snapshot.onIncident ? "Resuelta" : "Incidencia", symbol: "exclamationmark.bubble", tint: .orange)
+                } else if snapshot.isStartLocked(at: entry.date), let until = snapshot.startLockedUntil {
+                    StartLockNote(until: until)
+                        .frame(maxWidth: .infinity)
                 } else {
-                    WidgetButton(intent: ToggleShiftIntent(), title: "Fichar entrada", symbol: "play.fill", tint: .green)
+                    WidgetButton(intent: ToggleShiftIntent(), title: "Iniciar jornada", symbol: "play.fill", tint: .green)
                 }
                 if snapshot.vehicleMode {
                     WidgetButton(

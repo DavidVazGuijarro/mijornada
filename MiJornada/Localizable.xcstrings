@@ -14281,6 +14281,41 @@
         }
       }
     },
+    "Si necesitas registrar algo antes, usa Añadir un registro.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si necesitas registrar algo antes, usa Añadir un registro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you need to log something earlier, use Add a record."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si necessites registrar alguna cosa abans, fes servir Afegeix un registre."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se precisas rexistrar algo antes, usa Engadir un rexistro."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lehenago zerbait erregistratu behar baduzu, erabili Gehitu erregistro bat."
+          }
+        }
+      }
+    },
     "Empezar descanso": {
       "extractionState": "manual",
       "localizations": {
@@ -14876,6 +14911,41 @@
         }
       }
     },
+    "Jornada cerrada. Podrás iniciar la siguiente a las %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jornada cerrada. Podrás iniciar la siguiente a las %@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shift closed. You can start the next one at %@."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jornada tancada. Podràs iniciar la següent a les %@."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xornada pechada. Poderás iniciar a seguinte ás %@."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanaldia itxita. Hurrengoa %@(e)tan hasi ahal izango duzu."
+          }
+        }
+      }
+    },
     "Turno del %@": {
       "extractionState": "manual",
       "localizations": {
@@ -15191,72 +15261,72 @@
         }
       }
     },
-    "Salir": {
+    "Finalizar jornada": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salir"
+            "value": "Finalizar jornada"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Out"
+            "value": "End shift"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sortir"
+            "value": "Finalitza la jornada"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saír"
+            "value": "Finalizar xornada"
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Irten"
+            "value": "Amaitu lanaldia"
           }
         }
       }
     },
-    "Entrar": {
+    "Iniciar jornada": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entrar"
+            "value": "Iniciar jornada"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In"
+            "value": "Start shift"
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entrar"
+            "value": "Inicia la jornada"
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entrar"
+            "value": "Iniciar xornada"
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sartu"
+            "value": "Hasi lanaldia"
           }
         }
       }

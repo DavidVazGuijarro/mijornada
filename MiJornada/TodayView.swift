@@ -171,19 +171,36 @@ private struct TodayContent: View {
                 .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.opacity(0.15)))
             }
 
+            let lock = isWorking ? nil : ClockService.startLockedUntil(context, now: now)
+
             Button(action: toggle) {
                 VStack(spacing: 6) {
                     Image(systemName: isWorking ? "stop.fill" : "play.fill")
                         .font(.system(size: 40))
-                    Text(isWorking ? LocalizedStringKey("Salir") : LocalizedStringKey("Entrar"))
-                        .font(.title2.bold())
+                    Text(isWorking ? LocalizedStringKey("Finalizar jornada") : LocalizedStringKey("Iniciar jornada"))
+                        .font(.title3.bold())
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.7)
+                        .padding(.horizontal, 16)
                 }
                 .frame(width: 180, height: 180)
                 .foregroundStyle(.white)
-                .background(Circle().fill(isWorking ? Color.red : Color.green))
+                .background(Circle().fill(isWorking ? Color.red : (lock == nil ? Color.green : Color.gray)))
             }
             .buttonStyle(.plain)
+            .disabled(lock != nil)
             .accessibilityLabel(isWorking ? L("Fichar salida") : L("Fichar entrada"))
+
+            if let lock {
+                VStack(spacing: 2) {
+                    Text(LF("Jornada cerrada. Podrás iniciar la siguiente a las %@.", lock.formatted(date: .omitted, time: .shortened)))
+                        .font(.footnote)
+                    Text("Si necesitas registrar algo antes, usa Añadir un registro.")
+                        .font(.caption2)
+                }
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            }
 
             if isWorking {
                 Button {

@@ -29,13 +29,22 @@ struct WatchContentView: View {
                     }
                 }
 
-                Button {
-                    model.send(.toggle)
-                } label: {
-                    Label(snapshot.isWorking ? "Salir" : "Fichar entrada", systemImage: snapshot.isWorking ? "stop.fill" : "play.fill")
-                        .frame(maxWidth: .infinity)
+                if snapshot.isStartLocked(at: Date()), let until = snapshot.startLockedUntil {
+                    HStack(spacing: 4) {
+                        Text("Podrás iniciar a las")
+                        Text(until, style: .time)
+                    }
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                } else {
+                    Button {
+                        model.send(.toggle)
+                    } label: {
+                        Label(snapshot.isWorking ? "Finalizar jornada" : "Iniciar jornada", systemImage: snapshot.isWorking ? "stop.fill" : "play.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .tint(snapshot.isWorking ? .red : .green)
                 }
-                .tint(snapshot.isWorking ? .red : .green)
 
                 if snapshot.vehicleMode {
                     Button {

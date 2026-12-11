@@ -67,6 +67,22 @@ struct WidgetButton<I: AppIntent>: View {
     }
 }
 
+/// Aviso de que la jornada de hoy está cerrada y cuándo se puede iniciar la siguiente.
+struct StartLockNote: View {
+    let until: Date
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text("Podrás iniciar a las")
+            Text(until, style: .time)
+        }
+        .font(.caption2)
+        .foregroundStyle(.secondary)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+    }
+}
+
 struct ShiftEntry: TimelineEntry {
     let date: Date
     let snapshot: ShiftSnapshot
@@ -90,7 +106,12 @@ struct ShiftProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ShiftEntry>) -> Void) {
         let entry = ShiftEntry(date: .now, snapshot: ShiftSnapshotStore.load())
+        var entries = [entry]
+        // Cuando termina el bloqueo de inicio, el widget vuelve a ofrecer iniciar la jornada.
+        if let until = entry.snapshot.startLockedUntil, until > .now {
+            entries.append(ShiftEntry(date: until, snapshot: entry.snapshot))
+        }
         // La app recarga los widgets cada vez que cambia algo; esto es solo un respaldo.
-        completion(Timeline(entries: [entry], policy: .after(.now.addingTimeInterval(15 * 60))))
+        completion(Timeline(entries: entries, policy: .after(.now.addingTimeInterval(15 * 60))))
     }
 }

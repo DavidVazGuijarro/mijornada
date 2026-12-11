@@ -66,7 +66,7 @@ enum PlaceEvents {
         let recent = (try? context.fetch(FetchDescriptor<TimeEntry>(predicate: #Predicate { $0.start >= cutoff }))) ?? []
         guard !recent.contains(where: { ($0.end ?? .distantFuture) > arrival }) else { return nil }
 
-        guard let entry = ClockService.clockIn(context, at: start) else { return nil }
+        guard let entry = ClockService.clockIn(context, at: start, automatic: true) else { return nil }
         UserDefaults.standard.removeObject(forKey: Prefs.baseArrivedAt)
         if start == arrival {
             // Llegaste con el turno ya empezado: se avisa al momento. Si no, el aviso de la hora de inicio ya salió.
@@ -258,7 +258,7 @@ enum PlaceEvents {
             ShiftSync.refresh(context)
             return
         }
-        guard let entry = ClockService.clockIn(context) else { return }
+        guard let entry = ClockService.clockIn(context, automatic: true) else { return }
         notifyClockedIn(entry, body: LF("Has llegado al trabajo: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
     }
 
@@ -275,7 +275,7 @@ enum PlaceEvents {
                 UserDefaults.standard.removeObject(forKey: Prefs.baseArrivedAt)
                 let start = registeredStart(arrival: arrival, now: now)
                 // Si dijiste "Deshacer" al inicio automático de esa hora, salir de base no lo reabre.
-                if !wasDismissed(start), let entry = ClockService.clockIn(context, at: start) {
+                if !wasDismissed(start), let entry = ClockService.clockIn(context, at: start, automatic: true) {
                     notifyClockedIn(entry, body: LF("Has salido de base: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
                 }
                 askLateReason(event: event)
