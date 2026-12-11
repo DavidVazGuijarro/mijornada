@@ -285,21 +285,22 @@ private struct TodayContent: View {
                 Button {
                     editing = DaySelection(date: focusDay)
                 } label: {
-                    Label("Editar el día", systemImage: "pencil")
+                    ActionTile(title: "Editar el día", systemImage: "pencil", tint: .teal)
                 }
+                .buttonStyle(.plain)
             }
         }
 
         // Con ventana ancha (Mac, iPad): el botón y el contador a la izquierda y el detalle a la derecha.
         ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top, spacing: 36) {
-                primary.frame(width: 400)
+            HStack(alignment: .top, spacing: 28) {
+                primary.padding(24).frame(width: 440).mjCardBackground()
                 secondary.frame(maxWidth: .infinity)
             }
             .frame(minWidth: 860)
 
-            VStack(spacing: 24) {
-                primary
+            VStack(spacing: 20) {
+                primary.padding(20).frame(maxWidth: .infinity).mjCardBackground()
                 secondary
             }
             .frame(maxWidth: 520)
@@ -316,19 +317,15 @@ private struct TodayContent: View {
                     PlaceEvents.enter(place: PlaceEvents.defaultBaseName())
                 } label: {
                     Label("Entro en base", systemImage: "arrow.down.left.circle")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(inBase ? Color.gray : Color.accentColor)
+                .buttonStyle(BaseButtonStyle(active: !inBase))
 
                 Button {
                     PlaceEvents.exit(place: PlaceEvents.defaultBaseName())
                 } label: {
                     Label("Salgo de base", systemImage: "arrow.up.right.circle")
-                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(inBase ? Color.accentColor : Color.gray)
+                .buttonStyle(BaseButtonStyle(active: inBase))
             }
         }
     }
@@ -650,9 +647,9 @@ private struct TodayContent: View {
             Button {
                 showIncidentComposer = true
             } label: {
-                Label("Registrar una incidencia", systemImage: "exclamationmark.bubble")
+                ActionTile(title: "Registrar una incidencia", systemImage: "exclamationmark.bubble", tint: .orange)
             }
-            .buttonStyle(.bordered)
+            .buttonStyle(.plain)
 
             let resolved = focusIncidents.filter { !$0.isOpen }
             if !resolved.isEmpty {

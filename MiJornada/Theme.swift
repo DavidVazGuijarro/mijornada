@@ -43,7 +43,13 @@ extension View {
 
     /// Fondo de página para pantallas con tarjetas.
     func mjPageBackground() -> some View {
-        background(MJ.page.ignoresSafeArea())
+        background(
+            ZStack {
+                MJ.page
+                LinearGradient(colors: [MJ.accent.opacity(0.07), MJ.accent.opacity(0.0)], startPoint: .top, endPoint: .center)
+            }
+            .ignoresSafeArea()
+        )
     }
 }
 
@@ -151,5 +157,56 @@ struct ToolTile: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .mjCardBackground()
+    }
+}
+
+/// Botón de acción en forma de tarjeta: icono de color, texto y, si es un menú, su flecha.
+struct ActionTile: View {
+    let title: LocalizedStringKey
+    let systemImage: String
+    var tint: Color = MJ.accent
+    var showsChevron = false
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: systemImage)
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.white)
+                .frame(width: 34, height: 34)
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(
+                    LinearGradient(colors: [tint, tint.opacity(0.72)], startPoint: .topLeading, endPoint: .bottomTrailing)))
+            Text(title)
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(.primary)
+            Spacer(minLength: 0)
+            Image(systemName: showsChevron ? "chevron.down" : "chevron.right")
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .mjCardBackground()
+        .contentShape(Rectangle())
+    }
+}
+
+/// Entrar o salir de base: el botón que toca ahora va relleno con la marca; el otro, apagado.
+struct BaseButtonStyle: ButtonStyle {
+    let active: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.callout.weight(.semibold))
+            .foregroundStyle(active ? Color.white : Color.secondary)
+            .padding(.vertical, 13)
+            .frame(maxWidth: .infinity)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(active ? AnyShapeStyle(MJ.brand) : AnyShapeStyle(Color.primary.opacity(0.07)))
+            )
+            .shadow(color: active ? MJ.accent.opacity(0.3) : .clear, radius: 8, y: 4)
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: configuration.isPressed)
     }
 }

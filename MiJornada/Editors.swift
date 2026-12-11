@@ -72,8 +72,10 @@ struct AddRecordMenu: View {
                 Button { target = .newStop(defaultDate, kind: "pending") } label: { Label("Parada", systemImage: "pause.circle") }
             }
         } label: {
-            Label("Añadir un registro", systemImage: "plus.circle")
+            ActionTile(title: "Añadir un registro", systemImage: "plus", showsChevron: true)
         }
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
     }
 }
 

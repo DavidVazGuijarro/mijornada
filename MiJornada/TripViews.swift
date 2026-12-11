@@ -56,10 +56,9 @@ struct TripSection: View {
     private var open: Trip? { recent.first { $0.end == nil } }
 
     var body: some View {
-        if isVehicle || !recent.isEmpty {
+        if (isVehicle && (isWorking || !recent.isEmpty)) || !recent.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Viajes")
-                    .font(.headline)
+                MJTitle("Viajes", systemImage: "location.north.line")
                 if let open {
                     liveCard(open)
                 }
