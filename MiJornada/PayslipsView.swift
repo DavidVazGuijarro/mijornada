@@ -57,6 +57,8 @@ struct PayslipsView: View {
                     .foregroundStyle(.secondary)
             }
         }
+        .scrollContentBackground(.hidden)
+        .mjPageBackground()
         .navigationTitle("Nóminas")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {

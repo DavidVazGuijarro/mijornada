@@ -29,6 +29,7 @@ struct MiJornadaApp: App {
                         CommandRunner.drain(AppContainer.shared.mainContext)
                         PlaceEvents.reconcileStart(AppContainer.shared.mainContext)
                         ShiftSync.refresh(AppContainer.shared.mainContext)
+                        AutoBackup.runIfNeeded(AppContainer.shared.mainContext)
                         #if os(iOS)
                         GeofenceManager.shared.evaluateNow()
                         TripRecorder.shared.resumeIfNeeded(AppContainer.shared.mainContext)

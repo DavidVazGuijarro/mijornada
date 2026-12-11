@@ -32,6 +32,9 @@ struct SettingsView: View {
     @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
     @AppStorage(Prefs.autoStartAtBase) private var autoStartAtBase = true
     @AppStorage(Prefs.baseNotices) private var baseNotices = true
+    @AppStorage(Prefs.shiftSummary) private var shiftSummary = true
+    @AppStorage(Prefs.autoBackup) private var autoBackup = true
+    @State private var lastBackup = AutoBackup.lastRun
     @State private var language = AppLanguage.stored
 
     /// Lunes a domingo (valores de `Calendar.weekday`).
@@ -120,6 +123,7 @@ struct SettingsView: View {
                 if show(.shift) {
                 Section {
                     Toggle("Avisar si sigo con la entrada abierta al acabar el turno", isOn: $smartExit)
+                    Toggle("Resumen al terminar la jornada", isOn: $shiftSummary)
                 } header: {
                     MJTitle("Aviso de fin de turno", systemImage: "bell.badge").textCase(nil)
                 } footer: {
@@ -202,6 +206,23 @@ struct SettingsView: View {
                     } label: {
                         Label("Importar copia de seguridad", systemImage: "square.and.arrow.down")
                     }
+                    Toggle("Copia automática diaria", isOn: $autoBackup)
+                    if autoBackup {
+                        Text(lastBackup.map { LF("Última copia: %@", $0.formatted(date: .abbreviated, time: .shortened)) }
+                             ?? L("Todavía no se ha hecho ninguna copia automática."))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    Button {
+                        if AutoBackup.runIfNeeded(context, force: true) {
+                            lastBackup = AutoBackup.lastRun
+                            backupMessage = L("Copia hecha.")
+                        } else {
+                            backupMessage = L("No se pudo hacer la copia.")
+                        }
+                    } label: {
+                        Label("Hacer una copia ahora", systemImage: "externaldrive.badge.plus")
+                    }
                     if let backupMessage {
                         Text(backupMessage)
                             .font(.footnote)
@@ -210,7 +231,7 @@ struct SettingsView: View {
                 } header: {
                     MJTitle("Copia de seguridad", systemImage: "externaldrive").textCase(nil)
                 } footer: {
-                    Text("Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta.")
+                    Text("Un archivo con tus fichajes, incidencias, paradas, nóminas, zonas y ajustes. Al importar no se borra nada: solo se añade lo que falta. Las copias automáticas están en la carpeta de Mi Jornada de la app Archivos (las últimas 14).")
                 }
                 }
 

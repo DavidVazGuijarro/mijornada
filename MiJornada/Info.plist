@@ -8,6 +8,10 @@
 	<string>Para fichar al llegar al trabajo, Mi Jornada necesita saber cuándo entras o sales de la zona de tu centro de trabajo, incluso con la app cerrada. La ubicación no sale de tu dispositivo.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>

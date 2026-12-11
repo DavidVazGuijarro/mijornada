@@ -34,6 +34,11 @@ enum Prefs {
     static let autoStartAtBase = "autoStartAtBase"
     /// Avisar con una notificación cada vez que se detecta una llegada o salida de base (por defecto, sí).
     static let baseNotices = "baseNotices"
+    /// Notificación con el resumen al terminar la jornada (por defecto, sí).
+    static let shiftSummary = "shiftSummary"
+    /// Copia de seguridad diaria automática (por defecto, sí) y cuándo se hizo la última.
+    static let autoBackup = "autoBackup"
+    static let autoBackupLast = "autoBackupLast"
     /// Si deshaces el inicio automático, la hora que has rechazado (segundos desde 1970).
     static let autoStartDismissed = "autoStartDismissed"
     /// Listas de motivos editables (incidencias rápidas y salidas tardías de base).

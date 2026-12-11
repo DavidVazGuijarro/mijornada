@@ -456,6 +456,41 @@
         }
       }
     },
+    "%lld servicios · %lld viajes" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld serveis · %lld viatges"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld services · %lld trips"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld servicios · %lld viajes"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld zerbitzu · %lld bidaia"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld servizos · %lld viaxes"
+          }
+        }
+      }
+    },
     "%lld vértices. Sigue tocando para añadir más, arrastra los puntos para afinar o pulsa Hecho." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3361,6 +3396,41 @@
         }
       }
     },
+    "Copia automática diaria" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpia automàtica diària"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic daily backup"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia automática diaria"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eguneroko babeskopia automatikoa"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia automática diaria"
+          }
+        }
+      }
+    },
     "Copia de seguridad" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3392,6 +3462,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copia de seguridade"
+          }
+        }
+      }
+    },
+    "Copia hecha." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Còpia feta."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backup done."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia hecha."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Babeskopia eginda."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia feita."
           }
         }
       }
@@ -4197,6 +4302,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descansos"
+          }
+        }
+      }
+    },
+    "Descansos %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descansos %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breaks %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descansos %@"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atsedenak %@"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descansos %@"
           }
         }
       }
@@ -8331,6 +8471,41 @@
         }
       }
     },
+    "Hacer una copia ahora" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fes una còpia ara"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back up now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hacer una copia ahora"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Egin babeskopia orain"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facer unha copia agora"
+          }
+        }
+      }
+    },
     "Has llegado a %@ a las %@." : {
       "extractionState" : "manual",
       "localizations" : {
@@ -10637,6 +10812,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Xornada extra"
+          }
+        }
+      }
+    },
+    "Jornada terminada" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jornada acabada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shift finished"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jornada terminada"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lanaldia amaitu da"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xornada rematada"
           }
         }
       }
@@ -13511,6 +13721,41 @@
         }
       }
     },
+    "No se pudo hacer la copia." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No s'ha pogut fer la còpia."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The backup could not be made."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo hacer la copia."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ezin izan da babeskopia egin."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non se puido facer a copia."
+          }
+        }
+      }
+    },
     "No se pudo leer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13717,6 +13962,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nocturnas"
+          }
+        }
+      }
+    },
+    "Nocturnas %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nocturnes %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Night %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nocturnas %@"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gauekoak %@"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nocturnas %@"
           }
         }
       }
@@ -14382,6 +14662,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Outro motivo"
+          }
+        }
+      }
+    },
+    "Pagadas %@ · registradas %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagades %@ · registrades %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paid %@ · logged %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagadas %@ · registradas %@"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordainduak %@ · erregistratuak %@"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagadas %@ · rexistradas %@"
           }
         }
       }
@@ -16027,6 +16342,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resumo"
+          }
+        }
+      }
+    },
+    "Resumen al terminar la jornada" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resum en acabar la jornada"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Summary when the shift ends"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen al terminar la jornada"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laburpena lanaldia amaitzean"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumo ao rematar a xornada"
           }
         }
       }
@@ -18761,6 +19111,41 @@
         }
       }
     },
+    "Todavía no se ha hecho ninguna copia automática." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encara no s'ha fet cap còpia automàtica."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No automatic backup has been made yet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todavía no se ha hecho ninguna copia automática."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oraindik ez da babeskopia automatikorik egin."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aínda non se fixo ningunha copia automática."
+          }
+        }
+      }
+    },
     "Total" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -19496,37 +19881,37 @@
         }
       }
     },
-    "Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta." : {
+    "Un archivo con tus fichajes, incidencias, paradas, nóminas, zonas y ajustes. Al importar no se borra nada: solo se añade lo que falta. Las copias automáticas están en la carpeta de Mi Jornada de la app Archivos (las últimas 14)." : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un fitxer amb els teus fitxatges, incidències, parades, nòmines i ajustos. En importar no s'esborra res: només s'afegeix el que falta."
+            "value" : "Un fitxer amb els teus fitxatges, incidències, parades, nòmines, zones i ajustos. En importar no s'esborra res: només s'afegeix el que falta. Les còpies automàtiques són a la carpeta de Mi Jornada de l'app Fitxers (les últimes 14)."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A file with your clock-ins, incidents, stops, payslips and settings. Importing deletes nothing: it only adds what is missing."
+            "value" : "A file with your clock-ins, incidents, stops, payslips, zones and settings. Importing deletes nothing: it only adds what is missing. Automatic backups are in the Mi Jornada folder of the Files app (the last 14)."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta."
+            "value" : "Un archivo con tus fichajes, incidencias, paradas, nóminas, zonas y ajustes. Al importar no se borra nada: solo se añade lo que falta. Las copias automáticas están en la carpeta de Mi Jornada de la app Archivos (las últimas 14)."
           }
         },
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zure fitxaketak, gorabeherak, geldialdiak, nominak eta ezarpenak dituen fitxategi bat. Inportatzean ez da ezer ezabatzen: falta dena gehitzen da soilik."
+            "value" : "Zure fitxaketak, gorabeherak, geldialdiak, nominak, eremuak eta ezarpenak dituen fitxategi bat. Inportatzean ez da ezer ezabatzen: falta dena gehitzen da. Babeskopia automatikoak Fitxategiak aplikazioko Mi Jornada karpetan daude (azken 14)."
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un arquivo cos teus fichaxes, incidencias, paradas, nóminas e axustes. Ao importar non se borra nada: só se engade o que falta."
+            "value" : "Un ficheiro cos teus fichaxes, incidencias, paradas, nóminas, zonas e axustes. Ao importar non se borra nada: só se engade o que falta. As copias automáticas están no cartafol de Mi Jornada da app Ficheiros (as últimas 14)."
           }
         }
       }
@@ -21347,6 +21732,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seguro que queres borralo todo?"
+          }
+        }
+      }
+    },
+    "Última copia: %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última còpia: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last backup: %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última copia: %@"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azken babeskopia: %@"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Última copia: %@"
           }
         }
       }

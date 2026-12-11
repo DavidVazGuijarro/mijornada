@@ -232,6 +232,10 @@ enum ClockService {
 
     /// Cierra el turno abierto (y las incidencias abiertas) a la hora indicada.
     static func clockOut(_ context: ModelContext, at date: Date = Date()) {
+        let firstStart = openEntries(context).map(\.start).min()
+        defer {
+            if let firstStart { ShiftSummary.notify(context, firstStart: firstStart, end: date) }
+        }
         for entry in openEntries(context) {
             entry.end = max(date, entry.start)
         }

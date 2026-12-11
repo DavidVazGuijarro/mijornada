@@ -200,6 +200,8 @@ struct ShiftSetupView: View {
                 }
             }
             .formStyle(.grouped)
+            .scrollContentBackground(.hidden)
+            .mjPageBackground()
             .navigationTitle(isFirstRun ? L("Configura tu turno") : L("Turno y horario"))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

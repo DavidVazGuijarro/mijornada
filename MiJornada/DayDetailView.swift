@@ -191,6 +191,8 @@ struct DayDetailView: View {
                 }
             }
             .formStyle(.grouped)
+            .scrollContentBackground(.hidden)
+            .mjPageBackground()
             .navigationTitle(day.formatted(.dateTime.weekday(.wide).day().month(.wide)).firstLetterUppercased)
             .toolbar {
                 if !embedded {
