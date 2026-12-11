@@ -33,6 +33,29 @@ struct CalendarView: View {
         return (weekday - calendar.firstWeekday + 7) % 7
     }
 
+    private func legend(days: [DaySummary], today: Date) -> some View {
+        let statuses = days.map { DayStatus.of($0, today: today, rules: rules) }
+        func count(_ status: DayStatus) -> Int { statuses.filter { $0 == status }.count }
+        return HStack(spacing: 12) {
+            legendItem(.worked, "Trabajados", count(.worked))
+            legendItem(.absence, "Ausencias", count(.absence))
+            legendItem(.extra, "Extra", count(.extra))
+            legendItem(.pending, "Pendientes", count(.pending))
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func legendItem(_ status: DayStatus, _ title: LocalizedStringKey, _ count: Int) -> some View {
+        VStack(spacing: 3) {
+            Text(verbatim: "\(count)").font(.title3.weight(.semibold)).monospacedDigit()
+            HStack(spacing: 4) {
+                RoundedRectangle(cornerRadius: 3).fill(status.color.opacity(status.fillOpacity + 0.1)).frame(width: 12, height: 12)
+                Text(title).font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
     var body: some View {
         let days = self.days
         let totals = Calc.totals(days)
@@ -57,11 +80,13 @@ struct CalendarView: View {
                             Button {
                                 selection = DaySelection(date: summary.day)
                             } label: {
-                                DayCell(summary: summary, isToday: summary.day == today)
+                                DayCell(summary: summary, status: DayStatus.of(summary, today: today, rules: rules), isToday: summary.day == today)
                             }
                             .buttonStyle(.plain)
                         }
                     }
+
+                    legend(days: days, today: today)
 
                     VStack(alignment: .leading, spacing: 6) {
                         LabeledContent("Trabajado", value: Fmt.hm(totals.worked))
@@ -98,17 +123,52 @@ struct CalendarView: View {
     }
 }
 
+/// Estado de un día en el calendario, que decide su color.
+enum DayStatus {
+    /// Día trabajado (verde fuerte).
+    case worked
+    /// Ausencia: vacaciones, baja o festivo (rojo).
+    case absence
+    /// Jornada extra (naranja).
+    case extra
+    /// Día laborable que todavía toca trabajar (verde flojo).
+    case pending
+    case none
+
+    static func of(_ summary: DaySummary, today: Date, rules: WorkRules, calendar: Calendar = .current) -> DayStatus {
+        if let mark = summary.mark { return mark == .extra ? .extra : .absence }
+        if summary.worked > 0 || summary.registered > 0 || summary.isOpen { return .worked }
+        if summary.day >= today, rules.isWorkingWeekday(calendar.component(.weekday, from: summary.day)) { return .pending }
+        return .none
+    }
+
+    var color: Color {
+        switch self {
+        case .worked: return Color.green
+        case .absence: return Color.red
+        case .extra: return Color.orange
+        case .pending: return Color.green
+        case .none: return Color.secondary
+        }
+    }
+
+    var fillOpacity: Double {
+        switch self {
+        case .worked: return 0.5
+        case .absence: return 0.45
+        case .extra: return 0.55
+        case .pending: return 0.15
+        case .none: return 0.07
+        }
+    }
+}
+
 private struct DayCell: View {
     let summary: DaySummary
+    let status: DayStatus
     let isToday: Bool
 
-    private var background: Color {
-        if summary.mark != nil { return Color.blue.opacity(0.15) }
-        if summary.worked > 0 && !summary.isOpen {
-            return summary.balance >= 0 ? Color.green.opacity(0.18) : Color.orange.opacity(0.2)
-        }
-        return Color.secondary.opacity(0.07)
-    }
+    private var background: Color { status.color.opacity(status.fillOpacity) }
 
     var body: some View {
         VStack(spacing: 2) {
