@@ -4,7 +4,7 @@ import SwiftData
 /// Contenedor de datos compartido: lo usan la app, los atajos, las notificaciones y la ubicación
 /// (que pueden despertar la app en segundo plano sin pasar por ninguna pantalla).
 enum AppContainer {
-    static let schema = Schema([TimeEntry.self, DayMark.self, Payslip.self, Incident.self])
+    static let schema = Schema([TimeEntry.self, DayMark.self, Payslip.self, Incident.self, BaseEvent.self])
 
     static let shared: ModelContainer = {
         // La sincronización con iCloud es una ventaja Pro. Se decide al arrancar,
@@ -37,6 +37,21 @@ enum ClockService {
     static func openIncidents(_ context: ModelContext) -> [Incident] {
         let descriptor = FetchDescriptor<Incident>(predicate: #Predicate { $0.end == nil })
         return (try? context.fetch(descriptor)) ?? []
+    }
+
+    /// Anota una salida de base o una vuelta a ella.
+    static func logBaseEvent(_ context: ModelContext, leaving: Bool, at date: Date = Date()) {
+        context.insert(BaseEvent(time: date, leaving: leaving))
+        try? context.save()
+    }
+
+    /// Hora prevista de fin para un turno que empezó en `start` (siguiente hora de fin de turno).
+    static func plannedEnd(after start: Date) -> Date? {
+        let defaults = UserDefaults.standard
+        guard let minutes = defaults.object(forKey: Prefs.shiftEnd) as? Int, minutes >= 0 else { return nil }
+        let calendar = Calendar.current
+        guard let sameDay = calendar.date(byAdding: .minute, value: minutes, to: calendar.startOfDay(for: start)) else { return nil }
+        return sameDay > start ? sameDay : calendar.date(byAdding: .day, value: 1, to: sameDay)
     }
 
     /// Ficha la entrada si no hay ya un turno abierto. Devuelve el tramo creado.

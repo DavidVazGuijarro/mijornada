@@ -64,6 +64,8 @@ private struct TodayContent: View {
     private var openIncidents: [Incident]
     @Query private var recentIncidents: [Incident]
 
+    @Query private var recentBase: [BaseEvent]
+
     @State private var editing: DaySelection?
     @State private var showIncidentComposer = false
 
@@ -76,6 +78,7 @@ private struct TodayContent: View {
             sort: \TimeEntry.start
         )
         _marks = Query(filter: #Predicate<DayMark> { $0.day >= from })
+        _recentBase = Query(filter: #Predicate<BaseEvent> { $0.time >= from }, sort: \BaseEvent.time)
         _recentIncidents = Query(filter: #Predicate<Incident> { $0.start >= from }, sort: \Incident.start)
     }
 
@@ -176,6 +179,8 @@ private struct TodayContent: View {
 
             incidentsSection
 
+            baseSection
+
             entriesSection(now: now)
 
             Button {
@@ -183,6 +188,39 @@ private struct TodayContent: View {
             } label: {
                 Label("Editar el día", systemImage: "pencil")
             }
+        }
+    }
+
+    private var focusBase: [BaseEvent] {
+        let calendar = Calendar.current
+        let from = calendar.startOfDay(for: focusDay)
+        let to = from.addingTimeInterval(30 * 3600)   // hasta las 06:00 del día siguiente
+        return recentBase.filter { $0.time >= from && $0.time < to }
+    }
+
+    @ViewBuilder
+    private var baseSection: some View {
+        let events = focusBase
+        if !events.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Movimientos de base")
+                    .font(.headline)
+                ForEach(events) { event in
+                    HStack {
+                        Image(systemName: event.leaving ? "arrow.up.right.circle" : "arrow.down.left.circle")
+                            .foregroundStyle(.secondary)
+                        if event.leaving { Text("Salida de base") } else { Text("Vuelta a base") }
+                        Spacer()
+                        Text(event.time.formatted(date: .omitted, time: .shortened))
+                            .monospacedDigit()
+                            .foregroundStyle(.secondary)
+                    }
+                    .font(.callout)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
         }
     }
 

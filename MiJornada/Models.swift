@@ -42,6 +42,21 @@ final class Incident {
     var isOpen: Bool { end == nil }
 }
 
+/// Salida de la base o vuelta a ella durante un turno (modo conductor).
+@Model
+final class BaseEvent {
+    var id: UUID = UUID()
+    var time: Date = Date()
+    /// `true` = sale de la base; `false` = vuelve a ella.
+    var leaving: Bool = true
+
+    init(time: Date = Date(), leaving: Bool = true) {
+        self.id = UUID()
+        self.time = time
+        self.leaving = leaving
+    }
+}
+
 /// Tipo de día especial (no se espera jornada).
 enum DayKind: String, CaseIterable, Identifiable {
     case vacation

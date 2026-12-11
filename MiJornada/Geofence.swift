@@ -8,7 +8,7 @@ import SwiftData
 /// - Centro fijo: al entrar ficha la entrada (a cualquier hora, con opción de deshacer); al salir NO ficha,
 ///   pregunta si has acabado, porque a veces se pasa por el sitio sin plegar.
 /// - Base de vehículo (conductores): al salir de base ficha la entrada con la hora de inicio de tu turno
-///   (no cuenta la espera en base); al volver a base con el turno abierto pregunta si has terminado.
+///   (no cuenta la espera en base); anota cada salida y vuelta a base, y solo pregunta si has terminado cuando ya ha pasado la hora de fin de turno.
 /// Usa monitorización de regiones del sistema: no consume batería ni sigue tu ruta, y la ubicación
 /// se queda en el dispositivo.
 @MainActor
@@ -164,8 +164,13 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
                 // Llegas a base: se anota la hora, pero la jornada empieza cuando sales con el coche.
                 UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Prefs.baseArrivedAt)
             } else {
-                // Vuelves a base con el turno abierto: fin de jornada, avería, retirada del coche...
-                askIfFinished(body: L("Has vuelto a la base. ¿Has terminado la jornada?"))
+                // Vuelves a base con el turno abierto: se anota y se sigue. Solo se pregunta
+                // si ya ha pasado la hora de fin de turno.
+                ClockService.logBaseEvent(context, leaving: false)
+                if let start = ClockService.openEntries(context).map(\.start).min(),
+                   let end = ClockService.plannedEnd(after: start), Date() >= end {
+                    askIfFinished(body: L("Has vuelto a la base. ¿Has terminado la jornada?"))
+                }
             }
             return
         }
@@ -177,8 +182,9 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         guard isEnabled else { return }
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
-            guard ClockService.openEntries(context).isEmpty else { return }
             let now = Date()
+            ClockService.logBaseEvent(context, leaving: true, at: now)
+            guard ClockService.openEntries(context).isEmpty else { return }
             let stored = UserDefaults.standard.double(forKey: Prefs.baseArrivedAt)
             let arrival = stored > 0 ? Date(timeIntervalSince1970: stored) : now
             UserDefaults.standard.removeObject(forKey: Prefs.baseArrivedAt)
