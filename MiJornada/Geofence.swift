@@ -35,6 +35,11 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     var bases: [WorkPlace] { places.filter { !$0.isZone } }
     var hasSavedLocation: Bool { !bases.isEmpty }
     var hasZones: Bool { places.contains(where: \.isZone) }
+    /// Hay alguna base o zona dibujada en el mapa: el círculo solo avisa y la posición exacta decide.
+    var hasPolygonBases: Bool { places.contains { !$0.isZone && $0.hasPolygon } }
+    private var needsPositionChecks: Bool { hasZones || hasPolygonBases }
+    /// Cuánto dura como máximo la vigilancia de cerca tras entrar en el círculo de una base dibujada.
+    private let watchLimit: TimeInterval = 90 * 60
     /// Hay algo que vigilar: una base o una zona de trabajo.
     var hasAnyPlace: Bool { !places.isEmpty }
 
@@ -51,13 +56,13 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         guard isEnabled, hasAnyPlace else { return }
         startMonitoring()
         syncTracking()
-        if hasZones { evaluateNow() }
+        if needsPositionChecks { evaluateNow() }
     }
 
     /// Pide la ubicación una vez para saber si estás dentro o fuera de las zonas de trabajo.
     func evaluateNow() {
-        guard isEnabled, hasZones else { return }
-        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        guard isEnabled, needsPositionChecks else { return }
+        manager.desiredAccuracy = hasPolygonBases ? kCLLocationAccuracyBest : kCLLocationAccuracyHundredMeters
         manager.requestLocation()
     }
 
@@ -65,14 +70,19 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     /// Solo se guarda la hora de cada entrada o salida de zona, nunca el recorrido.
     func syncTracking() {
         let context = AppContainer.shared.mainContext
-        let shouldTrack = isEnabled && isPreciseTracking && hasZones
-            && authorization == .authorizedAlways
-            && !ClockService.openEntries(context).isEmpty
+        let precise = isPreciseTracking && hasZones && !ClockService.openEntries(context).isEmpty
+        // Cerca de una base dibujada (entre su círculo y su contorno) se vigila la posición de cerca, un rato como máximo.
+        let since = UserDefaults.standard.double(forKey: Prefs.polygonWatch)
+        let near = hasPolygonBases && since > 0 && Date().timeIntervalSince1970 - since < watchLimit
+        if since > 0, !near { UserDefaults.standard.set(0, forKey: Prefs.polygonWatch) }
+        let shouldTrack = isEnabled && authorization == .authorizedAlways && (precise || near)
+        if shouldTrack {
+            manager.desiredAccuracy = near ? kCLLocationAccuracyBest : kCLLocationAccuracyHundredMeters
+            manager.distanceFilter = near ? 15 : 100
+        }
         guard shouldTrack != isTracking else { return }
         isTracking = shouldTrack
         if shouldTrack {
-            manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
-            manager.distanceFilter = 100
             manager.activityType = .automotiveNavigation
             manager.pausesLocationUpdatesAutomatically = false
             manager.allowsBackgroundLocationUpdates = true
@@ -128,7 +138,7 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         if isVehicleMode { manager.startMonitoringVisits() }
         // Zonas dibujadas: el sistema solo vigila círculos, así que además se comprueba tu posición
         // cada vez que cambia de forma notable (unos 500 m), incluso con la app cerrada.
-        if hasZones, CLLocationManager.significantLocationChangeMonitoringAvailable() {
+        if needsPositionChecks, CLLocationManager.significantLocationChangeMonitoringAvailable() {
             manager.startMonitoringSignificantLocationChanges()
         }
     }

@@ -2136,37 +2136,37 @@
         }
       }
     },
-    "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche." : {
+    "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir." : {
       "extractionState" : "manual",
       "localizations" : {
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: el lloc on comences i acabes la jornada, per exemple on recollees el cotxe."
+            "value" : "Base: el lloc on comences i acabes la jornada, per exemple on reculls el cotxe. Si un cercle toca una carretera, dibuixa-la al mapa perquè passar per la via no compti com entrar o sortir."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: the place where you start and end your day, for example where you pick up the car."
+            "value" : "Base: the place where you start and end your shift, for example where you pick up the car. If a circle touches a road, draw the base on the map so driving past on that road doesn't count as entering or leaving."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche."
+            "value" : "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir."
           }
         },
         "eu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basea: lanaldia hasi eta amaitzen duzun lekua, adibidez autoa hartzen duzunean."
+            "value" : "Basea: lanaldia hasi eta amaitzen duzun lekua, adibidez autoa hartzen duzuna. Zirkulu batek errepide bat ukitzen badu, marraztu basea mapan, errepidetik pasatzea sartzea edo irtetea izan ez dadin."
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Base: o sitio onde comezas e rematas a xornada, por exemplo onde recolles o coche."
+            "value" : "Base: o sitio onde empezas e acabas a xornada, por exemplo onde recolles o coche. Se un círculo toca unha estrada, debúxaa no mapa para que pasar pola vía non conte como entrar ou saír."
           }
         }
       }

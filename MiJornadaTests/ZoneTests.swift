@@ -279,3 +279,22 @@ final class DayStatusTests: XCTestCase {
         XCTAssertEqual(DayStatus.of(summary(7), today: today, rules: rules, calendar: calendar), .none)       // pasado sin trabajo
     }
 }
+
+final class DrawnBaseTests: XCTestCase {
+    // Rectángulo de unos 60 x 40 m.
+    private let base = [
+        ZonePoint(lat: 41.3700, lon: 2.2000), ZonePoint(lat: 41.3700, lon: 2.2008),
+        ZonePoint(lat: 41.3704, lon: 2.2008), ZonePoint(lat: 41.3704, lon: 2.2000)
+    ]
+
+    func testSmallBaseIsUsable() {
+        XCTAssertTrue(ZoneGeometry.isUsable(base))
+    }
+
+    func testEdgeDistance() {
+        // Unos 22 m al sur del borde inferior.
+        let d = ZoneGeometry.edgeDistance(base, lat: 41.3698, lon: 2.2004)
+        XCTAssertEqual(d, 22, accuracy: 3)
+        XCTAssertLessThan(ZoneGeometry.edgeDistance(base, lat: 41.3700, lon: 2.2004), 1)
+    }
+}

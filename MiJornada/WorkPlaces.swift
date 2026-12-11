@@ -9,7 +9,7 @@ struct WorkPlace: Codable, Identifiable, Equatable {
     /// Metros.
     var radius: Double
     var isZone: Bool
-    /// Contorno dibujado en el mapa (solo zonas). Si hay al menos 3 puntos manda sobre el radio;
+    /// Contorno dibujado en el mapa (zonas y bases). Si hay al menos 3 puntos manda sobre el radio;
     /// en ese caso `lat`, `lon` y `radius` describen el círculo que lo envuelve.
     var polygon: [ZonePoint]? = nil
 
@@ -90,9 +90,29 @@ enum ZoneGeometry {
         return abs(sum) / 2
     }
 
-    /// Un contorno sirve si tiene 3 puntos o más y encierra una superficie razonable (más de 0,01 km²).
+    /// Un contorno sirve si tiene 3 puntos o más y encierra una superficie razonable (más de 400 m², como un
+    /// aparcamiento pequeño; las zonas de trabajo son mucho mayores).
     static func isUsable(_ polygon: [ZonePoint]) -> Bool {
-        polygon.count >= 3 && area(of: polygon) >= 10_000
+        polygon.count >= 3 && area(of: polygon) >= 400
+    }
+
+    /// Distancia en metros del punto al borde del contorno (aproximación plana, válida a escala de ciudad).
+    static func edgeDistance(_ polygon: [ZonePoint], lat: Double, lon: Double) -> Double {
+        guard polygon.count >= 2 else { return .infinity }
+        let metersPerLat = 110_540.0
+        let metersPerLon = 111_320.0 * cos(lat * .pi / 180)
+        let flat = polygon.map { (x: ($0.lon - lon) * metersPerLon, y: ($0.lat - lat) * metersPerLat) }
+        var best = Double.infinity
+        for index in flat.indices {
+            let a = flat[index]
+            let b = flat[(index + 1) % flat.count]
+            let dx = b.x - a.x, dy = b.y - a.y
+            let lengthSquared = dx * dx + dy * dy
+            let t = lengthSquared == 0 ? 0 : max(0, min(1, (-a.x * dx - a.y * dy) / lengthSquared))
+            let px = a.x + t * dx, py = a.y + t * dy
+            best = min(best, (px * px + py * py).squareRoot())
+        }
+        return best
     }
 
     /// Quita puntos que apenas cambian el contorno (Douglas-Peucker). El primero y el último se conservan.

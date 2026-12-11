@@ -222,6 +222,16 @@ enum PlaceEvents {
             #else
             zone(place, entering: entering)
             #endif
+        } else if place.hasPolygon {
+            #if os(iOS)
+            // Base dibujada: el círculo que la envuelve solo avisa de que estás cerca. Entre el círculo y el contorno
+            // (por ejemplo, pasando por la ronda) no se anota nada; la posición exacta decide si entras o sales.
+            UserDefaults.standard.set(entering ? Date().timeIntervalSince1970 : 0, forKey: Prefs.polygonWatch)
+            GeofenceManager.shared.evaluateNow()
+            GeofenceManager.shared.syncTracking()
+            #else
+            if entering { enter(place: place.name) } else { exit(place: place.name) }
+            #endif
         } else if entering {
             enter(place: place.name)
         } else {
@@ -229,9 +239,45 @@ enum PlaceEvents {
         }
     }
 
+    /// Margen (metros) que hay que alejarse del contorno de una base dibujada para dar la salida por buena.
+    private static let baseExitMargin = 20.0
+
+    /// Bases dibujadas: anota la llegada al entrar en el contorno y la salida al alejarse un poco de él.
+    static func evaluateBases(at coordinate: CLLocationCoordinate2D, time: Date = Date()) {
+        let bases = WorkPlaces.load().filter { !$0.isZone && $0.hasPolygon }
+        guard !bases.isEmpty else { return }
+        let defaults = UserDefaults.standard
+        let when = min(time, Date())
+        for base in bases {
+            guard let polygon = base.polygon else { continue }
+            let key = "baseIn-\(base.id.uuidString)"
+            let previous = defaults.object(forKey: key) as? Int
+            let inside = ZoneGeometry.contains(polygon, lat: coordinate.latitude, lon: coordinate.longitude)
+            if inside {
+                guard previous != 1 else { continue }
+                defaults.set(1, forKey: key)
+                // Primera lectura estando ya dentro: solo se anota si el último movimiento no fue ya una llegada.
+                let last = ClockService.lastBaseEvent(AppContainer.shared.mainContext)
+                if previous != nil || last == nil || last?.leaving == true {
+                    enter(place: base.name, at: when)
+                }
+            } else {
+                guard previous == 1 else {
+                    if previous == nil { defaults.set(0, forKey: key) }
+                    continue
+                }
+                let away = ZoneGeometry.edgeDistance(polygon, lat: coordinate.latitude, lon: coordinate.longitude)
+                guard away >= baseExitMargin else { continue }
+                defaults.set(0, forKey: key)
+                exit(place: base.name, at: when)
+            }
+        }
+    }
+
     /// Con una ubicación nueva, comprueba si estás dentro de alguna zona de trabajo y anota el cambio.
     /// Cuenta como "dentro" estar en cualquiera de las zonas guardadas.
     static func evaluateZones(at coordinate: CLLocationCoordinate2D, time: Date = Date()) {
+        evaluateBases(at: coordinate, time: time)
         let zones = WorkPlaces.load().filter(\.isZone)
         guard !zones.isEmpty else { return }
         let now = Date()

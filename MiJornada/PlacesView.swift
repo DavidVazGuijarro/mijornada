@@ -124,7 +124,8 @@ private struct PlaceEditor: View {
         _drawn = State(initialValue: place.hasPolygon)
     }
 
-    private var isDrawnZone: Bool { place.isZone && drawn }
+    /// Forma dibujada en el mapa (vale para bases y zonas de trabajo).
+    private var isDrawnZone: Bool { drawn }
     private var canSave: Bool { isDrawnZone ? place.hasPolygon : hasLocation }
 
     private var radiusRange: ClosedRange<Double> { place.isZone ? WorkPlace.zoneRadiusRange : WorkPlace.baseRadiusRange }
@@ -140,20 +141,14 @@ private struct PlaceEditor: View {
                         Text("Zona de trabajo").tag(true)
                     }
                     .onChange(of: place.isZone) {
-                        place.radius = place.isZone ? 10_000 : 150
-                        if !place.isZone {
-                            drawn = false
-                            place.polygon = nil
-                        }
+                        if !place.hasPolygon { place.radius = place.isZone ? 10_000 : 150 }
                     }
-                    if place.isZone {
-                        Picker("Forma", selection: $drawn) {
-                            Text("Círculo").tag(false)
-                            Text("Dibujada en el mapa").tag(true)
-                        }
-                        .onChange(of: drawn) {
-                            if !drawn { place.polygon = nil }
-                        }
+                    Picker("Forma", selection: $drawn) {
+                        Text("Círculo").tag(false)
+                        Text("Dibujada en el mapa").tag(true)
+                    }
+                    .onChange(of: drawn) {
+                        if !drawn { place.polygon = nil }
                     }
                     if !isDrawnZone {
                         Stepper(value: $place.radius, in: radiusRange, step: radiusStep) {
@@ -166,7 +161,7 @@ private struct PlaceEditor: View {
                     if place.isZone {
                         Text("Zona de trabajo: el área donde trabajas, por ejemplo la que te marca la empresa. Se anotan tus entradas y salidas durante el turno y el tiempo que pasas fuera de ella.")
                     } else {
-                        Text("Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche.")
+                        Text("Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche. Si un círculo toca una carretera, dibújala en el mapa para que pasar por la vía no cuente como entrar o salir.")
                     }
                 }
 

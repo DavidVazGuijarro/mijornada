@@ -44,6 +44,8 @@ enum Prefs {
     static let zoneLastName = "zoneLastName"
     /// Seguimiento preciso de la ubicación mientras haya un turno abierto (gasta más batería).
     static let preciseZoneTracking = "preciseZoneTracking"
+    /// Momento (segundos) en que se entró en el círculo de una base dibujada; 0 si no se vigila de cerca.
+    static let polygonWatch = "polygonWatch"
     static let reportName = "reportName"
     static let reportCompany = "reportCompany"
     static let contractTemporary = "contractTemporary"
