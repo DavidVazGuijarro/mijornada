@@ -272,6 +272,14 @@ private struct TodayContent: View {
         let secondary = VStack(spacing: 24) {
             clocksSection(now: now)
 
+            let breakdown = ShiftBreakdown.compute(
+                entries: focusEntries, rests: focusStops.filter { $0.kind == "rest" }, incidents: focusIncidents,
+                baseEvents: focusBase, outsideZone: zoneTimes.outside, isVehicle: isVehicle, now: now
+            )
+            if isVehicle && breakdown.presence > 0 {
+                ShiftBreakdownCard(breakdown: breakdown)
+            }
+
             lateReasonCards
 
             zoneSection(now: now)

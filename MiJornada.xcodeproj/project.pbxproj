@@ -40,6 +40,7 @@
 		D1D1D6868B4F95AE6FDA138A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4728DF248B863BFECEC8587 /* RootView.swift */; };
 		E68B17310FAB84CC7CF3B7DC /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED15D341F6E0DC16964351E /* SettingsView.swift */; };
 		AF730E658AD6A615C2F8408D /* ShiftAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BB0CBBB1025C7A16F23DB4D /* ShiftAttributes.swift */; };
+		F391286FA5F0112AD2A952F9 /* ShiftBreakdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = C68D2E318E38F062E3199D5B /* ShiftBreakdown.swift */; };
 		85C6581254DF33D2E756DE13 /* ShiftClocks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F466152E98162A6AE0AD866 /* ShiftClocks.swift */; };
 		24E7322D25FD43BC5F2479B7 /* ShiftCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C626C3B16289FBFCCB4453 /* ShiftCommands.swift */; };
 		D3B0A0525385F3B248169844 /* ShiftIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = E34795041A3DA74CFED96385 /* ShiftIntents.swift */; };
@@ -99,6 +100,7 @@
 		B4728DF248B863BFECEC8587 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		5ED15D341F6E0DC16964351E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		9BB0CBBB1025C7A16F23DB4D /* ShiftAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftAttributes.swift; sourceTree = "<group>"; };
+		C68D2E318E38F062E3199D5B /* ShiftBreakdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftBreakdown.swift; sourceTree = "<group>"; };
 		0F466152E98162A6AE0AD866 /* ShiftClocks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftClocks.swift; sourceTree = "<group>"; };
 		51C626C3B16289FBFCCB4453 /* ShiftCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftCommands.swift; sourceTree = "<group>"; };
 		E34795041A3DA74CFED96385 /* ShiftIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftIntents.swift; sourceTree = "<group>"; };
@@ -182,6 +184,7 @@
 				B4728DF248B863BFECEC8587 /* RootView.swift */,
 				5ED15D341F6E0DC16964351E /* SettingsView.swift */,
 				9BB0CBBB1025C7A16F23DB4D /* ShiftAttributes.swift */,
+				C68D2E318E38F062E3199D5B /* ShiftBreakdown.swift */,
 				0F466152E98162A6AE0AD866 /* ShiftClocks.swift */,
 				51C626C3B16289FBFCCB4453 /* ShiftCommands.swift */,
 				E34795041A3DA74CFED96385 /* ShiftIntents.swift */,
@@ -328,6 +331,7 @@
 				D1D1D6868B4F95AE6FDA138A /* RootView.swift in Sources */,
 				E68B17310FAB84CC7CF3B7DC /* SettingsView.swift in Sources */,
 				AF730E658AD6A615C2F8408D /* ShiftAttributes.swift in Sources */,
+				F391286FA5F0112AD2A952F9 /* ShiftBreakdown.swift in Sources */,
 				85C6581254DF33D2E756DE13 /* ShiftClocks.swift in Sources */,
 				24E7322D25FD43BC5F2479B7 /* ShiftCommands.swift in Sources */,
 				D3B0A0525385F3B248169844 /* ShiftIntents.swift in Sources */,

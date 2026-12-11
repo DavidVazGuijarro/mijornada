@@ -4481,6 +4481,41 @@
         }
       }
     },
+    "Desglose del turno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desglossament del torn"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shift breakdown"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desglose del turno"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Txandaren banaketa"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desglose do turno"
+          }
+        }
+      }
+    },
     "Deshacer" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5422,6 +5457,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editar lugar"
+          }
+        }
+      }
+    },
+    "Efectiva" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectiva"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effective"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectiva"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eraginkorra"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Efectiva"
           }
         }
       }
@@ -6787,6 +6857,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esta viaxe non ten percorrido gardado."
+          }
+        }
+      }
+    },
+    "Estimación con las categorías de la app de la empresa, para contrastarlas. Repos. + limpieza se cuenta como un crédito fijo de 20 min por turno." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimació amb les categories de l'app de l'empresa, per contrastar-les. Repòs + neteja es compta com un crèdit fix de 20 min per torn."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimate using the company app's categories, to compare against them. Rest + cleaning is counted as a fixed 20 min credit per shift."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación con las categorías de la app de la empresa, para contrastarlas. Repos. + limpieza se cuenta como un crédito fijo de 20 min por turno."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enpresaren aplikazioko kategoriekin egindako zenbatespena, kontrastatzeko. Atsedena + garbiketa txandako 20 minutuko kreditu finko gisa kontatzen da."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimación coas categorías da app da empresa, para contrastalas. Repouso + limpeza cóntase como un crédito fixo de 20 min por turno."
           }
         }
       }
@@ -8222,6 +8327,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fóra da zona desde as %@"
+          }
+        }
+      }
+    },
+    "Fuera de zona" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fora de zona"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outside zone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuera de zona"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eremutik kanpo"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fóra de zona"
           }
         }
       }
@@ -9902,6 +10042,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Incidencia sen detalle"
+          }
+        }
+      }
+    },
+    "Incidencia vehículo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidència vehicle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vehicle incident"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidencia vehículo"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ibilgailuaren gorabehera"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incidencia vehículo"
           }
         }
       }
@@ -15646,6 +15821,41 @@
         }
       }
     },
+    "Presencia" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presència"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presence"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presencia"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presentzia"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Presenza"
+          }
+        }
+      }
+    },
     "Privacidad" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -16132,6 +16342,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Regreso á zona"
+          }
+        }
+      }
+    },
+    "Repos. + limpieza" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repòs + neteja"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rest + cleaning"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repos. + limpieza"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atsedena + garbiketa"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Repouso + limpeza"
           }
         }
       }
@@ -18232,6 +18477,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sen retribuír: %@"
+          }
+        }
+      }
+    },
+    "Sin vehículo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sense vehicle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No vehicle"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin vehículo"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ibilgailurik gabe"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sen vehículo"
           }
         }
       }
