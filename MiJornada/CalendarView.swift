@@ -69,6 +69,9 @@ struct CalendarView: View {
                         if totals.night > 0 {
                             LabeledContent("Nocturnas", value: Fmt.hm(totals.night))
                         }
+                        if totals.extraDays > 0 {
+                            LabeledContent("Jornadas extra", value: "\(totals.extraDays) · \(Fmt.euros(totals.extraAmount))")
+                        }
                         if totals.vacationDays + totals.sickDays + totals.holidayDays > 0 {
                             LabeledContent(
                                 "Vacaciones / baja / festivos",
@@ -113,6 +116,9 @@ private struct DayCell: View {
                 .font(.callout.weight(isToday ? .bold : .regular))
             if let kind = summary.mark {
                 Image(systemName: kind.symbol).font(.caption2)
+                if kind == .extra, summary.extraAmount > 0 {
+                    Text(Fmt.euros(summary.extraAmount, compact: true)).font(.system(size: 9))
+                }
             } else if summary.worked > 0 || summary.registered > 0 {
                 HStack(spacing: 2) {
                     Text(Fmt.compact(summary.worked)).font(.caption2)

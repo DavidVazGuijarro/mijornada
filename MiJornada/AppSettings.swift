@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Claves de UserDefaults / @AppStorage.
 enum Prefs {
+    static let lastExtraAmount = "lastExtraAmount"
     static let dailyHours = "dailyHours"
     static let workingMask = "workingMask"
     static let reminderInOn = "reminderInOn"

@@ -96,6 +96,8 @@ enum DayKind: String, CaseIterable, Identifiable {
     case vacation
     case sick
     case holiday
+    /// Día de fiesta trabajado que la empresa paga a un importe bruto fijo.
+    case extra
 
     var id: String { rawValue }
 
@@ -104,6 +106,7 @@ enum DayKind: String, CaseIterable, Identifiable {
         case .vacation: return L("Vacaciones")
         case .sick: return L("Baja")
         case .holiday: return L("Festivo")
+        case .extra: return L("Jornada extra")
         }
     }
 
@@ -112,6 +115,7 @@ enum DayKind: String, CaseIterable, Identifiable {
         case .vacation: return "sun.max"
         case .sick: return "cross.case"
         case .holiday: return "flag"
+        case .extra: return "eurosign.circle"
         }
     }
 }
@@ -122,8 +126,11 @@ final class DayMark {
     var id: UUID = UUID()
     var day: Date = Date()
     var kindRaw: String = DayKind.vacation.rawValue
+    /// Importe bruto fijo en euros (solo para jornadas extra).
+    var amount: Double = 0
 
-    init(day: Date, kind: DayKind) {
+    init(day: Date, kind: DayKind, amount: Double = 0) {
+        self.amount = amount
         self.id = UUID()
         self.day = Calendar.current.startOfDay(for: day)
         self.kindRaw = kind.rawValue

@@ -121,6 +121,8 @@ struct DaySummary: Identifiable {
     let night: TimeInterval
     let expected: TimeInterval
     let mark: DayKind?
+    /// Importe bruto de la jornada extra de ese día (0 si no es extra).
+    var extraAmount: Double = 0
     /// Hay un turno todavía abierto que empezó este día.
     let isOpen: Bool
 
@@ -142,6 +144,9 @@ struct PeriodTotals {
     var vacationDays = 0
     var sickDays = 0
     var holidayDays = 0
+    var extraDays = 0
+    /// Suma de los importes brutos fijos de las jornadas extra.
+    var extraAmount: Double = 0
 
     var balance: TimeInterval { worked - expected }
     var unpaid: TimeInterval { max(0, registered - worked) }
@@ -172,9 +177,13 @@ enum Calc {
         }
 
         var markByDay: [Date: DayKind] = [:]
+        var amountByDay: [Date: Double] = [:]
         for mark in marks {
             let day = calendar.startOfDay(for: mark.day)
-            if markByDay[day] == nil { markByDay[day] = mark.kind }
+            if markByDay[day] == nil {
+                markByDay[day] = mark.kind
+                amountByDay[day] = mark.amount
+            }
         }
 
         var result: [DaySummary] = []
@@ -189,6 +198,7 @@ enum Calc {
                 night: figures.night,
                 expected: rules.expected(on: cursor, mark: mark, calendar: calendar),
                 mark: mark,
+                extraAmount: mark == .extra ? (amountByDay[cursor] ?? 0) : 0,
                 isOpen: figures.isOpen
             ))
             guard let next = calendar.date(byAdding: .day, value: 1, to: cursor) else { break }
@@ -304,6 +314,9 @@ enum Calc {
             case .vacation?: totals.vacationDays += 1
             case .sick?: totals.sickDays += 1
             case .holiday?: totals.holidayDays += 1
+            case .extra?:
+                totals.extraDays += 1
+                totals.extraAmount += day.extraAmount
             case nil: break
             }
             let counts = !day.isOpen && (day.day < today || (day.day == today && day.worked >= day.expected))
@@ -407,6 +420,12 @@ enum Compliance {
 // MARK: - Formato
 
 enum Fmt {
+    /// "100,00 €"; en modo compacto sin decimales si es entero ("100 €").
+    static func euros(_ value: Double, compact: Bool = false) -> String {
+        if compact, value == value.rounded() { return "\(Int(value)) €" }
+        return value.formatted(.number.precision(.fractionLength(2))) + " €"
+    }
+
     /// "8 h 05 min"; con signo negativo si procede.
     static func hm(_ seconds: TimeInterval) -> String {
         let minutes = Int((seconds / 60).rounded())

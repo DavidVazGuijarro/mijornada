@@ -49,6 +49,7 @@ struct ScheduleWidgetView: View {
         case "vacation": Text("Vacaciones")
         case "sick": Text("Baja")
         case "holiday": Text("Festivo")
+        case "extra": Text("Jornada extra")
         default: Text("Libre")
         }
     }

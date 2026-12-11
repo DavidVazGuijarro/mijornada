@@ -195,3 +195,21 @@ final class ZoneTests: XCTestCase {
         XCTAssertEqual(figures.worked, 8 * 3600)
     }
 }
+
+final class ExtraDayTests: XCTestCase {
+    func testExtraDaysTotalAmount() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Madrid")!
+        let first = calendar.date(from: DateComponents(year: 2026, month: 12, day: 1))!
+        let last = calendar.date(from: DateComponents(year: 2026, month: 12, day: 31))!
+        let a = DayMark(day: calendar.date(from: DateComponents(year: 2026, month: 12, day: 8))!, kind: .extra, amount: 100)
+        let b = DayMark(day: calendar.date(from: DateComponents(year: 2026, month: 12, day: 25))!, kind: .extra, amount: 90)
+        let c = DayMark(day: calendar.date(from: DateComponents(year: 2026, month: 12, day: 6))!, kind: .holiday)
+        let days = Calc.summaries(from: first, to: last, entries: [], marks: [a, b, c], rules: WorkRules(dailyHours: 8, mask: 0b0111110, nightStartMinutes: 22 * 60, nightEndMinutes: 6 * 60, paidFromMinutes: -1, paidToMinutes: -1, breakMinutes: 0, breakCountsAsWork: false), rests: [], now: last, calendar: calendar)
+        let totals = Calc.totals(days, now: last, calendar: calendar)
+        XCTAssertEqual(totals.extraDays, 2)
+        XCTAssertEqual(totals.extraAmount, 190, accuracy: 0.001)
+        XCTAssertEqual(totals.holidayDays, 1)
+        XCTAssertEqual(days.first { $0.mark == .extra }?.expected, 0)
+    }
+}

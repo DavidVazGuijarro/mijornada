@@ -1926,6 +1926,41 @@
         }
       }
     },
+    "Jornadas extra": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jornadas extra"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra days"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jornades extra"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xornadas extra"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparteko lanaldiak"
+          }
+        }
+      }
+    },
     "Vacaciones / baja / festivos": {
       "extractionState": "manual",
       "localizations": {
@@ -2797,6 +2832,181 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ordaindua, eremutik kanpoko denbora kontatu gabe"
+          }
+        }
+      }
+    },
+    "Otro importe": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otro importe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other amount"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un altre import"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outro importe"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste zenbateko bat"
+          }
+        }
+      }
+    },
+    "0": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0"
+          }
+        }
+      }
+    },
+    "€": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "€"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "€"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "€"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "€"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "€"
+          }
+        }
+      }
+    },
+    "Importe bruto de la jornada extra": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe bruto de la jornada extra"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gross amount of the extra day"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import brut de la jornada extra"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe bruto da xornada extra"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparteko lanaldiaren zenbateko gordina"
+          }
+        }
+      }
+    },
+    "Día de fiesta que te pagan a un importe fijo. No cuenta como horas esperadas ni afecta al saldo de horas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día de fiesta que te pagan a un importe fijo. No cuenta como horas esperadas ni afecta al saldo de horas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A holiday that is paid at a fixed amount. It does not count as expected hours and does not affect the hours balance."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dia de festa que et paguen a un import fix. No compta com a hores esperades ni afecta el saldo d'hores."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Día de festa que che pagan a un importe fixo. Non conta como horas esperadas nin afecta ao saldo de horas."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zenbateko finkoan ordaintzen dizuten jaiegun bat. Ez da espero diren ordu gisa zenbatzen eta ez du orduen saldoan eraginik."
           }
         }
       }
@@ -5772,6 +5982,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jaiegun"
+          }
+        }
+      }
+    },
+    "Jornada extra": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jornada extra"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra day"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jornada extra"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xornada extra"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparteko lanaldia"
           }
         }
       }
@@ -11586,6 +11831,41 @@
         }
       }
     },
+    "Importe jornadas extra (bruto)": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe jornadas extra (bruto)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra days amount (gross)"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import jornades extra (brut)"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importe xornadas extra (bruto)"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparteko lanaldien zenbatekoa (gordina)"
+          }
+        }
+      }
+    },
     "Avisos de descanso": {
       "extractionState": "manual",
       "localizations": {
@@ -13266,6 +13546,111 @@
         }
       }
     },
+    "Borrar todos los datos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar todos los datos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all data"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra totes les dades"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar todos os datos"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datu guztiak ezabatu"
+          }
+        }
+      }
+    },
+    "Borrar datos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar datos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete data"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra dades"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar datos"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datuak ezabatu"
+          }
+        }
+      }
+    },
+    "Elimina fichajes, descansos, incidencias, viajes, días marcados y nóminas de este dispositivo. Con la sincronización de iCloud de Pro, también se borran en tus otros dispositivos. Haz antes una copia de seguridad si quieres conservarlos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina fichajes, descansos, incidencias, viajes, días marcados y nóminas de este dispositivo. Con la sincronización de iCloud de Pro, también se borran en tus otros dispositivos. Haz antes una copia de seguridad si quieres conservarlos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes clock-ins, breaks, incidents, trips, marked days and payslips from this device. With Pro iCloud sync, they are also deleted on your other devices. Make a backup first if you want to keep them."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina fitxatges, descansos, incidències, viatges, dies marcats i nòmines d'aquest dispositiu. Amb la sincronització d'iCloud de Pro, també s'esborren als altres dispositius. Fes abans una còpia de seguretat si vols conservar-los."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina fichaxes, descansos, incidencias, viaxes, días marcados e nóminas deste dispositivo. Coa sincronización de iCloud de Pro, tamén se borran nos teus outros dispositivos. Fai antes unha copia de seguranza se queres conservalos."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gailu honetako fitxaketak, atsedenaldiak, intzidentziak, bidaiak, markatutako egunak eta nominak ezabatzen ditu. Pro-ren iCloud sinkronizazioarekin, beste gailuetan ere ezabatzen dira. Gorde nahi badituzu, egin lehenago babeskopia bat."
+          }
+        }
+      }
+    },
     "Privacidad": {
       "extractionState": "manual",
       "localizations": {
@@ -13437,6 +13822,216 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mi Jornada erregistro pertsonala da. Zifrak balioespen orientagarriak dira eta ez dute ordezkatzen enpresaren erregistroa ez profesional baten aholkularitza."
+          }
+        }
+      }
+    },
+    "Borrar los registros": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar los registros"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the records"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra els registres"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar os rexistros"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erregistroak ezabatu"
+          }
+        }
+      }
+    },
+    "Borrar registros y ajustes": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar registros y ajustes"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete records and settings"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra registres i ajustos"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar rexistros e axustes"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erregistroak eta ezarpenak ezabatu"
+          }
+        }
+      }
+    },
+    "Los ajustes son el turno, las zonas, los recordatorios y las preferencias.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los ajustes son el turno, las zonas, los recordatorios y las preferencias."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings are the shift, zones, reminders and preferences."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Els ajustos són el torn, les zones, els recordatoris i les preferències."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os axustes son a quenda, as zonas, os recordatorios e as preferencias."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezarpenak txanda, eremuak, gogorarazpenak eta lehentasunak dira."
+          }
+        }
+      }
+    },
+    "¿Seguro que quieres borrarlo todo?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Seguro que quieres borrarlo todo?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to delete everything?"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segur que ho vols esborrar tot?"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguro que queres borralo todo?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziur zaude dena ezabatu nahi duzula?"
+          }
+        }
+      }
+    },
+    "Borrar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu"
+          }
+        }
+      }
+    },
+    "Esta acción no se puede deshacer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta acción no se puede deshacer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This action cannot be undone."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquesta acció no es pot desfer."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta acción non se pode desfacer."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekintza hau ezin da desegin."
           }
         }
       }
@@ -13857,6 +14452,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sarrera bakarrik fitxatzen du iristean, edozein ordutan. Eremutik irtetean ez du fitxatzen: amaitu duzun galdetzen dizu. Kokalekua zure gailuan geratzen da."
+          }
+        }
+      }
+    },
+    "Datos borrados.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos borrados."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data deleted."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dades esborrades."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datos borrados."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datuak ezabatuta."
           }
         }
       }
@@ -17357,41 +17987,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eskuz"
-          }
-        }
-      }
-    },
-    "Borrar": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clear"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esborra"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Borrar"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ezabatu"
           }
         }
       }

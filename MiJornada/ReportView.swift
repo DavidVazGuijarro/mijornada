@@ -110,6 +110,10 @@ struct ReportView: View {
                     if totals.holidayDays > 0 {
                         LabeledContent("Festivos", value: LF("%lld días", totals.holidayDays))
                     }
+                    if totals.extraDays > 0 {
+                        LabeledContent("Jornadas extra", value: LF("%lld días", totals.extraDays))
+                        LabeledContent("Importe jornadas extra (bruto)", value: Fmt.euros(totals.extraAmount))
+                    }
                 }
 
                 if !issues.isEmpty {
@@ -135,7 +139,7 @@ struct ReportView: View {
                             Text(summary.day.formatted(.dateTime.weekday(.abbreviated).day()))
                                 .frame(width: 70, alignment: .leading)
                             if let kind = summary.mark {
-                                Label(kind.title, systemImage: kind.symbol)
+                                Label(kind == .extra && summary.extraAmount > 0 ? "\(kind.title) · \(Fmt.euros(summary.extraAmount))" : kind.title, systemImage: kind.symbol)
                                     .foregroundStyle(.secondary)
                             } else {
                                 Text(Fmt.hm(summary.worked))
@@ -321,6 +325,10 @@ struct ReportView: View {
         if totals.holidayDays > 0 {
             result.append(ReportTotal(label: L("Festivos"), value: LF("%lld días", totals.holidayDays)))
         }
+        if totals.extraDays > 0 {
+            result.append(ReportTotal(label: L("Jornadas extra"), value: LF("%lld días", totals.extraDays)))
+            result.append(ReportTotal(label: L("Importe jornadas extra (bruto)"), value: Fmt.euros(totals.extraAmount)))
+        }
         return result
     }
 
@@ -346,7 +354,7 @@ struct ReportView: View {
                     return "\(timeFormatter.string(from: entry.start))–\(end)"
                 }.joined(separator: ", ")
                 if dayEntries.count > 3 { intervals += " …" }
-                if let kind = summary.mark { intervals = kind.title }
+                if let kind = summary.mark { intervals = kind == .extra && summary.extraAmount > 0 ? "\(kind.title) · \(Fmt.euros(summary.extraAmount))" : kind.title }
 
                 return ReportRow(
                     day: summary.day.formatted(.dateTime.weekday(.abbreviated).day()),

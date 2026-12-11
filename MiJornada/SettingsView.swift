@@ -19,6 +19,9 @@ struct SettingsView: View {
     @State private var backupMessage: String?
     @State private var showPaywall = false
     @State private var showShiftSetup = false
+    @State private var showWipeChoice = false
+    @State private var wipeSettings = false
+    @State private var showWipeConfirm = false
     @AppStorage(Prefs.smartExit) private var smartExit = true
     @AppStorage(Prefs.reportName) private var reportName = ""
     @AppStorage(Prefs.reportCompany) private var reportCompany = ""
@@ -156,6 +159,14 @@ struct SettingsView: View {
                     Text("Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta.")
                 }
 
+                Section {
+                    Button("Borrar todos los datos", role: .destructive) { showWipeChoice = true }
+                } header: {
+                    Text("Borrar datos")
+                } footer: {
+                    Text("Elimina fichajes, descansos, incidencias, viajes, días marcados y nóminas de este dispositivo. Con la sincronización de iCloud de Pro, también se borran en tus otros dispositivos. Haz antes una copia de seguridad si quieres conservarlos.")
+                }
+
                 Section("Privacidad") {
                     Text("Tus datos se guardan en este dispositivo. No hay cuentas, anuncios ni analítica. Con Pro se sincronizan por tu iCloud, sin pasar por ningún servidor mío.")
                         .font(.footnote)
@@ -182,6 +193,28 @@ struct SettingsView: View {
             }
             .formStyle(.grouped)
             .navigationTitle("Ajustes")
+            .confirmationDialog("¿Qué quieres borrar?", isPresented: $showWipeChoice, titleVisibility: .visible) {
+                Button("Borrar los registros", role: .destructive) {
+                    wipeSettings = false
+                    showWipeConfirm = true
+                }
+                Button("Borrar registros y ajustes", role: .destructive) {
+                    wipeSettings = true
+                    showWipeConfirm = true
+                }
+                Button("Cancelar", role: .cancel) {}
+            } message: {
+                Text("Los ajustes son el turno, las zonas, los recordatorios y las preferencias.")
+            }
+            .alert("¿Seguro que quieres borrarlo todo?", isPresented: $showWipeConfirm) {
+                Button("Borrar", role: .destructive) {
+                    DataWipe.wipe(context, includeSettings: wipeSettings)
+                    backupMessage = L("Datos borrados.")
+                }
+                Button("Cancelar", role: .cancel) {}
+            } message: {
+                Text("Esta acción no se puede deshacer.")
+            }
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
             }

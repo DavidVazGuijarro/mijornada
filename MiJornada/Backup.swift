@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 import UniformTypeIdentifiers
 
 /// Documento JSON para exportar la copia de seguridad.
@@ -24,7 +25,7 @@ struct BackupDocument: FileDocument {
 
 struct BackupFile: Codable {
     struct EntryDTO: Codable { var id: UUID; var start: Date; var end: Date?; var note: String }
-    struct MarkDTO: Codable { var id: UUID; var day: Date; var kind: String }
+    struct MarkDTO: Codable { var id: UUID; var day: Date; var kind: String; var amount: Double? }
     struct IncidentDTO: Codable { var id: UUID; var start: Date; var end: Date?; var text: String }
     struct BaseDTO: Codable { var id: UUID; var time: Date; var leaving: Bool; var note: String; var place: String; var isZone: Bool; var askReason: Bool? }
     struct StopDTO: Codable { var id: UUID; var start: Date; var end: Date?; var kind: String; var note: String }
@@ -42,6 +43,45 @@ struct BackupFile: Codable {
     var payslips: [PayslipDTO] = []
     /// Ajustes (horario, turno, lugares...) en texto.
     var settings: [String: String] = [:]
+}
+
+/// Borrado total de los datos de la app.
+@MainActor
+enum DataWipe {
+    /// Borra todos los registros. Con `includeSettings` también restablece los ajustes (la app vuelve al estado de recién instalada).
+    static func wipe(_ context: ModelContext, includeSettings: Bool) {
+        #if os(iOS)
+        for trip in ClockService.openTrips(context) { _ = TripRecorder.shared.end(tripID: trip.id) }
+        #endif
+        func clear<T: PersistentModel>(_ type: T.Type) {
+            for item in (try? context.fetch(FetchDescriptor<T>())) ?? [] { context.delete(item) }
+        }
+        clear(TimeEntry.self)
+        clear(DayMark.self)
+        clear(Incident.self)
+        clear(BaseEvent.self)
+        clear(Stop.self)
+        clear(Trip.self)
+        clear(Payslip.self)
+        try? context.save()
+
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+        Reminders.cancelSmartExit()
+
+        if includeSettings {
+            #if os(iOS)
+            GeofenceManager.shared.stopMonitoring()
+            #endif
+            if let domain = Bundle.main.bundleIdentifier {
+                UserDefaults.standard.removePersistentDomain(forName: domain)
+            }
+            if let shared = UserDefaults(suiteName: AppGroup.id) {
+                shared.removePersistentDomain(forName: AppGroup.id)
+            }
+        }
+        ShiftSync.refresh(context)
+    }
 }
 
 /// Exporta e importa todos los datos. Al importar solo se añade lo que falta (por identificador).
@@ -64,7 +104,7 @@ enum Backup {
             .init(id: $0.id, start: $0.start, end: $0.end, note: $0.note)
         }
         file.marks = try context.fetch(FetchDescriptor<DayMark>()).map {
-            .init(id: $0.id, day: $0.day, kind: $0.kindRaw)
+            .init(id: $0.id, day: $0.day, kind: $0.kindRaw, amount: $0.amount)
         }
         file.incidents = try context.fetch(FetchDescriptor<Incident>()).map {
             .init(id: $0.id, start: $0.start, end: $0.end, text: $0.text)
@@ -110,7 +150,7 @@ enum Backup {
         }
         let markIDs = Set(try context.fetch(FetchDescriptor<DayMark>()).map(\.id))
         for dto in file.marks where !markIDs.contains(dto.id) {
-            let item = DayMark(day: dto.day, kind: DayKind(rawValue: dto.kind) ?? .vacation)
+            let item = DayMark(day: dto.day, kind: DayKind(rawValue: dto.kind) ?? .vacation, amount: dto.amount ?? 0)
             item.id = dto.id
             context.insert(item)
             added += 1

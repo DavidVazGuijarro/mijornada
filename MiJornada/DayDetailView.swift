@@ -70,7 +70,8 @@ struct DayDetailView: View {
             set: { newValue in
                 for mark in marks { context.delete(mark) }
                 if let kind = newValue {
-                    context.insert(DayMark(day: day, kind: kind))
+                    let last = UserDefaults.standard.object(forKey: Prefs.lastExtraAmount) as? Double ?? 100
+                    context.insert(DayMark(day: day, kind: kind, amount: kind == .extra ? last : 0))
                 }
             }
         )
@@ -86,6 +87,10 @@ struct DayDetailView: View {
                             Label(kind.title, systemImage: kind.symbol).tag(DayKind?.some(kind))
                         }
                     }
+                }
+
+                if let mark = marks.first, mark.kind == .extra {
+                    ExtraAmountSection(mark: mark)
                 }
 
                 if !entries.isEmpty {
@@ -250,6 +255,50 @@ struct DayDetailView: View {
                 }
                 LabeledContent("Pagado sin contar fuera de zona", value: Fmt.hm(max(0, figures.worked - zone.outside)))
             }
+        }
+    }
+}
+
+
+/// Importe bruto fijo de una jornada extra: importes habituales y uno libre.
+struct ExtraAmountSection: View {
+    @Bindable var mark: DayMark
+    static let presets: [Double] = [80, 90, 100, 110]
+
+    private func set(_ value: Double) {
+        mark.amount = max(0, value)
+        UserDefaults.standard.set(mark.amount, forKey: Prefs.lastExtraAmount)
+    }
+
+    var body: some View {
+        Section {
+            HStack(spacing: 8) {
+                ForEach(Self.presets, id: \.self) { value in
+                    Button {
+                        set(value)
+                    } label: {
+                        Text(Fmt.euros(value, compact: true))
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(mark.amount == value ? Color.accentColor : Color.gray)
+                }
+            }
+            HStack {
+                Text("Otro importe")
+                Spacer()
+                TextField("0", value: Binding(get: { mark.amount }, set: { set($0) }), format: .number.precision(.fractionLength(0...2)))
+                    #if os(iOS)
+                    .keyboardType(.decimalPad)
+                    #endif
+                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: 100)
+                Text("€")
+            }
+        } header: {
+            Text("Importe bruto de la jornada extra")
+        } footer: {
+            Text("Día de fiesta que te pagan a un importe fijo. No cuenta como horas esperadas ni afecta al saldo de horas.")
         }
     }
 }
