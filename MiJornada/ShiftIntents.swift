@@ -1,6 +1,12 @@
 import AppIntents
 import WidgetKit
 
+#if os(iOS)
+typealias ShiftActionIntent = LiveActivityIntent   // se ejecuta dentro de la app, también desde la isla dinámica
+#else
+typealias ShiftActionIntent = AppIntent
+#endif
+
 /// Ejecuta una orden desde un widget o la isla dinámica. Se comparte entre la app y la extensión.
 /// Guarda la orden con su hora exacta, actualiza el estado al momento y, si estamos dentro de la app,
 /// la aplica a la base de datos enseguida; si no, la app la aplica la próxima vez que se abra.
@@ -19,7 +25,7 @@ enum ShiftIntentRunner {
     }
 }
 
-struct ToggleShiftIntent: LiveActivityIntent {
+struct ToggleShiftIntent: ShiftActionIntent {
     static var title: LocalizedStringResource = "Fichar entrada o salida"
     func perform() async throws -> some IntentResult {
         await ShiftIntentRunner.run(.toggle)
@@ -27,7 +33,7 @@ struct ToggleShiftIntent: LiveActivityIntent {
     }
 }
 
-struct FinishShiftIntent: LiveActivityIntent {
+struct FinishShiftIntent: ShiftActionIntent {
     static var title: LocalizedStringResource = "Fin de jornada"
     func perform() async throws -> some IntentResult {
         await ShiftIntentRunner.run(.finish)
@@ -35,7 +41,7 @@ struct FinishShiftIntent: LiveActivityIntent {
     }
 }
 
-struct RestIntent: LiveActivityIntent {
+struct RestIntent: ShiftActionIntent {
     static var title: LocalizedStringResource = "Empezar o terminar descanso"
     func perform() async throws -> some IntentResult {
         await ShiftIntentRunner.run(.rest)
@@ -43,7 +49,7 @@ struct RestIntent: LiveActivityIntent {
     }
 }
 
-struct IncidentIntent: LiveActivityIntent {
+struct IncidentIntent: ShiftActionIntent {
     static var title: LocalizedStringResource = "Abrir o cerrar incidencia"
     /// Si hay una incidencia abierta la cierra; si no, abre una nueva (el texto se completa luego en la app).
     func perform() async throws -> some IntentResult {
