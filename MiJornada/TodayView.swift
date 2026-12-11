@@ -133,6 +133,7 @@ private struct TodayContent: View {
                 .frame(maxWidth: 1040)
                 .frame(maxWidth: .infinity)
             }
+            .mjPageBackground()
             .navigationTitle("Hoy")
             .mjSheet(item: $editing) { selection in
                 DayDetailView(day: selection.date)
@@ -180,28 +181,45 @@ private struct TodayContent: View {
                     }
                 }
                 .padding(10)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.orange.opacity(0.15)))
+                .mjCardBackground(tint: .orange)
             }
 
             let lock = isWorking ? nil : ClockService.startLockedUntil(context, now: now)
 
-            Button(action: toggle) {
-                VStack(spacing: 6) {
-                    Image(systemName: isWorking ? "stop.fill" : "play.fill")
-                        .font(.system(size: 40))
-                    Text(isWorking ? LocalizedStringKey("Finalizar jornada") : LocalizedStringKey("Iniciar jornada"))
-                        .font(.title3.bold())
-                        .multilineTextAlignment(.center)
-                        .minimumScaleFactor(0.7)
-                        .padding(.horizontal, 16)
+            let progress = expected > 0 ? min(1, max(0, figures.worked / expected)) : 0
+            let heroFill = isWorking ? MJ.working : (lock == nil ? MJ.ready : MJ.locked)
+            let heroGlow: Color = isWorking ? .red : (lock == nil ? .green : .gray)
+
+            ZStack {
+                Circle()
+                    .stroke(Color.primary.opacity(0.08), lineWidth: 10)
+                Circle()
+                    .trim(from: 0, to: progress)
+                    .stroke(heroFill, style: StrokeStyle(lineWidth: 10, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .animation(.easeOut(duration: 0.6), value: progress)
+
+                Button(action: toggle) {
+                    VStack(spacing: 6) {
+                        Image(systemName: isWorking ? "stop.fill" : "play.fill")
+                            .font(.system(size: 40))
+                        Text(isWorking ? LocalizedStringKey("Finalizar jornada") : LocalizedStringKey("Iniciar jornada"))
+                            .font(.title3.bold())
+                            .multilineTextAlignment(.center)
+                            .minimumScaleFactor(0.7)
+                            .padding(.horizontal, 16)
+                    }
+                    .frame(width: 176, height: 176)
+                    .foregroundStyle(.white)
+                    .background(Circle().fill(heroFill))
+                    .overlay(Circle().strokeBorder(Color.white.opacity(0.25), lineWidth: 1.5))
+                    .shadow(color: heroGlow.opacity(lock == nil ? 0.4 : 0.15), radius: 18, y: 8)
                 }
-                .frame(width: 180, height: 180)
-                .foregroundStyle(.white)
-                .background(Circle().fill(isWorking ? Color.red : (lock == nil ? Color.green : Color.gray)))
+                .buttonStyle(HeroPressStyle())
+                .disabled(lock != nil)
+                .accessibilityLabel(isWorking ? L("Fichar salida") : L("Fichar entrada"))
             }
-            .buttonStyle(.plain)
-            .disabled(lock != nil)
-            .accessibilityLabel(isWorking ? L("Fichar salida") : L("Fichar entrada"))
+            .frame(width: 214, height: 214)
 
             if let lock {
                 VStack(spacing: 2) {
@@ -225,14 +243,17 @@ private struct TodayContent: View {
                     }
                 }
                 .buttonStyle(.bordered)
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
             }
 
             baseButtons
 
             VStack(spacing: 4) {
                 Text(Fmt.clock(figures.registered))
-                    .font(.system(size: 44, weight: .semibold, design: .rounded))
+                    .font(.system(size: 52, weight: .bold, design: .rounded))
                     .monospacedDigit()
+                    .contentTransition(.numericText())
                 Text(statusLine(worked: figures.worked, expected: expected))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
@@ -334,7 +355,7 @@ private struct TodayContent: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+            .mjCardBackground()
         }
     }
 
@@ -361,7 +382,7 @@ private struct TodayContent: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding()
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+            .mjCardBackground()
         }
     }
 
@@ -380,8 +401,7 @@ private struct TodayContent: View {
         let stops = focusStops.filter { $0.kind != "service" && $0.kind != "return" }
         if !stops.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Paradas largas")
-                    .font(.headline)
+                MJTitle("Paradas largas", systemImage: "pause.circle")
                 ForEach(stops) { stop in
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
@@ -423,7 +443,7 @@ private struct TodayContent: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+            .mjCardBackground()
         }
     }
 
@@ -458,8 +478,7 @@ private struct TodayContent: View {
         let hasMovements = focusBase.contains(where: \.isZone) || !focusServices.isEmpty
         if isVehicle && (hasZones || hasMovements) {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Zona de trabajo")
-                    .font(.headline)
+                MJTitle("Zona de trabajo", systemImage: "map")
                 if isOutsideZone, let since = lastZoneEvent?.time {
                     if let coming = openReturn {
                         Label(LF("Volviendo a la zona desde las %@. Cuenta como trabajo hasta que llegues.", coming.start.formatted(date: .omitted, time: .shortened)), systemImage: "arrow.uturn.backward")
@@ -526,7 +545,7 @@ private struct TodayContent: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+            .mjCardBackground()
         }
     }
 
@@ -559,8 +578,7 @@ private struct TodayContent: View {
         let events = focusBase
         if !events.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Movimientos de base")
-                    .font(.headline)
+                MJTitle("Movimientos de base", systemImage: "building.2")
                 ForEach(events) { event in
                     Button {
                         target = .base(event)
@@ -575,7 +593,7 @@ private struct TodayContent: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+            .mjCardBackground()
         }
     }
 
@@ -624,7 +642,7 @@ private struct TodayContent: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.12)))
+                .mjCardBackground(tint: .orange)
             }
 
             quickIncidents
@@ -639,8 +657,7 @@ private struct TodayContent: View {
             let resolved = focusIncidents.filter { !$0.isOpen }
             if !resolved.isEmpty {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Incidencias resueltas")
-                        .font(.headline)
+                    MJTitle("Incidencias resueltas", systemImage: "exclamationmark.bubble")
                     ForEach(resolved) { incident in
                         Button {
                             target = .incident(incident)
@@ -659,7 +676,7 @@ private struct TodayContent: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding()
-                .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+                .mjCardBackground()
             }
         }
     }
@@ -700,8 +717,7 @@ private struct TodayContent: View {
     private func entriesSection(now: Date) -> some View {
         if !focusEntries.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
-                Text("Fichajes del turno")
-                    .font(.headline)
+                MJTitle("Fichajes del turno", systemImage: "clock.badge.checkmark")
                 ForEach(focusEntries) { entry in
                     Button {
                         target = .entry(entry)
@@ -721,7 +737,7 @@ private struct TodayContent: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
-            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+            .mjCardBackground()
         }
     }
 
@@ -818,7 +834,7 @@ struct LateReasonCard: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.12)))
+        .mjCardBackground(tint: .orange)
     }
 
     private func save(_ reason: String) {

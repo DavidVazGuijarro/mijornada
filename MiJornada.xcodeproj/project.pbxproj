@@ -46,6 +46,7 @@
 		25F34815DD176247D8EEF671 /* ShiftSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7FBCC1367451AD29E88178 /* ShiftSnapshot.swift */; };
 		D8CD796243F75E89E31AEC3A /* ShiftSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF8F35072853A8C56651810 /* ShiftSync.swift */; };
 		9E1A4301B467C04EF41A31DD /* SimulationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08840798CB3DB7D66A9BF74A /* SimulationView.swift */; };
+		27812E8BC2A9889861285DE2 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948A7559D842197E0FB6C48A /* Theme.swift */; };
 		72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC0E3BE7ACAE962979A069A /* TodayView.swift */; };
 		F1631B16FD79824B993B409C /* TripRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 188BDC30513308BAF8D8432D /* TripRecorder.swift */; };
 		71452776C3B39EEF7E00ACFA /* TripStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = FECC80C700A61903080DD9A1 /* TripStats.swift */; };
@@ -102,6 +103,7 @@
 		5E7FBCC1367451AD29E88178 /* ShiftSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSnapshot.swift; sourceTree = "<group>"; };
 		EEF8F35072853A8C56651810 /* ShiftSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSync.swift; sourceTree = "<group>"; };
 		08840798CB3DB7D66A9BF74A /* SimulationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationView.swift; sourceTree = "<group>"; };
+		948A7559D842197E0FB6C48A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		2BC0E3BE7ACAE962979A069A /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		188BDC30513308BAF8D8432D /* TripRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripRecorder.swift; sourceTree = "<group>"; };
 		FECC80C700A61903080DD9A1 /* TripStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripStats.swift; sourceTree = "<group>"; };
@@ -182,6 +184,7 @@
 				5E7FBCC1367451AD29E88178 /* ShiftSnapshot.swift */,
 				EEF8F35072853A8C56651810 /* ShiftSync.swift */,
 				08840798CB3DB7D66A9BF74A /* SimulationView.swift */,
+				948A7559D842197E0FB6C48A /* Theme.swift */,
 				2BC0E3BE7ACAE962979A069A /* TodayView.swift */,
 				188BDC30513308BAF8D8432D /* TripRecorder.swift */,
 				FECC80C700A61903080DD9A1 /* TripStats.swift */,
@@ -325,6 +328,7 @@
 				25F34815DD176247D8EEF671 /* ShiftSnapshot.swift in Sources */,
 				D8CD796243F75E89E31AEC3A /* ShiftSync.swift in Sources */,
 				9E1A4301B467C04EF41A31DD /* SimulationView.swift in Sources */,
+				27812E8BC2A9889861285DE2 /* Theme.swift in Sources */,
 				72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */,
 				F1631B16FD79824B993B409C /* TripRecorder.swift in Sources */,
 				71452776C3B39EEF7E00ACFA /* TripStats.swift in Sources */,
