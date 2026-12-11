@@ -6,6 +6,19 @@
 	<string>Mi Jornada usa tu ubicación para guardar dónde está tu centro de trabajo.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>Para fichar al llegar al trabajo, Mi Jornada necesita saber cuándo entras o sales de la zona de tu centro de trabajo, incluso con la app cerrada. La ubicación no sale de tu dispositivo.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>es.davidvazguijarro.mijornada</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>mijornada</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>

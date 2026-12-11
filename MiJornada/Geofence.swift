@@ -20,7 +20,6 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     @Published private(set) var lastError: String?
 
     private let manager = CLLocationManager()
-    private let regionID = "work"
     private var locationCompletion: ((CLLocationCoordinate2D?) -> Void)?
 
     override private init() {
@@ -33,15 +32,9 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     var isEnabled: Bool { UserDefaults.standard.bool(forKey: Prefs.geofenceOn) }
 
-    var hasSavedLocation: Bool {
-        let defaults = UserDefaults.standard
-        return defaults.object(forKey: Prefs.geoLat) != nil && defaults.object(forKey: Prefs.geoLon) != nil
-    }
-
-    var radius: Double {
-        let value = UserDefaults.standard.object(forKey: Prefs.geoRadius) as? Double ?? 150
-        return min(max(value, 100), 500)
-    }
+    var places: [WorkPlace] { WorkPlaces.load() }
+    var bases: [WorkPlace] { places.filter { !$0.isZone } }
+    var hasSavedLocation: Bool { !bases.isEmpty }
 
     var isAlways: Bool { authorization == .authorizedAlways }
 
@@ -61,20 +54,10 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         }
     }
 
-    /// Guarda la ubicación actual como centro de trabajo.
-    func saveCurrentLocation(completion: @escaping (Bool) -> Void) {
+    /// Pide la ubicación actual una vez.
+    func currentLocation(completion: @escaping (CLLocationCoordinate2D?) -> Void) {
         requestAuthorization()
-        locationCompletion = { [weak self] coordinate in
-            guard let self, let coordinate else {
-                completion(false)
-                return
-            }
-            let defaults = UserDefaults.standard
-            defaults.set(coordinate.latitude, forKey: Prefs.geoLat)
-            defaults.set(coordinate.longitude, forKey: Prefs.geoLon)
-            if self.isEnabled { self.startMonitoring() }
-            completion(true)
-        }
+        locationCompletion = completion
         manager.desiredAccuracy = kCLLocationAccuracyBest
         manager.requestLocation()
     }
@@ -92,26 +75,23 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     func startMonitoring() {
         stopMonitoring()
         guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self), hasSavedLocation else { return }
-        let defaults = UserDefaults.standard
-        let center = CLLocationCoordinate2D(
-            latitude: defaults.double(forKey: Prefs.geoLat),
-            longitude: defaults.double(forKey: Prefs.geoLon)
-        )
-        let region = CLCircularRegion(
-            center: center,
-            radius: min(radius, manager.maximumRegionMonitoringDistance),
-            identifier: regionID
-        )
-        region.notifyOnEntry = true
-        region.notifyOnExit = true
-        manager.startMonitoring(for: region)
+        for place in places.prefix(20) {
+            let region = CLCircularRegion(
+                center: CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon),
+                radius: min(place.radius, manager.maximumRegionMonitoringDistance),
+                identifier: place.id.uuidString
+            )
+            region.notifyOnEntry = true
+            region.notifyOnExit = true
+            manager.startMonitoring(for: region)
+        }
         // Paradas largas fuera de la base (solo modo conductor).
         if isVehicleMode { manager.startMonitoringVisits() }
     }
 
     func stopMonitoring() {
         manager.stopMonitoringVisits()
-        for region in manager.monitoredRegions where region.identifier == regionID {
+        for region in manager.monitoredRegions {
             manager.stopMonitoring(for: region)
         }
     }
@@ -223,10 +203,11 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         guard arrival != .distantPast, departure != .distantFuture, departure.timeIntervalSince(arrival) >= minStop else { return }
 
         // Las paradas en la propia base ya quedan reflejadas por las salidas y vueltas.
-        let defaults = UserDefaults.standard
-        let base = CLLocation(latitude: defaults.double(forKey: Prefs.geoLat), longitude: defaults.double(forKey: Prefs.geoLon))
         let here = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-        guard here.distance(from: base) > radius + 100 else { return }
+        let nearBase = bases.contains { place in
+            here.distance(from: CLLocation(latitude: place.lat, longitude: place.lon)) <= place.radius + 100
+        }
+        guard !nearBase else { return }
 
         let context = AppContainer.shared.mainContext
         // Solo cuenta si ocurrió durante un turno.
@@ -251,12 +232,40 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         )
     }
 
-    private func handleEnter() {
+    private func handleRegion(id: String, entering: Bool) {
+        guard let place = places.first(where: { $0.id.uuidString == id }) else { return }
+        if place.isZone {
+            handleZone(place, entering: entering)
+        } else if entering {
+            handleEnter(place: place.name)
+        } else {
+            handleExit(place: place.name)
+        }
+    }
+
+    /// Zona de trabajo marcada por la empresa: solo se anotan las entradas y salidas durante el turno.
+    private func handleZone(_ place: WorkPlace, entering: Bool) {
+        guard isEnabled else { return }
+        let context = AppContainer.shared.mainContext
+        guard !ClockService.openEntries(context).isEmpty else { return }
+        ClockService.logBaseEvent(context, leaving: !entering, place: place.name, isZone: true)
+        if !entering {
+            NotificationCoordinator.post(
+                id: "zone-out",
+                title: L("Fuera de la zona de trabajo"),
+                body: LF("Has salido de la zona %@ con el turno abierto.", place.name),
+                category: "",
+                userInfo: [:]
+            )
+        }
+    }
+
+    private func handleEnter(place: String) {
         guard isEnabled else { return }
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
             let now = Date()
-            ClockService.logBaseEvent(context, leaving: false, at: now)
+            ClockService.logBaseEvent(context, leaving: false, at: now, place: place)
             if ClockService.openEntries(context).isEmpty {
                 // Llegas a base: se anota. La jornada empieza a la hora de inicio de tu turno.
                 UserDefaults.standard.set(now.timeIntervalSince1970, forKey: Prefs.baseArrivedAt)
@@ -272,14 +281,14 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         notifyClockedIn(entry, body: LF("Has llegado al trabajo: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
     }
 
-    private func handleExit() {
+    private func handleExit(place: String) {
         guard isEnabled else { return }
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
             let now = Date()
             let open = ClockService.openEntries(context)
             let firstDeparture = open.map(\.start).min().map { !ClockService.hasDeparture(since: $0, in: context) } ?? true
-            let event = ClockService.logBaseEvent(context, leaving: true, at: now)
+            let event = ClockService.logBaseEvent(context, leaving: true, at: now, place: place)
             if open.isEmpty {
                 let stored = UserDefaults.standard.double(forKey: Prefs.baseArrivedAt)
                 let arrival = stored > 0 ? Date(timeIntervalSince1970: stored) : now
@@ -310,11 +319,13 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didEnterRegion region: CLRegion) {
-        Task { @MainActor in self.handleEnter() }
+        let id = region.identifier
+        Task { @MainActor in self.handleRegion(id: id, entering: true) }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didExitRegion region: CLRegion) {
-        Task { @MainActor in self.handleExit() }
+        let id = region.identifier
+        Task { @MainActor in self.handleRegion(id: id, entering: false) }
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didVisit visit: CLVisit) {

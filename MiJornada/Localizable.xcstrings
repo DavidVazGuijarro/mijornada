@@ -3816,6 +3816,76 @@
         }
       }
     },
+    "Fuera de la zona de trabajo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de la zona de trabajo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside the work zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora de la zona de treball"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fóra da zona de traballo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lan-eremutik kanpo"
+          }
+        }
+      }
+    },
+    "Has salido de la zona %@ con el turno abierto.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has salido de la zona %@ con el turno abierto."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You left the %@ zone with your shift open."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has sortit de la zona %@ amb el torn obert."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saíches da zona %@ coa quenda aberta."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eremutik irten zara txanda irekita duzula."
+          }
+        }
+      }
+    },
     "Has vuelto a la base. ¿Has terminado la jornada?": {
       "extractionState": "manual",
       "localizations": {
@@ -7351,6 +7421,671 @@
         }
       }
     },
+    "Aún no hay ningún lugar. Añade tu base o la zona de trabajo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay ningún lugar. Añade tu base o la zona de trabajo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no places yet. Add your base or your work zone."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encara no hi ha cap lloc. Afegeix la teva base o la zona de treball."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aínda non hai ningún lugar. Engade a túa base ou a zona de traballo."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraindik ez dago lekurik. Gehitu zure basea edo lan-eremua."
+          }
+        }
+      }
+    },
+    "Zona de trabajo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona de trabajo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona de treball"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona de traballo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lan-eremua"
+          }
+        }
+      }
+    },
+    "Base": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basea"
+          }
+        }
+      }
+    },
+    "Se pueden vigilar hasta 20 lugares. El sistema tarda uno o dos minutos en avisar y no es exacto en zonas pequeñas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se pueden vigilar hasta 20 lugares. El sistema tarda uno o dos minutos en avisar y no es exacto en zonas pequeñas."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to 20 places can be monitored. The system takes a minute or two to notify and is not exact in small areas."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es poden vigilar fins a 20 llocs. El sistema triga un o dos minuts a avisar i no és exacte en zones petites."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pódense vixiar ata 20 lugares. O sistema tarda un ou dous minutos en avisar e non é exacto en zonas pequenas."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 leku arte zaindu daitezke. Sistemak minutu bat edo bi behar ditu abisatzeko eta ez da zehatza eremu txikietan."
+          }
+        }
+      }
+    },
+    "Bases y zonas": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bases y zonas"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bases and zones"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bases i zones"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bases e zonas"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baseak eta eremuak"
+          }
+        }
+      }
+    },
+    "Añadir lugar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir lugar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add place"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afegeix un lloc"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Engadir lugar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehitu lekua"
+          }
+        }
+      }
+    },
+    "Nombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izena"
+          }
+        }
+      }
+    },
+    "Radio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radius"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radi"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radio"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erradioa"
+          }
+        }
+      }
+    },
+    "Zona de trabajo: el área que te marca la empresa. Solo se anotan tus entradas y salidas durante el turno.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona de trabajo: el área que te marca la empresa. Solo se anotan tus entradas y salidas durante el turno."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work zone: the area your company assigns you. Only your entries and exits during the shift are logged."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona de treball: l'àrea que et marca l'empresa. Només s'anoten les teves entrades i sortides durant el torn."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zona de traballo: a área que che marca a empresa. Só se anotan as túas entradas e saídas durante a quenda."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lan-eremua: enpresak ezartzen dizun eremua. Txandan zeharreko sarrerak eta irteerak soilik erregistratzen dira."
+          }
+        }
+      }
+    },
+    "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base: the place where you start and end your day, for example where you pick up the car."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base: el lloc on comences i acabes la jornada, per exemple on recollees el cotxe."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Base: o sitio onde comezas e rematas a xornada, por exemplo onde recolles o coche."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basea: lanaldia hasi eta amaitzen duzun lekua, adibidez autoa hartzen duzunean."
+          }
+        }
+      }
+    },
+    "Ubicación": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicació"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokalekua"
+          }
+        }
+      }
+    },
+    "Usar mi ubicación actual": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar mi ubicación actual"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use my current location"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa la meva ubicació actual"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar a miña ubicación actual"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erabili nire uneko kokalekua"
+          }
+        }
+      }
+    },
+    "Buscar una dirección": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar una dirección"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for an address"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca una adreça"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar un enderezo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilatu helbide bat"
+          }
+        }
+      }
+    },
+    "Sin nombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin nombre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No name"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sense nom"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sen nome"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izenik gabe"
+          }
+        }
+      }
+    },
+    "%lld km": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld km"
+          }
+        }
+      }
+    },
+    "%lld m": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld m"
+          }
+        }
+      }
+    },
+    "Ubicación guardada.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación guardada."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Location saved."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicació desada."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ubicación gardada."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokalekua gorde da."
+          }
+        }
+      }
+    },
+    "No se pudo obtener tu ubicación. Revisa los permisos.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo obtener tu ubicación. Revisa los permisos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your location could not be obtained. Check the permissions."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s'ha pogut obtenir la teva ubicació. Revisa els permisos."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non se puido obter a túa ubicación. Revisa os permisos."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezin izan da zure kokalekua lortu. Berrikusi baimenak."
+          }
+        }
+      }
+    },
+    "No se encontró nada con esa búsqueda.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se encontró nada con esa búsqueda."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was found for that search."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s'ha trobat res amb aquesta cerca."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non se atopou nada con esa busca."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez da ezer aurkitu bilaketa horrekin."
+          }
+        }
+      }
+    },
     "No se pudo cargar el producto. Inténtalo de nuevo en unos minutos.": {
       "extractionState": "manual",
       "localizations": {
@@ -9311,6 +10046,146 @@
         }
       }
     },
+    "Exportar copia de seguridad": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar copia de seguridad"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export backup"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporta la còpia de seguretat"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exportar copia de seguridade"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esportatu babeskopia"
+          }
+        }
+      }
+    },
+    "Importar copia de seguridad": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar copia de seguridad"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import backup"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa la còpia de seguretat"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar copia de seguridade"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inportatu babeskopia"
+          }
+        }
+      }
+    },
+    "Copia de seguridad": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridad"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backup"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Còpia de seguretat"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia de seguridade"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Babeskopia"
+          }
+        }
+      }
+    },
+    "Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A file with your clock-ins, incidents, stops, payslips and settings. Importing deletes nothing: it only adds what is missing."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un fitxer amb els teus fitxatges, incidències, parades, nòmines i ajustos. En importar no s'esborra res: només s'afegeix el que falta."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un arquivo cos teus fichaxes, incidencias, paradas, nóminas e axustes. Ao importar non se borra nada: só se engade o que falta."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zure fitxaketak, gorabeherak, geldialdiak, nominak eta ezarpenak dituen fitxategi bat. Inportatzean ez da ezer ezabatzen: falta dena gehitzen da soilik."
+          }
+        }
+      }
+    },
     "Privacidad": {
       "extractionState": "manual",
       "localizations": {
@@ -9556,111 +10431,6 @@
         }
       }
     },
-    "Usar mi ubicación actual como base": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar mi ubicación actual como base"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use my current location as my base"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa la meva ubicació actual com a base"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar a miña ubicación actual como base"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erabili nire uneko kokalekua base gisa"
-          }
-        }
-      }
-    },
-    "Usar mi ubicación actual como centro de trabajo": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar mi ubicación actual como centro de trabajo"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use my current location as my workplace"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usa la meva ubicació actual com a centre de treball"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Usar a miña ubicación actual como centro de traballo"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erabili nire uneko kokalekua lantoki gisa"
-          }
-        }
-      }
-    },
-    "Radio de la zona": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radio de la zona"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zone radius"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radi de la zona"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Radio da zona"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eremuaren erradioa"
-          }
-        }
-      }
-    },
     "Para fichar con la app cerrada, concede el permiso de ubicación Siempre en los Ajustes del sistema.": {
       "extractionState": "manual",
       "localizations": {
@@ -9801,107 +10571,72 @@
         }
       }
     },
-    "Ubicación guardada como tu centro de trabajo.": {
+    "Copia importada: %lld registros añadidos.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ubicación guardada como tu centro de trabajo."
+            "value": "Copia importada: %lld registros añadidos."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Location saved as your workplace."
+            "value": "Backup imported: %lld records added."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ubicació desada com el teu centre de treball."
+            "value": "Còpia importada: %lld registres afegits."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ubicación gardada como o teu centro de traballo."
+            "value": "Copia importada: %lld rexistros engadidos."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kokalekua zure lantokitzat gorde da."
+            "value": "Babeskopia inportatu da: %lld erregistro gehitu dira."
           }
         }
       }
     },
-    "No se pudo obtener tu ubicación. Revisa los permisos.": {
+    "No se pudo leer ese archivo.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se pudo obtener tu ubicación. Revisa los permisos."
+            "value": "No se pudo leer ese archivo."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your location could not be obtained. Check the permissions."
+            "value": "That file could not be read."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "No s'ha pogut obtenir la teva ubicació. Revisa els permisos."
+            "value": "No s'ha pogut llegir aquest fitxer."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Non se puido obter a túa ubicación. Revisa os permisos."
+            "value": "Non se puido ler ese arquivo."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ezin izan da zure kokalekua lortu. Berrikusi baimenak."
-          }
-        }
-      }
-    },
-    "%lld m": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld m"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld m"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld m"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld m"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld m"
+            "value": "Ezin izan da fitxategi hori irakurri."
           }
         }
       }
@@ -11862,6 +12597,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erregistratu irteera"
+          }
+        }
+      }
+    },
+    "Salida de la zona %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida de la zona %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left zone %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortida de la zona %@"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saída da zona %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eremutik irtetea"
+          }
+        }
+      }
+    },
+    "Entrada en la zona %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada en la zona %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entered zone %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada a la zona %@"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrada na zona %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ eremuan sartzea"
           }
         }
       }

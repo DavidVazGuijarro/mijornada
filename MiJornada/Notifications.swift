@@ -124,6 +124,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
                     if !text.isEmpty { stop.note = text }
                 }
                 try? context.save()
+                ShiftSync.refresh(context)
             case NotificationKind.actionUndo:
                 if let entryID { ClockService.deleteEntry(id: entryID, in: context) }
             case NotificationKind.actionIncident:

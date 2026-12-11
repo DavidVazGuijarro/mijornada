@@ -51,12 +51,18 @@ final class BaseEvent {
     var leaving: Bool = true
     /// Motivo si, por ejemplo, saliste más tarde de lo previsto.
     var note: String = ""
+    /// Nombre del lugar (base o zona) donde ocurrió.
+    var place: String = ""
+    /// `true` si es una zona de trabajo de la empresa y no una base.
+    var isZone: Bool = false
 
-    init(time: Date = Date(), leaving: Bool = true, note: String = "") {
+    init(time: Date = Date(), leaving: Bool = true, note: String = "", place: String = "", isZone: Bool = false) {
         self.id = UUID()
         self.time = time
         self.leaving = leaving
         self.note = note
+        self.place = place
+        self.isZone = isZone
     }
 }
 

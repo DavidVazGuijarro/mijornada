@@ -1,4 +1,6 @@
 import SwiftUI
+import SwiftData
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @EnvironmentObject private var pro: ProStore
@@ -10,6 +12,11 @@ struct SettingsView: View {
     @AppStorage(Prefs.reminderOutOn) private var reminderOutOn = false
     @AppStorage(Prefs.reminderOutMinutes) private var reminderOutMinutes = 17 * 60
 
+    @Environment(\.modelContext) private var context
+    @State private var showBackupExporter = false
+    @State private var showBackupImporter = false
+    @State private var backupData = Data()
+    @State private var backupMessage: String?
     @State private var showPaywall = false
     @State private var showShiftSetup = false
     @AppStorage(Prefs.smartExit) private var smartExit = true
@@ -18,9 +25,7 @@ struct SettingsView: View {
     #if os(iOS)
     @ObservedObject private var geofence = GeofenceManager.shared
     @AppStorage(Prefs.geofenceOn) private var geofenceOn = false
-    @AppStorage(Prefs.geoRadius) private var geoRadius: Double = 150
     @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
-    @State private var locationMessage: String?
     #endif
     @State private var language = AppLanguage.stored
 
@@ -121,6 +126,33 @@ struct SettingsView: View {
                     }
                 }
 
+                Section {
+                    Button {
+                        do {
+                            backupData = try Backup.export(context)
+                            showBackupExporter = true
+                        } catch {
+                            backupMessage = error.localizedDescription
+                        }
+                    } label: {
+                        Label("Exportar copia de seguridad", systemImage: "square.and.arrow.up")
+                    }
+                    Button {
+                        showBackupImporter = true
+                    } label: {
+                        Label("Importar copia de seguridad", systemImage: "square.and.arrow.down")
+                    }
+                    if let backupMessage {
+                        Text(backupMessage)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                } header: {
+                    Text("Copia de seguridad")
+                } footer: {
+                    Text("Un archivo con tus fichajes, incidencias, paradas, nóminas y ajustes. Al importar no se borra nada: solo se añade lo que falta.")
+                }
+
                 Section("Privacidad") {
                     Text("Tus datos se guardan en este dispositivo. No hay cuentas, anuncios ni analítica. Con Pro se sincronizan por tu iCloud, sin pasar por ningún servidor mío.")
                         .font(.footnote)
@@ -154,6 +186,30 @@ struct SettingsView: View {
                         mask: mask,
                         outNextDay: reminderOutMinutes <= reminderInMinutes
                     )
+                }
+            }
+            .fileExporter(
+                isPresented: $showBackupExporter,
+                document: BackupDocument(data: backupData),
+                contentType: .json,
+                defaultFilename: "MiJornada-copia"
+            ) { result in
+                if case .failure(let error) = result { backupMessage = error.localizedDescription }
+            }
+            .fileImporter(isPresented: $showBackupImporter, allowedContentTypes: [.json], allowsMultipleSelection: false) { result in
+                switch result {
+                case .success(let urls):
+                    guard let url = urls.first else { return }
+                    let access = url.startAccessingSecurityScopedResource()
+                    defer { if access { url.stopAccessingSecurityScopedResource() } }
+                    do {
+                        let added = try Backup.importData(Data(contentsOf: url), into: context)
+                        backupMessage = LF("Copia importada: %lld registros añadidos.", added)
+                    } catch {
+                        backupMessage = L("No se pudo leer ese archivo.")
+                    }
+                case .failure(let error):
+                    backupMessage = error.localizedDescription
                 }
             }
             .alert("Aviso", isPresented: Binding(
@@ -206,31 +262,10 @@ struct SettingsView: View {
             }
             .onChange(of: workPlace) { geofence.resumeIfNeeded() }
 
-            Button {
-                geofence.saveCurrentLocation { ok in
-                    locationMessage = ok
-                        ? L("Ubicación guardada como tu centro de trabajo.")
-                        : L("No se pudo obtener tu ubicación. Revisa los permisos.")
-                }
+            NavigationLink {
+                PlacesView()
             } label: {
-                if workPlace == "vehicle" {
-                    Label("Usar mi ubicación actual como base", systemImage: "location")
-                } else {
-                    Label("Usar mi ubicación actual como centro de trabajo", systemImage: "location")
-                }
-            }
-
-            if geofence.hasSavedLocation {
-                Stepper(value: $geoRadius, in: 100...500, step: 50) {
-                    LabeledContent("Radio de la zona", value: LF("%lld m", Int(geoRadius)))
-                }
-                .onChange(of: geoRadius) { geofence.resumeIfNeeded() }
-            }
-
-            if let locationMessage {
-                Text(locationMessage)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                Label("Bases y zonas", systemImage: "mappin.and.ellipse")
             }
 
             if geofenceOn && !geofence.isAlways {

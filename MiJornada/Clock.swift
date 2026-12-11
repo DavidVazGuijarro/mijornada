@@ -42,8 +42,8 @@ enum ClockService {
 
     /// Anota una salida de base o una vuelta a ella.
     @discardableResult
-    static func logBaseEvent(_ context: ModelContext, leaving: Bool, at date: Date = Date()) -> BaseEvent {
-        let event = BaseEvent(time: date, leaving: leaving)
+    static func logBaseEvent(_ context: ModelContext, leaving: Bool, at date: Date = Date(), place: String = "", isZone: Bool = false) -> BaseEvent {
+        let event = BaseEvent(time: date, leaving: leaving, place: place, isZone: isZone)
         context.insert(event)
         try? context.save()
         return event
@@ -73,6 +73,7 @@ enum ClockService {
         context.insert(entry)
         try? context.save()
         Task { await Reminders.scheduleSmartExit(clockedInAt: date) }
+        ShiftSync.refresh(context)
         return entry
     }
 
@@ -86,6 +87,7 @@ enum ClockService {
         }
         try? context.save()
         Reminders.cancelSmartExit()
+        ShiftSync.refresh(context)
     }
 
     /// Alterna entrada/salida. Devuelve `true` si después hay un turno abierto.
@@ -105,6 +107,7 @@ enum ClockService {
             context.delete(entry)
             try? context.save()
             Reminders.cancelSmartExit()
+            ShiftSync.refresh(context)
         }
     }
 }

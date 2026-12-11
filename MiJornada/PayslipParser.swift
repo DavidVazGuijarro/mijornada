@@ -1,7 +1,7 @@
 import Foundation
 
 /// Datos de una nómina tal como se leen (o se corrigen a mano). Un 0 significa "no detectado".
-struct PayslipDraft: Equatable {
+struct PayslipDraft: Equatable, Codable {
     var year = 0
     var month = 0
     var gross = 0.0

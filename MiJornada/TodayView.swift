@@ -262,8 +262,8 @@ private struct TodayContent: View {
                             }
                             Spacer()
                             Menu {
-                                Button("Fue descanso") { stop.kind = "rest"; try? context.save() }
-                                Button("Era trabajo") { stop.kind = "work"; try? context.save() }
+                                Button("Fue descanso") { stop.kind = "rest"; try? context.save(); ShiftSync.refresh(context) }
+                                Button("Era trabajo") { stop.kind = "work"; try? context.save(); ShiftSync.refresh(context) }
                                 Button("Eliminar", role: .destructive) { context.delete(stop); try? context.save() }
                             } label: {
                                 Image(systemName: "ellipsis.circle")
@@ -301,7 +301,18 @@ private struct TodayContent: View {
                     HStack {
                         Image(systemName: event.leaving ? "arrow.up.right.circle" : "arrow.down.left.circle")
                             .foregroundStyle(.secondary)
-                        if event.leaving { Text("Salida de base") } else { Text("Vuelta a base") }
+                        VStack(alignment: .leading, spacing: 0) {
+                            if event.isZone {
+                                Text(event.leaving ? LF("Salida de la zona %@", event.place) : LF("Entrada en la zona %@", event.place))
+                            } else if event.leaving {
+                                Text("Salida de base")
+                            } else {
+                                Text("Vuelta a base")
+                            }
+                            if !event.isZone && !event.place.isEmpty {
+                                Text(event.place).font(.caption2).foregroundStyle(.secondary)
+                            }
+                        }
                         Spacer()
                         Text(event.time.formatted(date: .omitted, time: .standard))
                             .monospacedDigit()
@@ -342,6 +353,7 @@ private struct TodayContent: View {
                     Button {
                         incident.end = Date()
                         try? context.save()
+                        ShiftSync.refresh(context)
                     } label: {
                         Label("Fin de la incidencia", systemImage: "checkmark.circle")
                     }
@@ -467,6 +479,8 @@ struct IncidentComposer: View {
                         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
                         guard !trimmed.isEmpty else { return }
                         context.insert(Incident(start: Date(), text: trimmed))
+                        try? context.save()
+                        ShiftSync.refresh(context)
                         try? context.save()
                         dismiss()
                     }
