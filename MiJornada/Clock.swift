@@ -64,6 +64,34 @@ enum ClockService {
         return sameDay > start ? sameDay : calendar.date(byAdding: .day, value: 1, to: sameDay)
     }
 
+    /// Descansos manuales todavía en curso.
+    static func openStops(_ context: ModelContext) -> [Stop] {
+        let descriptor = FetchDescriptor<Stop>(predicate: #Predicate { $0.end == nil && $0.kind == "rest" })
+        return (try? context.fetch(descriptor)) ?? []
+    }
+
+    /// Empieza o termina un descanso manual. Solo con un turno abierto.
+    static func toggleRest(_ context: ModelContext, at date: Date = Date()) {
+        if let open = openStops(context).first {
+            open.end = max(date, open.start)
+        } else if !openEntries(context).isEmpty {
+            context.insert(Stop(start: date, end: nil, kind: "rest"))
+        }
+        try? context.save()
+        ShiftSync.refresh(context)
+    }
+
+    /// Abre una incidencia rápida (sin texto) o cierra la abierta.
+    static func toggleIncident(_ context: ModelContext, at date: Date = Date()) {
+        if let open = openIncidents(context).first {
+            open.end = max(date, open.start)
+        } else if !openEntries(context).isEmpty {
+            context.insert(Incident(start: date, text: L("Incidencia sin detalle")))
+        }
+        try? context.save()
+        ShiftSync.refresh(context)
+    }
+
     /// Ficha la entrada si no hay ya un turno abierto. Devuelve el tramo creado.
     @discardableResult
     static func clockIn(_ context: ModelContext, at date: Date = Date()) -> TimeEntry? {
@@ -84,6 +112,9 @@ enum ClockService {
         }
         for incident in openIncidents(context) {
             incident.end = max(date, incident.start)
+        }
+        for stop in openStops(context) {
+            stop.end = max(date, stop.start)
         }
         try? context.save()
         Reminders.cancelSmartExit()
@@ -109,5 +140,32 @@ enum ClockService {
             Reminders.cancelSmartExit()
             ShiftSync.refresh(context)
         }
+    }
+}
+
+
+/// Aplica a la base de datos las órdenes dadas desde widgets, la isla dinámica o el reloj.
+@MainActor
+enum CommandRunner {
+    static func drain(_ context: ModelContext) {
+        let commands = CommandQueue.pending()
+        guard !commands.isEmpty else { return }
+        for command in commands {
+            let open = !ClockService.openEntries(context).isEmpty
+            switch command.kind {
+            case .toggle:
+                if open { ClockService.clockOut(context, at: command.time) } else { ClockService.clockIn(context, at: command.time) }
+            case .finish:
+                if open { ClockService.clockOut(context, at: command.time) }
+            case .incident:
+                if ClockService.openIncidents(context).isEmpty { ClockService.toggleIncident(context, at: command.time) }
+            case .incidentEnd:
+                if !ClockService.openIncidents(context).isEmpty { ClockService.toggleIncident(context, at: command.time) }
+            case .rest:
+                ClockService.toggleRest(context, at: command.time)
+            }
+        }
+        CommandQueue.remove(Set(commands.map(\.id)))
+        ShiftSync.refresh(context)
     }
 }

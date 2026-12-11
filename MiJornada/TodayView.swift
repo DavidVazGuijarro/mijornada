@@ -64,6 +64,8 @@ private struct TodayContent: View {
     private var openIncidents: [Incident]
     @Query private var recentIncidents: [Incident]
 
+    @Query(filter: #Predicate<Stop> { $0.end == nil && $0.kind == "rest" })
+    private var openRests: [Stop]
     @Query private var recentBase: [BaseEvent]
     @Query private var recentStops: [Stop]
 
@@ -167,6 +169,19 @@ private struct TodayContent: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(isWorking ? L("Fichar salida") : L("Fichar entrada"))
+
+            if isWorking {
+                Button {
+                    ClockService.toggleRest(context)
+                } label: {
+                    if openRests.isEmpty {
+                        Label("Empezar descanso", systemImage: "cup.and.saucer")
+                    } else {
+                        Label("Terminar descanso", systemImage: "play.circle")
+                    }
+                }
+                .buttonStyle(.bordered)
+            }
 
             VStack(spacing: 4) {
                 Text(Fmt.clock(figures.registered))

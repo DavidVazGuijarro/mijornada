@@ -1,0 +1,54 @@
+import AppIntents
+import WidgetKit
+
+/// Ejecuta una orden desde un widget o la isla dinámica. Se comparte entre la app y la extensión.
+/// Guarda la orden con su hora exacta, actualiza el estado al momento y, si estamos dentro de la app,
+/// la aplica a la base de datos enseguida; si no, la app la aplica la próxima vez que se abra.
+enum ShiftIntentRunner {
+    static func run(_ kind: ShiftCommand.Kind) async {
+        let command = ShiftCommand(kind: kind)
+        CommandQueue.enqueue(command)
+        var snapshot = ShiftSnapshotStore.load()
+        snapshot.apply(command)
+        ShiftSnapshotStore.save(snapshot)
+        #if os(iOS)
+        LiveShift.sync(snapshot, allowStart: false)
+        #endif
+        WidgetCenter.shared.reloadAllTimelines()
+        await CommandQueue.handler?()
+    }
+}
+
+struct ToggleShiftIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Fichar entrada o salida"
+    func perform() async throws -> some IntentResult {
+        await ShiftIntentRunner.run(.toggle)
+        return .result()
+    }
+}
+
+struct FinishShiftIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Fin de jornada"
+    func perform() async throws -> some IntentResult {
+        await ShiftIntentRunner.run(.finish)
+        return .result()
+    }
+}
+
+struct RestIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Empezar o terminar descanso"
+    func perform() async throws -> some IntentResult {
+        await ShiftIntentRunner.run(.rest)
+        return .result()
+    }
+}
+
+struct IncidentIntent: LiveActivityIntent {
+    static var title: LocalizedStringResource = "Abrir o cerrar incidencia"
+    /// Si hay una incidencia abierta la cierra; si no, abre una nueva (el texto se completa luego en la app).
+    func perform() async throws -> some IntentResult {
+        let open = ShiftSnapshotStore.load().onIncident
+        await ShiftIntentRunner.run(open ? .incidentEnd : .incident)
+        return .result()
+    }
+}

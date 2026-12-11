@@ -5,6 +5,9 @@ import SwiftUI
 struct MiJornadaWidgetsBundle: WidgetBundle {
     var body: some Widget {
         ShiftWidget()
+        DayWidget()
+        PeriodWidget()
+        ScheduleWidget()
         ShiftLiveActivity()
     }
 }

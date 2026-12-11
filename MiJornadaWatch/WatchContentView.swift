@@ -1,0 +1,67 @@
+import SwiftUI
+
+struct WatchContentView: View {
+    @EnvironmentObject private var model: WatchModel
+    private var snapshot: ShiftSnapshot { model.snapshot }
+
+    private var title: LocalizedStringKey {
+        if !snapshot.isWorking { return "Sin turno" }
+        if snapshot.onRest { return "Descansando" }
+        return snapshot.onIncident ? "En incidencia" : "Trabajando"
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 8) {
+                Text(title)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(snapshot.isWorking ? Color.green : Color.secondary)
+
+                if snapshot.isWorking {
+                    if let anchor = snapshot.onRest ? snapshot.restAnchor : snapshot.workedAnchor {
+                        Text(anchor, style: .timer)
+                            .font(.system(.title2, design: .rounded).weight(.semibold))
+                            .monospacedDigit()
+                    } else {
+                        Text(clock(snapshot.workedFrozen ?? 0))
+                            .font(.system(.title2, design: .rounded).weight(.semibold))
+                            .monospacedDigit()
+                    }
+                }
+
+                Button {
+                    model.send(.toggle)
+                } label: {
+                    Label(snapshot.isWorking ? "Salir" : "Fichar entrada", systemImage: snapshot.isWorking ? "stop.fill" : "play.fill")
+                        .frame(maxWidth: .infinity)
+                }
+                .tint(snapshot.isWorking ? .red : .green)
+
+                if snapshot.isWorking {
+                    Button {
+                        model.send(.rest)
+                    } label: {
+                        Label(snapshot.onRest ? "Seguir" : "Descanso", systemImage: snapshot.onRest ? "play.fill" : "cup.and.saucer")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .tint(.blue)
+
+                    Button {
+                        model.send(snapshot.onIncident ? .incidentEnd : .incident)
+                    } label: {
+                        Label(snapshot.onIncident ? "Resuelta" : "Incidencia", systemImage: "exclamationmark.bubble")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .tint(.orange)
+                }
+            }
+        }
+    }
+
+    private func clock(_ seconds: Double) -> String {
+        let total = max(0, Int(seconds))
+        let m = (total % 3600) / 60
+        let s = total % 60
+        return "\(total / 3600):\(m < 10 ? "0" : "")\(m):\(s < 10 ? "0" : "")\(s)"
+    }
+}

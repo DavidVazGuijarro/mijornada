@@ -8,6 +8,13 @@ struct MiJornadaApp: App {
 
     init() {
         NotificationCoordinator.shared.register()
+        // Órdenes de widgets, isla dinámica y reloj: se aplican a la base de datos con su hora original.
+        CommandQueue.handler = {
+            await MainActor.run { CommandRunner.drain(AppContainer.shared.mainContext) }
+        }
+        #if os(iOS)
+        WatchBridge.shared.start()
+        #endif
         #if os(iOS)
         GeofenceManager.shared.resumeIfNeeded()
         #endif
@@ -18,7 +25,10 @@ struct MiJornadaApp: App {
             RootView()
                 .environmentObject(pro)
                 .onChange(of: scenePhase) {
-                    if scenePhase == .active { ShiftSync.refresh(AppContainer.shared.mainContext) }
+                    if scenePhase == .active {
+                        CommandRunner.drain(AppContainer.shared.mainContext)
+                        ShiftSync.refresh(AppContainer.shared.mainContext)
+                    }
                 }
                 .onOpenURL { url in
                     // mijornada://toggle: lo usa el widget para fichar.
