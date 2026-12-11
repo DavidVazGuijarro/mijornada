@@ -3571,6 +3571,76 @@
         }
       }
     },
+    "¿Has acabado?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Has acabado?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you done?"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has acabat?"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remataches?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amaitu duzu?"
+          }
+        }
+      }
+    },
+    "Has vuelto a la base. ¿Has terminado la jornada?": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has vuelto a la base. ¿Has terminado la jornada?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are back at the base. Have you finished your shift?"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has tornat a la base. Has acabat la jornada?"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volviches á base. Remataches a xornada?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basera itzuli zara. Lanaldia amaitu duzu?"
+          }
+        }
+      }
+    },
     "Has llegado al trabajo: entrada a las %@.": {
       "extractionState": "manual",
       "localizations": {
@@ -3606,37 +3676,37 @@
         }
       }
     },
-    "¿Has acabado?": {
+    "Has salido de base: entrada a las %@.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¿Has acabado?"
+            "value": "Has salido de base: entrada a las %@."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Are you done?"
+            "value": "You left the base: clock-in at %@."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Has acabat?"
+            "value": "Has sortit de la base: entrada a les %@."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remataches?"
+            "value": "Saíches da base: entrada ás %@."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Amaitu duzu?"
+            "value": "Basetik irten zara: sarrera %@(e)tan."
           }
         }
       }
@@ -3882,6 +3952,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Desegin"
+          }
+        }
+      }
+    },
+    "Registrar incidencia": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrar incidencia"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log incident"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registra incidència"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rexistrar incidencia"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erregistratu gorabehera"
+          }
+        }
+      }
+    },
+    "Guardar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desa"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gorde"
           }
         }
       }
@@ -5492,41 +5632,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nominaren datuak"
-          }
-        }
-      }
-    },
-    "Guardar": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Guardar"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Save"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desa"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gardar"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gorde"
           }
         }
       }
@@ -8926,6 +9031,146 @@
         }
       }
     },
+    "Tipo de trabajo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de trabajo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type of work"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipus de feina"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de traballo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lan mota"
+          }
+        }
+      }
+    },
+    "Centro de trabajo fijo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro de trabajo fijo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed workplace"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centre de treball fix"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centro de traballo fixo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lantoki finkoa"
+          }
+        }
+      }
+    },
+    "Conductor: base y vehículo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conductor: base y vehículo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Driver: base and vehicle"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conductor: base i vehicle"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condutor: base e vehículo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gidaria: basea eta ibilgailua"
+          }
+        }
+      }
+    },
+    "Usar mi ubicación actual como base": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar mi ubicación actual como base"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use my current location as my base"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa la meva ubicació actual com a base"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar a miña ubicación actual como base"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erabili nire uneko kokalekua base gisa"
+          }
+        }
+      }
+    },
     "Usar mi ubicación actual como centro de trabajo": {
       "extractionState": "manual",
       "localizations": {
@@ -9062,6 +9307,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fitxaketa automatikoa"
+          }
+        }
+      }
+    },
+    "Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Al volver a base con el turno abierto te pregunta si has terminado. La ubicación se queda en tu dispositivo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Al volver a base con el turno abierto te pregunta si has terminado. La ubicación se queda en tu dispositivo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It clocks you in when you leave the base, using your shift start time even if you arrive earlier. When you return to base with the shift open it asks whether you are done. Your location stays on your device."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitxa l'entrada en sortir de la base, amb l'hora d'inici del teu torn encara que arribis abans. En tornar a la base amb el torn obert et pregunta si has acabat. La ubicació es queda al teu dispositiu."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficha a entrada ao saír da base, coa hora de inicio da túa quenda aínda que cheges antes. Ao volver á base coa quenda aberta pregúntache se rematache. A ubicación queda no teu dispositivo."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basetik irtetean sarrera fitxatzen du, zure txandaren hasiera-orduarekin, lehenago iritsi arren. Basera txanda irekita duzula itzultzean amaitu duzun galdetzen dizu. Kokalekua zure gailuan geratzen da."
           }
         }
       }

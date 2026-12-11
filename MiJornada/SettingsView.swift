@@ -19,6 +19,7 @@ struct SettingsView: View {
     @ObservedObject private var geofence = GeofenceManager.shared
     @AppStorage(Prefs.geofenceOn) private var geofenceOn = false
     @AppStorage(Prefs.geoRadius) private var geoRadius: Double = 150
+    @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
     @State private var locationMessage: String?
     #endif
     @State private var language = AppLanguage.stored
@@ -199,6 +200,11 @@ struct SettingsView: View {
                 }
             ))
 
+            Picker("Tipo de trabajo", selection: $workPlace) {
+                Text("Centro de trabajo fijo").tag("fixed")
+                Text("Conductor: base y vehículo").tag("vehicle")
+            }
+
             Button {
                 geofence.saveCurrentLocation { ok in
                     locationMessage = ok
@@ -206,7 +212,11 @@ struct SettingsView: View {
                         : L("No se pudo obtener tu ubicación. Revisa los permisos.")
                 }
             } label: {
-                Label("Usar mi ubicación actual como centro de trabajo", systemImage: "location")
+                if workPlace == "vehicle" {
+                    Label("Usar mi ubicación actual como base", systemImage: "location")
+                } else {
+                    Label("Usar mi ubicación actual como centro de trabajo", systemImage: "location")
+                }
             }
 
             if geofence.hasSavedLocation {
@@ -230,7 +240,11 @@ struct SettingsView: View {
         } header: {
             Text("Fichaje automático")
         } footer: {
-            Text("Ficha la entrada sola al llegar, a cualquier hora. Al salir de la zona no ficha: te pregunta si has acabado. La ubicación se queda en tu dispositivo.")
+            if workPlace == "vehicle" {
+                Text("Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Al volver a base con el turno abierto te pregunta si has terminado. La ubicación se queda en tu dispositivo.")
+            } else {
+                Text("Ficha la entrada sola al llegar, a cualquier hora. Al salir de la zona no ficha: te pregunta si has acabado. La ubicación se queda en tu dispositivo.")
+            }
         }
     }
     #endif

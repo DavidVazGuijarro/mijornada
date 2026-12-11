@@ -26,6 +26,9 @@ enum Prefs {
     static let geoLat = "geoLat"
     static let geoLon = "geoLon"
     static let geoRadius = "geoRadius"
+    /// "fixed" = centro de trabajo fijo; "vehicle" = base de vehículo (sales y vuelves).
+    static let workPlace = "workPlace"
+    static let baseArrivedAt = "baseArrivedAt"
     static let reportName = "reportName"
     static let reportCompany = "reportCompany"
     static let contractTemporary = "contractTemporary"

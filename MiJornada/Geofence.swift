@@ -4,8 +4,11 @@ import CoreLocation
 import SwiftData
 
 /// Fichaje automático al llegar al centro de trabajo.
-/// - Al entrar en la zona ficha la entrada (a cualquier hora) y avisa con opción de deshacer.
-/// - Al salir NO ficha: pregunta si has acabado, porque a veces se pasa por el sitio sin plegar.
+/// Dos modos:
+/// - Centro fijo: al entrar ficha la entrada (a cualquier hora, con opción de deshacer); al salir NO ficha,
+///   pregunta si has acabado, porque a veces se pasa por el sitio sin plegar.
+/// - Base de vehículo (conductores): al salir de base ficha la entrada con la hora de inicio de tu turno
+///   (no cuenta la espera en base); al volver a base con el turno abierto pregunta si has terminado.
 /// Usa monitorización de regiones del sistema: no consume batería ni sigue tu ruta, y la ubicación
 /// se queda en el dispositivo.
 @MainActor
@@ -111,30 +114,80 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     // MARK: - Eventos
 
-    private func handleEnter() {
-        guard isEnabled else { return }
-        let context = AppContainer.shared.mainContext
-        guard let entry = ClockService.clockIn(context) else { return }
+    private var isVehicleMode: Bool {
+        UserDefaults.standard.string(forKey: Prefs.workPlace) == "vehicle"
+    }
+
+    /// Hora de inicio del turno más cercana a la llegada (si está a menos de 3 h), para no
+    /// contar como jornada el rato que esperas en base antes de empezar.
+    private func registeredStart(arrival: Date, now: Date) -> Date {
+        let defaults = UserDefaults.standard
+        guard let minutes = defaults.object(forKey: Prefs.shiftStart) as? Int, minutes >= 0 else { return min(arrival, now) }
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: arrival)
+        let candidates = [-1, 0, 1].compactMap { offset -> Date? in
+            guard let base = calendar.date(byAdding: .day, value: offset, to: day) else { return nil }
+            return calendar.date(byAdding: .minute, value: minutes, to: base)
+        }
+        let nearest = candidates.min { abs($0.timeIntervalSince(arrival)) < abs($1.timeIntervalSince(arrival)) }
+        if let nearest, abs(nearest.timeIntervalSince(arrival)) <= 3 * 3600, nearest > arrival {
+            return min(nearest, now)
+        }
+        return min(arrival, now)
+    }
+
+    private func notifyClockedIn(_ entry: TimeEntry, body: String) {
         NotificationCoordinator.post(
             id: "auto-in",
             title: L("Entrada fichada"),
-            body: LF("Has llegado al trabajo: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)),
+            body: body,
             category: NotificationKind.autoIn,
             userInfo: ["entryID": entry.id.uuidString]
         )
     }
 
-    private func handleExit() {
-        guard isEnabled else { return }
-        let context = AppContainer.shared.mainContext
-        guard !ClockService.openEntries(context).isEmpty else { return }
+    private func askIfFinished(body: String) {
         NotificationCoordinator.post(
             id: "ask-out",
             title: L("¿Has acabado?"),
-            body: L("Has salido de la zona de trabajo. ¿Ficho la salida?"),
+            body: body,
             category: NotificationKind.askOut,
             userInfo: ["time": Date().timeIntervalSince1970]
         )
+    }
+
+    private func handleEnter() {
+        guard isEnabled else { return }
+        let context = AppContainer.shared.mainContext
+        if isVehicleMode {
+            if ClockService.openEntries(context).isEmpty {
+                // Llegas a base: se anota la hora, pero la jornada empieza cuando sales con el coche.
+                UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Prefs.baseArrivedAt)
+            } else {
+                // Vuelves a base con el turno abierto: fin de jornada, avería, retirada del coche...
+                askIfFinished(body: L("Has vuelto a la base. ¿Has terminado la jornada?"))
+            }
+            return
+        }
+        guard let entry = ClockService.clockIn(context) else { return }
+        notifyClockedIn(entry, body: LF("Has llegado al trabajo: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
+    }
+
+    private func handleExit() {
+        guard isEnabled else { return }
+        let context = AppContainer.shared.mainContext
+        if isVehicleMode {
+            guard ClockService.openEntries(context).isEmpty else { return }
+            let now = Date()
+            let stored = UserDefaults.standard.double(forKey: Prefs.baseArrivedAt)
+            let arrival = stored > 0 ? Date(timeIntervalSince1970: stored) : now
+            UserDefaults.standard.removeObject(forKey: Prefs.baseArrivedAt)
+            guard let entry = ClockService.clockIn(context, at: registeredStart(arrival: arrival, now: now)) else { return }
+            notifyClockedIn(entry, body: LF("Has salido de base: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
+            return
+        }
+        guard !ClockService.openEntries(context).isEmpty else { return }
+        askIfFinished(body: L("Has salido de la zona de trabajo. ¿Ficho la salida?"))
     }
 
     // MARK: - CLLocationManagerDelegate
