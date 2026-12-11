@@ -29,6 +29,13 @@ enum Prefs {
     /// "fixed" = centro de trabajo fijo; "vehicle" = base de vehículo (sales y vuelves).
     static let workPlace = "workPlace"
     static let baseArrivedAt = "baseArrivedAt"
+    /// En modo conductor: empezar a contar sola a la hora de inicio si ya estás en base.
+    static let autoStartAtBase = "autoStartAtBase"
+    /// Si deshaces el inicio automático, la hora que has rechazado (segundos desde 1970).
+    static let autoStartDismissed = "autoStartDismissed"
+    /// Listas de motivos editables (incidencias rápidas y salidas tardías de base).
+    static let incidentPresets = "incidentPresets"
+    static let departurePresets = "departurePresets"
     static let reportName = "reportName"
     static let reportCompany = "reportCompany"
     static let contractTemporary = "contractTemporary"

@@ -37,6 +37,16 @@ struct WatchContentView: View {
                 }
                 .tint(snapshot.isWorking ? .red : .green)
 
+                if snapshot.vehicleMode {
+                    Button {
+                        model.send(snapshot.inBase ? .baseLeave : .baseEnter)
+                    } label: {
+                        Label(snapshot.inBase ? "Salgo de base" : "Entro en base", systemImage: snapshot.inBase ? "arrow.up.right.circle" : "arrow.down.left.circle")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .tint(.indigo)
+                }
+
                 if snapshot.isWorking {
                     Button {
                         model.send(.rest)

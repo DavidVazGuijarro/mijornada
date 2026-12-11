@@ -27,6 +27,7 @@ struct MiJornadaApp: App {
                 .onChange(of: scenePhase) {
                     if scenePhase == .active {
                         CommandRunner.drain(AppContainer.shared.mainContext)
+                        PlaceEvents.reconcileStart(AppContainer.shared.mainContext)
                         ShiftSync.refresh(AppContainer.shared.mainContext)
                     }
                 }

@@ -7,6 +7,7 @@ struct CalendarView: View {
 
     @Query(sort: \TimeEntry.start) private var entries: [TimeEntry]
     @Query private var marks: [DayMark]
+    @Query(filter: #Predicate<Stop> { $0.kind == "rest" }) private var rests: [Stop]
 
     @State private var month = Calendar.current.startOfMonth(for: Date())
     @State private var selection: DaySelection?
@@ -17,7 +18,7 @@ struct CalendarView: View {
     private var days: [DaySummary] {
         let calendar = Calendar.current
         let last = calendar.date(byAdding: DateComponents(month: 1, day: -1), to: month) ?? month
-        return Calc.summaries(from: month, to: last, entries: entries, marks: marks, rules: rules)
+        return Calc.summaries(from: month, to: last, entries: entries, marks: marks, rules: rules, rests: rests)
     }
 
     private var weekdayHeaders: [String] {

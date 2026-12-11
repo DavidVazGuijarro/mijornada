@@ -49,6 +49,22 @@ enum ClockService {
         return event
     }
 
+    /// Último movimiento de base (las zonas de trabajo no cuentan).
+    static func lastBaseEvent(_ context: ModelContext) -> BaseEvent? {
+        var descriptor = FetchDescriptor<BaseEvent>(
+            predicate: #Predicate { !$0.isZone },
+            sortBy: [SortDescriptor(\.time, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
+    }
+
+    /// `true` si el último movimiento de base fue una llegada.
+    static func isInBase(_ context: ModelContext) -> Bool {
+        guard let last = lastBaseEvent(context) else { return false }
+        return !last.leaving
+    }
+
     /// ¿Hay ya alguna salida de base anotada desde `date`?
     static func hasDeparture(since date: Date, in context: ModelContext) -> Bool {
         let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.leaving && $0.time >= date })
@@ -132,6 +148,20 @@ enum ClockService {
         return false
     }
 
+    /// Borra el fichaje que empezó a esa hora (con un margen de un minuto). Devuelve `true` si había uno.
+    @discardableResult
+    static func deleteEntry(startingNear time: Date, in context: ModelContext) -> Bool {
+        let from = time.addingTimeInterval(-60)
+        let to = time.addingTimeInterval(60)
+        let descriptor = FetchDescriptor<TimeEntry>(predicate: #Predicate { $0.start >= from && $0.start <= to })
+        guard let entry = try? context.fetch(descriptor).first else { return false }
+        context.delete(entry)
+        try? context.save()
+        Reminders.cancelSmartExit()
+        ShiftSync.refresh(context)
+        return true
+    }
+
     static func deleteEntry(id: UUID, in context: ModelContext) {
         let descriptor = FetchDescriptor<TimeEntry>(predicate: #Predicate { $0.id == id })
         if let entry = try? context.fetch(descriptor).first {
@@ -163,9 +193,14 @@ enum CommandRunner {
                 if !ClockService.openIncidents(context).isEmpty { ClockService.toggleIncident(context, at: command.time) }
             case .rest:
                 ClockService.toggleRest(context, at: command.time)
+            case .baseEnter:
+                if PlaceEvents.isVehicleMode { PlaceEvents.enter(place: PlaceEvents.defaultBaseName(), at: command.time) }
+            case .baseLeave:
+                if PlaceEvents.isVehicleMode { PlaceEvents.exit(place: PlaceEvents.defaultBaseName(), at: command.time) }
             }
         }
         CommandQueue.remove(Set(commands.map(\.id)))
+        PlaceEvents.reconcileStart(context)
         ShiftSync.refresh(context)
     }
 }

@@ -51,4 +51,14 @@ final class ShiftSnapshotTests: XCTestCase {
         snapshot.apply(ShiftCommand(kind: .rest, time: t0))
         XCTAssertFalse(snapshot.onRest)
     }
+
+    func testBaseCommandsTrackPlace() {
+        var snapshot = ShiftSnapshot()
+        XCTAssertFalse(snapshot.inBase)
+        snapshot.apply(ShiftCommand(kind: .baseEnter, time: t0))
+        XCTAssertTrue(snapshot.inBase)
+        XCTAssertFalse(snapshot.isWorking)   // llegar a base no ficha por sí solo
+        snapshot.apply(ShiftCommand(kind: .baseLeave, time: t0.addingTimeInterval(60)))
+        XCTAssertFalse(snapshot.inBase)
+    }
 }

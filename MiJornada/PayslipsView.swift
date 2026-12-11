@@ -307,6 +307,7 @@ struct PayslipDetailView: View {
 
     @Query(sort: \TimeEntry.start) private var entries: [TimeEntry]
     @Query private var marks: [DayMark]
+    @Query(filter: #Predicate<Stop> { $0.kind == "rest" }) private var rests: [Stop]
 
     @State private var review: ReviewItem?
 
@@ -315,7 +316,7 @@ struct PayslipDetailView: View {
         let calendar = Calendar.current
         let start = payslip.periodStart
         let end = calendar.date(byAdding: DateComponents(month: 1, day: -1), to: start) ?? start
-        let days = Calc.summaries(from: start, to: end, entries: entries, marks: marks, rules: reader.rules)
+        let days = Calc.summaries(from: start, to: end, entries: entries, marks: marks, rules: reader.rules, rests: rests)
         var figures = AppMonthFigures()
         for day in days where !day.isOpen {
             figures.workedHours += day.worked / 3600

@@ -71,6 +71,9 @@ private struct TodayContent: View {
 
     @State private var editing: DaySelection?
     @State private var showIncidentComposer = false
+    @State private var target: EditTarget?
+    @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
+    private let ticker = Timer.publish(every: 20, on: .main, in: .common).autoconnect()
 
     init(day: Date) {
         self.day = day
@@ -88,6 +91,13 @@ private struct TodayContent: View {
 
     private var rules: WorkRules { reader.rules }
     private var isWorking: Bool { !openEntries.isEmpty }
+    private var isVehicle: Bool { workPlace == "vehicle" }
+
+    /// El último movimiento de base conocido fue una llegada.
+    private var inBase: Bool {
+        guard let last = recentBase.last(where: { !$0.isZone }) else { return false }
+        return !last.leaving
+    }
 
     /// Día del turno que se muestra: el del turno en curso (aunque empezara ayer) o, si no hay, hoy.
     private var focusDay: Date {
@@ -129,12 +139,17 @@ private struct TodayContent: View {
             .sheet(isPresented: $showIncidentComposer) {
                 IncidentComposer()
             }
+            .sheet(item: $target) { item in
+                RecordEditorSheet(target: item)
+            }
+            .onAppear { PlaceEvents.reconcileStart(context) }
+            .onReceive(ticker) { _ in PlaceEvents.reconcileStart(context) }
         }
     }
 
     @ViewBuilder
     private func content(now: Date) -> some View {
-        let figures = Calc.dayFigures(day: focusDay, entries: focusEntries, rules: rules, now: now, calendar: .current)
+        let figures = Calc.dayFigures(day: focusDay, entries: focusEntries, rules: rules, rests: focusStops, now: now, calendar: .current)
         let expected = rules.expected(on: focusDay, mark: focusMark)
 
         VStack(spacing: 24) {
@@ -183,6 +198,8 @@ private struct TodayContent: View {
                 .buttonStyle(.bordered)
             }
 
+            baseButtons
+
             VStack(spacing: 4) {
                 Text(Fmt.clock(figures.registered))
                     .font(.system(size: 44, weight: .semibold, design: .rounded))
@@ -196,6 +213,8 @@ private struct TodayContent: View {
 
             clocksSection(now: now)
 
+            lateReasonCards
+
             incidentsSection
 
             baseSection
@@ -204,11 +223,67 @@ private struct TodayContent: View {
 
             entriesSection(now: now)
 
-            Button {
-                editing = DaySelection(date: focusDay)
-            } label: {
-                Label("Editar el día", systemImage: "pencil")
+            VStack(spacing: 10) {
+                AddRecordMenu(defaultDate: Date(), vehicleMode: isVehicle, target: $target)
+                Button {
+                    editing = DaySelection(date: focusDay)
+                } label: {
+                    Label("Editar el día", systemImage: "pencil")
+                }
             }
+        }
+    }
+
+    // MARK: - Modo conductor
+
+    @ViewBuilder
+    private var baseButtons: some View {
+        if isVehicle {
+            HStack(spacing: 10) {
+                Button {
+                    PlaceEvents.enter(place: PlaceEvents.defaultBaseName())
+                } label: {
+                    Label("Entro en base", systemImage: "arrow.down.left.circle")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(inBase ? Color.gray : Color.accentColor)
+
+                Button {
+                    PlaceEvents.exit(place: PlaceEvents.defaultBaseName())
+                } label: {
+                    Label("Salgo de base", systemImage: "arrow.up.right.circle")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(inBase ? Color.accentColor : Color.gray)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var lateReasonCards: some View {
+        let pending = focusBase.filter { $0.leaving && !$0.isZone && $0.askReason && $0.note.isEmpty }
+        ForEach(pending) { event in
+            LateReasonCard(event: event)
+        }
+    }
+
+    @ViewBuilder
+    private var quickIncidents: some View {
+        if isWorking && openIncidents.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Incidencia rápida")
+                    .font(.headline)
+                ReasonChips(options: Presets.list(.incident)) { reason in
+                    context.insert(Incident(start: Date(), text: reason))
+                    try? context.save()
+                    ShiftSync.refresh(context)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
         }
     }
 
@@ -267,6 +342,8 @@ private struct TodayContent: View {
                                 .foregroundStyle(.secondary)
                         }
                         .font(.callout)
+                        .contentShape(Rectangle())
+                        .onTapGesture { target = .stop(stop) }
                         HStack {
                             if stop.kind == "rest" {
                                 Label("Descanso", systemImage: "cup.and.saucer")
@@ -279,7 +356,8 @@ private struct TodayContent: View {
                             Menu {
                                 Button("Fue descanso") { stop.kind = "rest"; try? context.save(); ShiftSync.refresh(context) }
                                 Button("Era trabajo") { stop.kind = "work"; try? context.save(); ShiftSync.refresh(context) }
-                                Button("Eliminar", role: .destructive) { context.delete(stop); try? context.save() }
+                                Button("Corregir") { target = .stop(stop) }
+                            Button("Eliminar", role: .destructive) { context.delete(stop); try? context.save(); ShiftSync.refresh(context) }
                             } label: {
                                 Image(systemName: "ellipsis.circle")
                             }
@@ -313,32 +391,15 @@ private struct TodayContent: View {
                 Text("Movimientos de base")
                     .font(.headline)
                 ForEach(events) { event in
-                    HStack {
-                        Image(systemName: event.leaving ? "arrow.up.right.circle" : "arrow.down.left.circle")
-                            .foregroundStyle(.secondary)
-                        VStack(alignment: .leading, spacing: 0) {
-                            if event.isZone {
-                                Text(event.leaving ? LF("Salida de la zona %@", event.place) : LF("Entrada en la zona %@", event.place))
-                            } else if event.leaving {
-                                Text("Salida de base")
-                            } else {
-                                Text("Vuelta a base")
-                            }
-                            if !event.isZone && !event.place.isEmpty {
-                                Text(event.place).font(.caption2).foregroundStyle(.secondary)
-                            }
-                        }
-                        Spacer()
-                        Text(event.time.formatted(date: .omitted, time: .standard))
-                            .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                    Button {
+                        target = .base(event)
+                    } label: {
+                        BaseRow(event: event)
+                            .font(.callout)
+                            .multilineTextAlignment(.leading)
+                            .contentShape(Rectangle())
                     }
-                    .font(.callout)
-                    if !event.note.isEmpty {
-                        Text(event.note)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    .buttonStyle(.plain)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -365,6 +426,21 @@ private struct TodayContent: View {
                     Text(LF("Desde las %@", incident.start.formatted(date: .omitted, time: .shortened)))
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                    if incident.text == L("Incidencia sin detalle") {
+                        Text("¿Qué ha sido?")
+                            .font(.caption)
+                        ReasonChips(options: Presets.list(.incident)) { reason in
+                            incident.text = reason
+                            try? context.save()
+                            ShiftSync.refresh(context)
+                        }
+                    }
+                    Button {
+                        target = .incident(incident)
+                    } label: {
+                        Label("Corregir", systemImage: "pencil")
+                    }
+                    .buttonStyle(.bordered)
                     Button {
                         incident.end = Date()
                         try? context.save()
@@ -380,6 +456,8 @@ private struct TodayContent: View {
                 .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.12)))
             }
 
+            quickIncidents
+
             Button {
                 showIncidentComposer = true
             } label: {
@@ -393,14 +471,19 @@ private struct TodayContent: View {
                     Text("Incidencias resueltas")
                         .font(.headline)
                     ForEach(resolved) { incident in
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text(incident.text).font(.callout)
-                            if let end = incident.end {
-                                Text("\(incident.start.formatted(date: .omitted, time: .shortened)) – \(end.formatted(date: .omitted, time: .shortened))")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
+                        Button {
+                            target = .incident(incident)
+                        } label: {
+                            HStack {
+                                IncidentRow(incident: incident)
+                                    .font(.callout)
+                                    .multilineTextAlignment(.leading)
+                                Spacer()
+                                Image(systemName: "pencil").font(.caption).foregroundStyle(.secondary)
                             }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -449,13 +532,20 @@ private struct TodayContent: View {
                 Text("Fichajes del turno")
                     .font(.headline)
                 ForEach(focusEntries) { entry in
-                    HStack {
-                        EntryTimes(entry: entry)
-                        Spacer()
-                        Text(Fmt.hm(entry.duration(at: now)))
-                            .foregroundStyle(.secondary)
+                    Button {
+                        target = .entry(entry)
+                    } label: {
+                        HStack {
+                            EntryTimes(entry: entry)
+                            Spacer()
+                            Text(Fmt.hm(entry.duration(at: now)))
+                                .foregroundStyle(.secondary)
+                            Image(systemName: "pencil").font(.caption).foregroundStyle(.secondary)
+                        }
+                        .font(.callout)
+                        .contentShape(Rectangle())
                     }
-                    .font(.callout)
+                    .buttonStyle(.plain)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -480,6 +570,7 @@ struct IncidentComposer: View {
         NavigationStack {
             Form {
                 Section {
+                    ReasonChips(options: Presets.list(.incident)) { text = $0 }
                     TextField("¿Qué ha pasado?", text: $text, axis: .vertical)
                         .lineLimit(4...10)
                 } footer: {
@@ -509,5 +600,48 @@ struct IncidentComposer: View {
         #if os(macOS)
         .frame(minWidth: 420, minHeight: 300)
         #endif
+    }
+}
+
+/// Aviso en la pantalla Hoy cuando saliste de base más tarde de lo previsto y falta el motivo.
+@MainActor
+struct LateReasonCard: View {
+    let event: BaseEvent
+    @Environment(\.modelContext) private var context
+    @State private var text = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(
+                LF("Saliste de base a las %@, más tarde de lo previsto. ¿Por qué?", event.time.formatted(date: .omitted, time: .shortened)),
+                systemImage: "clock.badge.exclamationmark"
+            )
+            .font(.subheadline.weight(.semibold))
+
+            ReasonChips(options: Presets.list(.departure)) { save($0) }
+
+            HStack {
+                TextField("Otro motivo", text: $text)
+                Button("Guardar") { save(text) }
+                    .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            }
+
+            Button("Omitir") {
+                event.askReason = false
+                try? context.save()
+            }
+            .font(.footnote)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+        .background(RoundedRectangle(cornerRadius: 12).fill(Color.orange.opacity(0.12)))
+    }
+
+    private func save(_ reason: String) {
+        let value = reason.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !value.isEmpty else { return }
+        event.note = value
+        event.askReason = false
+        try? context.save()
     }
 }

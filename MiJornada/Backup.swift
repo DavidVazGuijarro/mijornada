@@ -26,7 +26,7 @@ struct BackupFile: Codable {
     struct EntryDTO: Codable { var id: UUID; var start: Date; var end: Date?; var note: String }
     struct MarkDTO: Codable { var id: UUID; var day: Date; var kind: String }
     struct IncidentDTO: Codable { var id: UUID; var start: Date; var end: Date?; var text: String }
-    struct BaseDTO: Codable { var id: UUID; var time: Date; var leaving: Bool; var note: String; var place: String; var isZone: Bool }
+    struct BaseDTO: Codable { var id: UUID; var time: Date; var leaving: Bool; var note: String; var place: String; var isZone: Bool; var askReason: Bool? }
     struct StopDTO: Codable { var id: UUID; var start: Date; var end: Date?; var kind: String; var note: String }
     struct PayslipDTO: Codable { var id: UUID; var createdAt: Date; var draft: PayslipDraft }
 
@@ -52,7 +52,7 @@ enum Backup {
     private static let doubleKeys = [Prefs.dailyHours]
     private static let boolKeys = [
         Prefs.breakCounts, Prefs.smartExit, Prefs.contractTemporary, Prefs.onboardingDone,
-        Prefs.reminderInOn, Prefs.reminderOutOn
+        Prefs.reminderInOn, Prefs.reminderOutOn, Prefs.autoStartAtBase
     ]
     private static let stringKeys = [Prefs.workPlace, Prefs.reportName, Prefs.reportCompany]
 
@@ -68,7 +68,7 @@ enum Backup {
             .init(id: $0.id, start: $0.start, end: $0.end, text: $0.text)
         }
         file.baseEvents = try context.fetch(FetchDescriptor<BaseEvent>()).map {
-            .init(id: $0.id, time: $0.time, leaving: $0.leaving, note: $0.note, place: $0.place, isZone: $0.isZone)
+            .init(id: $0.id, time: $0.time, leaving: $0.leaving, note: $0.note, place: $0.place, isZone: $0.isZone, askReason: $0.askReason)
         }
         file.stops = try context.fetch(FetchDescriptor<Stop>()).map {
             .init(id: $0.id, start: $0.start, end: $0.end, kind: $0.kind, note: $0.note)
@@ -120,6 +120,7 @@ enum Backup {
         let baseIDs = Set(try context.fetch(FetchDescriptor<BaseEvent>()).map(\.id))
         for dto in file.baseEvents where !baseIDs.contains(dto.id) {
             let item = BaseEvent(time: dto.time, leaving: dto.leaving, note: dto.note, place: dto.place, isZone: dto.isZone)
+            item.askReason = dto.askReason ?? false
             item.id = dto.id
             context.insert(item)
             added += 1

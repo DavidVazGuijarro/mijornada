@@ -34,6 +34,10 @@ struct ShiftSnapshot: Codable, Equatable {
     var onIncident = false
     var incidentStart: Date?
 
+    /// Modo conductor: hay botones de base. `inBase` es el último movimiento de base conocido.
+    var vehicleMode = false
+    var inBase = false
+
     var weekWorked: Double = 0
     var weekExpected: Double = 0
     var monthWorked: Double = 0
@@ -89,6 +93,10 @@ struct ShiftSnapshot: Codable, Equatable {
                 onRest = true
                 restStart = time
             }
+        case .baseEnter:
+            inBase = true
+        case .baseLeave:
+            inBase = false
         }
     }
 

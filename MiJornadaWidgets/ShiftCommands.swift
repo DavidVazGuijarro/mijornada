@@ -9,6 +9,8 @@ struct ShiftCommand: Codable, Identifiable, Equatable {
         case incident      // abrir una incidencia
         case incidentEnd   // cerrar la incidencia abierta
         case rest          // empezar o terminar un descanso
+        case baseEnter     // entro en base (modo conductor)
+        case baseLeave     // salgo de base (modo conductor)
     }
 
     var id = UUID()

@@ -12,6 +12,69 @@ enum PlaceEvents {
         UserDefaults.standard.string(forKey: Prefs.workPlace) == "vehicle"
     }
 
+    /// ¿Empezar a contar sola a la hora de inicio si ya estás en base? (por defecto, sí)
+    static var autoStartEnabled: Bool {
+        UserDefaults.standard.object(forKey: Prefs.autoStartAtBase) as? Bool ?? true
+    }
+
+    /// Nombre de la base cuando solo hay una guardada; vacío si hay varias o ninguna
+    /// (con los botones manuales no sabemos en cuál estás).
+    static func defaultBaseName() -> String {
+        let bases = WorkPlaces.load().filter { !$0.isZone }
+        return bases.count == 1 ? bases[0].name : ""
+    }
+
+    /// Hora de inicio del turno más cercana a `date` (anterior o posterior), si está a menos de 3 h.
+    private static func nearestPlannedStart(to date: Date) -> Date? {
+        guard let minutes = UserDefaults.standard.object(forKey: Prefs.shiftStart) as? Int, minutes >= 0 else { return nil }
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: date)
+        let candidates = [-1, 0, 1].compactMap { offset -> Date? in
+            guard let base = calendar.date(byAdding: .day, value: offset, to: day) else { return nil }
+            return calendar.date(byAdding: .minute, value: minutes, to: base)
+        }
+        guard let nearest = candidates.min(by: { abs($0.timeIntervalSince(date)) < abs($1.timeIntervalSince(date)) }),
+              abs(nearest.timeIntervalSince(date)) <= 3 * 3600 else { return nil }
+        return nearest
+    }
+
+    /// Si rechazaste el inicio automático de esa hora (con "Deshacer"), no se vuelve a proponer.
+    private static func wasDismissed(_ start: Date) -> Bool {
+        let stored = UserDefaults.standard.double(forKey: Prefs.autoStartDismissed)
+        return stored > 0 && abs(stored - start.timeIntervalSince1970) < 60
+    }
+
+    static func dismissAutoStart(at time: Date) {
+        UserDefaults.standard.set(time.timeIntervalSince1970, forKey: Prefs.autoStartDismissed)
+    }
+
+    /// Modo conductor: si estás en base a la hora de inicio de tu turno (o llegas después), el turno empieza
+    /// a contar solo, con esa hora exacta. Se llama cada vez que la app se despierta (al abrirla, al recibir una
+    /// orden de un widget, al llegar a base...), así que el registro puede crearse un poco más tarde que la hora
+    /// que lleva, pero siempre con la hora correcta.
+    @discardableResult
+    static func reconcileStart(_ context: ModelContext, now: Date = Date()) -> TimeEntry? {
+        guard isVehicleMode, autoStartEnabled, ClockService.openEntries(context).isEmpty else { return nil }
+        guard let last = ClockService.lastBaseEvent(context), !last.leaving else { return nil }
+        let arrival = last.time
+        guard arrival <= now, let planned = nearestPlannedStart(to: arrival) else { return nil }
+        let start = max(arrival, planned)
+        guard now >= start, !wasDismissed(start) else { return nil }
+
+        // Si ya acabaste un turno estando en base (o hay uno posterior a la llegada), no se abre otro.
+        let cutoff = arrival.addingTimeInterval(-2 * 86_400)
+        let recent = (try? context.fetch(FetchDescriptor<TimeEntry>(predicate: #Predicate { $0.start >= cutoff }))) ?? []
+        guard !recent.contains(where: { ($0.end ?? .distantFuture) > arrival }) else { return nil }
+
+        guard let entry = ClockService.clockIn(context, at: start) else { return nil }
+        UserDefaults.standard.removeObject(forKey: Prefs.baseArrivedAt)
+        if start == arrival {
+            // Llegaste con el turno ya empezado: se avisa al momento. Si no, el aviso de la hora de inicio ya salió.
+            notifyClockedIn(entry, body: LF("Estás en base: jornada iniciada a las %@.", start.formatted(date: .omitted, time: .shortened)))
+        }
+        return entry
+    }
+
     /// Hora de inicio del turno más cercana a la llegada (si está a menos de 3 h), para no
     /// contar como jornada el rato que esperas en base antes de empezar.
     private static func registeredStart(arrival: Date, now: Date) -> Date {
@@ -36,7 +99,7 @@ enum PlaceEvents {
             title: L("Entrada fichada"),
             body: body,
             category: NotificationKind.autoIn,
-            userInfo: ["entryID": entry.id.uuidString]
+            userInfo: ["entryID": entry.id.uuidString, "time": entry.start.timeIntervalSince1970]
         )
     }
 
@@ -70,6 +133,8 @@ enum PlaceEvents {
     /// Si es la primera salida del turno y sales más tarde de lo previsto, pregunta el motivo.
     private static func askLateReason(event: BaseEvent) {
         guard let planned = plannedDeparture(near: event.time), event.time.timeIntervalSince(planned) > 120 else { return }
+        event.askReason = true
+        try? event.modelContext?.save()
         NotificationCoordinator.post(
             id: "late-out",
             title: L("Salida más tarde de lo previsto"),
@@ -92,9 +157,14 @@ enum PlaceEvents {
         guard let start = candidates.filter({ $0 > arrival && $0.timeIntervalSince(arrival) <= 3 * 3600 }).min() else { return }
         let content = UNMutableNotificationContent()
         content.title = L("Inicio de jornada")
-        content.body = LF("Son las %@. ¿Fichas la entrada?", start.formatted(date: .omitted, time: .shortened))
+        if autoStartEnabled {
+            content.body = LF("Son las %@: tu jornada ya cuenta desde esta hora. ¿Es correcto?", start.formatted(date: .omitted, time: .shortened))
+            content.categoryIdentifier = NotificationKind.autoIn
+        } else {
+            content.body = LF("Son las %@. ¿Fichas la entrada?", start.formatted(date: .omitted, time: .shortened))
+            content.categoryIdentifier = NotificationKind.askIn
+        }
         content.sound = .default
-        content.categoryIdentifier = NotificationKind.askIn
         content.userInfo = ["time": start.timeIntervalSince1970]
         let interval = max(1, start.timeIntervalSinceNow)
         let request = UNNotificationRequest(
@@ -170,30 +240,32 @@ enum PlaceEvents {
         }
     }
 
-    static func enter(place: String) {
+    static func enter(place: String, at time: Date = Date()) {
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
-            let now = Date()
+            let now = time
             ClockService.logBaseEvent(context, leaving: false, at: now, place: place)
             if ClockService.openEntries(context).isEmpty {
                 // Llegas a base: se anota. La jornada empieza a la hora de inicio de tu turno.
                 UserDefaults.standard.set(now.timeIntervalSince1970, forKey: Prefs.baseArrivedAt)
                 scheduleStartPrompt(arrival: now)
+                reconcileStart(context)
             } else if let start = ClockService.openEntries(context).map(\.start).min(),
                       let end = ClockService.plannedEnd(after: start), now >= end {
                 // Vuelves a base pasada la hora de fin: pregunta si has terminado.
                 askIfFinished(body: L("Has vuelto a la base. ¿Has terminado la jornada?"), category: NotificationKind.askOutBase)
             }
+            ShiftSync.refresh(context)
             return
         }
         guard let entry = ClockService.clockIn(context) else { return }
         notifyClockedIn(entry, body: LF("Has llegado al trabajo: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
     }
 
-    static func exit(place: String) {
+    static func exit(place: String, at time: Date = Date()) {
         let context = AppContainer.shared.mainContext
         if isVehicleMode {
-            let now = Date()
+            let now = time
             let open = ClockService.openEntries(context)
             let firstDeparture = open.map(\.start).min().map { !ClockService.hasDeparture(since: $0, in: context) } ?? true
             let event = ClockService.logBaseEvent(context, leaving: true, at: now, place: place)
@@ -201,13 +273,16 @@ enum PlaceEvents {
                 let stored = UserDefaults.standard.double(forKey: Prefs.baseArrivedAt)
                 let arrival = stored > 0 ? Date(timeIntervalSince1970: stored) : now
                 UserDefaults.standard.removeObject(forKey: Prefs.baseArrivedAt)
-                if let entry = ClockService.clockIn(context, at: registeredStart(arrival: arrival, now: now)) {
+                let start = registeredStart(arrival: arrival, now: now)
+                // Si dijiste "Deshacer" al inicio automático de esa hora, salir de base no lo reabre.
+                if !wasDismissed(start), let entry = ClockService.clockIn(context, at: start) {
                     notifyClockedIn(entry, body: LF("Has salido de base: entrada a las %@.", entry.start.formatted(date: .omitted, time: .shortened)))
                 }
                 askLateReason(event: event)
             } else if firstDeparture {
                 askLateReason(event: event)
             }
+            ShiftSync.refresh(context)
             return
         }
         guard !ClockService.openEntries(context).isEmpty else { return }

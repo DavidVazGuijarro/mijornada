@@ -10,6 +10,8 @@ enum ShiftSync {
         let calendar = Calendar.current
         let rules = currentRules()
         var snapshot = ShiftSnapshot()
+        snapshot.vehicleMode = PlaceEvents.isVehicleMode
+        snapshot.inBase = ClockService.isInBase(context)
 
         // Turno en curso
         if let open = ClockService.openEntries(context).min(by: { $0.start < $1.start }) {
@@ -35,15 +37,16 @@ enum ShiftSync {
         // Semana y mes
         let entries = (try? context.fetch(FetchDescriptor<TimeEntry>())) ?? []
         let marks = (try? context.fetch(FetchDescriptor<DayMark>())) ?? []
+        let rests = (try? context.fetch(FetchDescriptor<Stop>(predicate: #Predicate { $0.kind == "rest" }))) ?? []
         if let week = calendar.dateInterval(of: .weekOfYear, for: now) {
             let last = calendar.date(byAdding: .day, value: -1, to: week.end) ?? week.end
-            let days = Calc.summaries(from: week.start, to: last, entries: entries, marks: marks, rules: rules, now: now, calendar: calendar)
+            let days = Calc.summaries(from: week.start, to: last, entries: entries, marks: marks, rules: rules, rests: rests, now: now, calendar: calendar)
             snapshot.weekWorked = days.reduce(0) { $0 + $1.worked }
             snapshot.weekExpected = days.reduce(0) { $0 + $1.expected }
         }
         if let month = calendar.dateInterval(of: .month, for: now) {
             let last = calendar.date(byAdding: .day, value: -1, to: month.end) ?? month.end
-            let days = Calc.summaries(from: month.start, to: last, entries: entries, marks: marks, rules: rules, now: now, calendar: calendar)
+            let days = Calc.summaries(from: month.start, to: last, entries: entries, marks: marks, rules: rules, rests: rests, now: now, calendar: calendar)
             snapshot.monthWorked = days.reduce(0) { $0 + $1.worked }
             snapshot.monthExpected = days.reduce(0) { $0 + $1.expected }
             snapshot.monthBalance = Calc.totals(days, now: now, calendar: calendar).balance

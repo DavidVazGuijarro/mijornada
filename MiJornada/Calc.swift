@@ -156,6 +156,7 @@ enum Calc {
         entries: [TimeEntry],
         marks: [DayMark],
         rules: WorkRules,
+        rests: [Stop] = [],
         now: Date = Date(),
         calendar: Calendar = .current
     ) -> [DaySummary] {
@@ -180,7 +181,7 @@ enum Calc {
         var cursor = firstDay
         while cursor <= lastDay {
             let mark = markByDay[cursor]
-            let figures = dayFigures(day: cursor, entries: entriesByDay[cursor] ?? [], rules: rules, now: now, calendar: calendar)
+            let figures = dayFigures(day: cursor, entries: entriesByDay[cursor] ?? [], rules: rules, rests: rests, now: now, calendar: calendar)
             result.append(DaySummary(
                 day: cursor,
                 worked: figures.worked,
@@ -201,6 +202,7 @@ enum Calc {
         day: Date,
         entries: [TimeEntry],
         rules: WorkRules,
+        rests: [Stop] = [],
         now: Date,
         calendar: Calendar
     ) -> (worked: TimeInterval, registered: TimeInterval, night: TimeInterval, isOpen: Bool) {
@@ -216,6 +218,9 @@ enum Calc {
         var paid: TimeInterval = 0
         var night: TimeInterval = 0
         var isOpen = false
+        // Descansos fichados de verdad: si el descanso no cuenta como trabajo se restan del tiempo pagado.
+        let restIntervals = rules.breakCountsAsWork ? [] : mergedRests(rests, now: now)
+        var realRest: TimeInterval = 0
 
         for entry in sorted {
             let end = entry.end ?? now
@@ -233,14 +238,24 @@ enum Calc {
                 }
             }
             for piece in counted {
-                paid += piece.duration
-                for window in nightWindows { night += overlapSeconds(piece, window) }
+                var pieceRest: TimeInterval = 0
+                var pieceRestNight: TimeInterval = 0
+                for rest in restIntervals {
+                    guard let cut = piece.intersection(with: rest) else { continue }
+                    pieceRest += cut.duration
+                    for window in nightWindows { pieceRestNight += overlapSeconds(cut, window) }
+                }
+                var pieceNight: TimeInterval = 0
+                for window in nightWindows { pieceNight += overlapSeconds(piece, window) }
+                paid += piece.duration - pieceRest
+                night += max(0, pieceNight - pieceRestNight)
+                realRest += pieceRest
             }
         }
 
-        // Descanso configurado: se descuenta lo que falte por descontar si no se ha
-        // fichado ya como pausa entre tramos. Si cuenta como trabajo, no se descuenta.
-        if !rules.breakCountsAsWork, rules.breakMinutes > 0, paid > 0 {
+        // Descanso configurado: solo si no hay descansos fichados. Se descuenta lo que falte
+        // por descontar si no se ha fichado ya como pausa entre tramos. Si cuenta como trabajo, no se descuenta.
+        if !rules.breakCountsAsWork, rules.breakMinutes > 0, paid > 0, realRest == 0 {
             var gaps: TimeInterval = 0
             for (previous, next) in zip(sorted, sorted.dropFirst()) {
                 if let end = previous.end {
@@ -256,6 +271,24 @@ enum Calc {
         }
 
         return (paid, registered, night, isOpen)
+    }
+
+    /// Descansos fichados (Stop de tipo "rest") fusionados y ordenados. Uno en curso llega hasta `now`.
+    static func mergedRests(_ stops: [Stop], now: Date) -> [DateInterval] {
+        let raw = stops
+            .filter { $0.kind == "rest" }
+            .map { DateInterval(start: $0.start, end: max($0.end ?? now, $0.start)) }
+            .filter { $0.duration > 0 }
+            .sorted { $0.start < $1.start }
+        var merged: [DateInterval] = []
+        for interval in raw {
+            if let last = merged.last, interval.start <= last.end {
+                merged[merged.count - 1] = DateInterval(start: last.start, end: max(last.end, interval.end))
+            } else {
+                merged.append(interval)
+            }
+        }
+        return merged
     }
 
     /// Totales del periodo. Para el balance solo cuentan los días ya pasados,
@@ -318,6 +351,7 @@ enum Compliance {
         entries: [TimeEntry],
         marks: [DayMark],
         rules: WorkRules,
+        rests: [Stop] = [],
         days: Int = 30,
         now: Date = Date(),
         calendar: Calendar = .current
@@ -338,7 +372,7 @@ enum Compliance {
         }
 
         // Jornada larga y descanso por día
-        let summaries = Calc.summaries(from: first, to: today, entries: recent, marks: marks, rules: rules, now: now, calendar: calendar)
+        let summaries = Calc.summaries(from: first, to: today, entries: recent, marks: marks, rules: rules, rests: rests, now: now, calendar: calendar)
         for summary in summaries where !summary.isOpen {
             if summary.worked > 9 * 3600 + 60 {
                 issues.append(ComplianceIssue(kind: .longDay, day: summary.day, value: summary.worked))
@@ -349,7 +383,8 @@ enum Compliance {
                 guard let end = entry.end, end.timeIntervalSince(entry.start) > 6 * 3600 else { continue }
                 let day = calendar.startOfDay(for: entry.start)
                 let sameDay = recent.filter { calendar.startOfDay(for: $0.start) == day }
-                if sameDay.count == 1 {
+                let clocked = rests.contains { $0.kind == "rest" && $0.start >= entry.start && $0.start < end }
+                if sameDay.count == 1, !clocked {
                     issues.append(ComplianceIssue(kind: .noBreak, day: day, value: 0))
                 }
             }

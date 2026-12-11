@@ -68,6 +68,14 @@ struct ShiftLiveActivity: Widget {
         HStack(spacing: 8) {
             WidgetButton(intent: RestIntent(), title: state.onRest ? "Seguir" : "Descanso", symbol: state.onRest ? "play.fill" : "cup.and.saucer", tint: .blue)
             WidgetButton(intent: IncidentIntent(), title: state.onIncident ? "Resuelta" : "Incidencia", symbol: "exclamationmark.bubble", tint: .orange)
+            if state.vehicleMode {
+                WidgetButton(
+                    intent: BaseIntent(),
+                    title: state.inBase ? "Salgo" : "Entro",
+                    symbol: state.inBase ? "arrow.up.right.circle" : "arrow.down.left.circle",
+                    tint: .indigo
+                )
+            }
             WidgetButton(intent: FinishShiftIntent(), title: "Fin", symbol: "stop.fill", tint: .red)
         }
     }

@@ -18,6 +18,8 @@ enum NotificationKind {
     static let actionFinishedNow = "FINISHED_NOW"
     static let actionStart = "START"
     static let actionReason = "REASON"
+    /// Motivos predefinidos de salida tardía: REASON_PRESET_0, REASON_PRESET_1...
+    static let actionReasonPreset = "REASON_PRESET_"
     static let actionRest = "REST"
     static let actionWorkStop = "WORK_STOP"
     static let actionStopNote = "STOP_NOTE"
@@ -64,11 +66,16 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
             textInputPlaceholder: L("Motivo")
         )
 
+        // Los tres primeros motivos de tu lista salen como botones; el resto, y los propios, con "Indicar motivo".
+        let reasonPresets: [UNNotificationAction] = Presets.list(.departure).prefix(3).enumerated().map { index, title in
+            UNNotificationAction(identifier: "\(NotificationKind.actionReasonPreset)\(index)", title: title, options: [])
+        }
+
         center.setNotificationCategories([
             UNNotificationCategory(identifier: NotificationKind.stop, actions: [rest, workStop, stopNote], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askOutBase, actions: [finishedNow, finishedArrival, still, incident], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askIn, actions: [start], intentIdentifiers: [], options: []),
-            UNNotificationCategory(identifier: NotificationKind.lateOut, actions: [reason], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: NotificationKind.lateOut, actions: reasonPresets + [reason], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askOut, actions: [finished, still, incident], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.autoIn, actions: [undo], intentIdentifiers: [], options: [])
         ])
@@ -79,7 +86,8 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        await MainActor.run { _ = PlaceEvents.reconcileStart(AppContainer.shared.mainContext) }
+        return [.banner, .sound]
     }
 
     func userNotificationCenter(
@@ -88,6 +96,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
     ) async {
         let action = response.actionIdentifier
         let info = response.notification.request.content.userInfo
+        let hasTime = info["time"] != nil
         let time = (info["time"] as? Double).map { Date(timeIntervalSince1970: $0) } ?? Date()
         let typed = (response as? UNTextInputNotificationResponse)?.userText
         let stopID = (info["stopID"] as? String).flatMap { UUID(uuidString: $0) }
@@ -110,6 +119,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
                     let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.id == eventID })
                     if let event = try? context.fetch(descriptor).first {
                         event.note = text
+                        event.askReason = false
                         try? context.save()
                     }
                 }
@@ -126,7 +136,13 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
                 try? context.save()
                 ShiftSync.refresh(context)
             case NotificationKind.actionUndo:
-                if let entryID { ClockService.deleteEntry(id: entryID, in: context) }
+                // Si el aviso es de un inicio automático, esa hora no se vuelve a proponer.
+                if hasTime { PlaceEvents.dismissAutoStart(at: time) }
+                if let entryID {
+                    ClockService.deleteEntry(id: entryID, in: context)
+                } else if hasTime {
+                    ClockService.deleteEntry(startingNear: time, in: context)
+                }
             case NotificationKind.actionIncident:
                 let text = (typed ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
                 if !text.isEmpty {
@@ -134,7 +150,18 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
                     try? context.save()
                 }
             default:
-                break
+                // Motivo predefinido de salida tardía.
+                if action.hasPrefix(NotificationKind.actionReasonPreset),
+                   let index = Int(action.dropFirst(NotificationKind.actionReasonPreset.count)),
+                   let eventID {
+                    let presets = Presets.list(.departure)
+                    let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.id == eventID })
+                    if index < presets.count, let event = try? context.fetch(descriptor).first {
+                        event.note = presets[index]
+                        event.askReason = false
+                        try? context.save()
+                    }
+                }
             }
         }
     }

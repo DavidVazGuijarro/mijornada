@@ -49,6 +49,16 @@ struct RestIntent: ShiftActionIntent {
     }
 }
 
+struct BaseIntent: ShiftActionIntent {
+    static var title: LocalizedStringResource = "Entrar o salir de la base"
+    /// Si el último movimiento fue entrar en base, ahora sales; si no, entras.
+    func perform() async throws -> some IntentResult {
+        let inBase = ShiftSnapshotStore.load().inBase
+        await ShiftIntentRunner.run(inBase ? .baseLeave : .baseEnter)
+        return .result()
+    }
+}
+
 struct IncidentIntent: ShiftActionIntent {
     static var title: LocalizedStringResource = "Abrir o cerrar incidencia"
     /// Si hay una incidencia abierta la cierra; si no, abre una nueva (el texto se completa luego en la app).

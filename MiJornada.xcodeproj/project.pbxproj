@@ -14,6 +14,7 @@
 		533D3230275DF339C6971283 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B1AB4AF60D07BDD1CF7B447 /* CalendarView.swift */; };
 		ADA13123995F0408ECD50B70 /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0844FAE632CEA102769CF0 /* Clock.swift */; };
 		37D02C26ECD7799776D50731 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7725C660B558BBD1ACF2A3 /* DayDetailView.swift */; };
+		60B68F8E5945CD5EA311F426 /* Editors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B097147E47EE5E6BF4DFF46 /* Editors.swift */; };
 		E35D2BEA84BE906E6CFDF170 /* Export.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3EFFF591E2099255764BCB /* Export.swift */; };
 		649B9ED9305D0FB28CDDACF6 /* Finiquito.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B1401E4AD9BA9CC105A077 /* Finiquito.swift */; };
 		94951B12F48E585077DB8FB6 /* Geofence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C17AB6C01E167C748B1940E /* Geofence.swift */; };
@@ -29,6 +30,8 @@
 		0B6AD2AFBF738D0FC1C9CD4A /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */; };
 		BE95DCC1BE685FF2AC470A87 /* PlaceEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6FC55CB9810863151CCBC1 /* PlaceEvents.swift */; };
 		D40DBFC32DAB5350CF9FCB08 /* PlacesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937818AB35DEC43E2508F175 /* PlacesView.swift */; };
+		E33637D61D679DC0971CB616 /* Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B59937F10986E45411A0464 /* Presets.swift */; };
+		C5B14D7BD7AF3F52443C7395 /* PresetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 818DAE704C055ACD5DB2F5B8 /* PresetsView.swift */; };
 		4E2829C714C7D3ECC72F718C /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505DE49A7CA3F5F01401BF80 /* ProStore.swift */; };
 		3DE461764470A4664756E9AA /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022BF465E7599C868105B144 /* Reminders.swift */; };
 		ACD32B237F80B91826F4EDC2 /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBA807463CEC81CCEEB29D2 /* ReportView.swift */; };
@@ -61,6 +64,7 @@
 		2B1AB4AF60D07BDD1CF7B447 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
 		5A0844FAE632CEA102769CF0 /* Clock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clock.swift; sourceTree = "<group>"; };
 		6A7725C660B558BBD1ACF2A3 /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
+		3B097147E47EE5E6BF4DFF46 /* Editors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Editors.swift; sourceTree = "<group>"; };
 		9C3EFFF591E2099255764BCB /* Export.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Export.swift; sourceTree = "<group>"; };
 		E1B1401E4AD9BA9CC105A077 /* Finiquito.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Finiquito.swift; sourceTree = "<group>"; };
 		3C17AB6C01E167C748B1940E /* Geofence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geofence.swift; sourceTree = "<group>"; };
@@ -76,6 +80,8 @@
 		82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		9B6FC55CB9810863151CCBC1 /* PlaceEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceEvents.swift; sourceTree = "<group>"; };
 		937818AB35DEC43E2508F175 /* PlacesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacesView.swift; sourceTree = "<group>"; };
+		6B59937F10986E45411A0464 /* Presets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presets.swift; sourceTree = "<group>"; };
+		818DAE704C055ACD5DB2F5B8 /* PresetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetsView.swift; sourceTree = "<group>"; };
 		505DE49A7CA3F5F01401BF80 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		022BF465E7599C868105B144 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
 		EEBA807463CEC81CCEEB29D2 /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
@@ -132,6 +138,7 @@
 				2B1AB4AF60D07BDD1CF7B447 /* CalendarView.swift */,
 				5A0844FAE632CEA102769CF0 /* Clock.swift */,
 				6A7725C660B558BBD1ACF2A3 /* DayDetailView.swift */,
+				3B097147E47EE5E6BF4DFF46 /* Editors.swift */,
 				9C3EFFF591E2099255764BCB /* Export.swift */,
 				E1B1401E4AD9BA9CC105A077 /* Finiquito.swift */,
 				3C17AB6C01E167C748B1940E /* Geofence.swift */,
@@ -147,6 +154,8 @@
 				82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */,
 				9B6FC55CB9810863151CCBC1 /* PlaceEvents.swift */,
 				937818AB35DEC43E2508F175 /* PlacesView.swift */,
+				6B59937F10986E45411A0464 /* Presets.swift */,
+				818DAE704C055ACD5DB2F5B8 /* PresetsView.swift */,
 				505DE49A7CA3F5F01401BF80 /* ProStore.swift */,
 				022BF465E7599C868105B144 /* Reminders.swift */,
 				EEBA807463CEC81CCEEB29D2 /* ReportView.swift */,
@@ -266,6 +275,7 @@
 				533D3230275DF339C6971283 /* CalendarView.swift in Sources */,
 				ADA13123995F0408ECD50B70 /* Clock.swift in Sources */,
 				37D02C26ECD7799776D50731 /* DayDetailView.swift in Sources */,
+				60B68F8E5945CD5EA311F426 /* Editors.swift in Sources */,
 				E35D2BEA84BE906E6CFDF170 /* Export.swift in Sources */,
 				649B9ED9305D0FB28CDDACF6 /* Finiquito.swift in Sources */,
 				94951B12F48E585077DB8FB6 /* Geofence.swift in Sources */,
@@ -281,6 +291,8 @@
 				0B6AD2AFBF738D0FC1C9CD4A /* PaywallView.swift in Sources */,
 				BE95DCC1BE685FF2AC470A87 /* PlaceEvents.swift in Sources */,
 				D40DBFC32DAB5350CF9FCB08 /* PlacesView.swift in Sources */,
+				E33637D61D679DC0971CB616 /* Presets.swift in Sources */,
+				C5B14D7BD7AF3F52443C7395 /* PresetsView.swift in Sources */,
 				4E2829C714C7D3ECC72F718C /* ProStore.swift in Sources */,
 				3DE461764470A4664756E9AA /* Reminders.swift in Sources */,
 				ACD32B237F80B91826F4EDC2 /* ReportView.swift in Sources */,

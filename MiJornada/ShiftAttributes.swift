@@ -14,6 +14,9 @@ struct ShiftAttributes: ActivityAttributes {
         /// Desde cuándo corre el descanso total (solo mientras se descansa).
         var restAnchor: Date?
         var onIncident: Bool
+        /// Modo conductor: se muestra el botón de base.
+        var vehicleMode: Bool = false
+        var inBase: Bool = false
     }
 
     var startedAt: Date
@@ -27,7 +30,9 @@ enum LiveShift {
             workedFrozen: snapshot.workedFrozen ?? 0,
             onRest: snapshot.onRest,
             restAnchor: snapshot.restAnchor,
-            onIncident: snapshot.onIncident
+            onIncident: snapshot.onIncident,
+            vehicleMode: snapshot.vehicleMode,
+            inBase: snapshot.inBase
         )
     }
 

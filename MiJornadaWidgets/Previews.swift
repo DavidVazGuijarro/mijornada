@@ -43,6 +43,19 @@ enum PreviewData {
         return s
     }
 
+    static var driver: ShiftSnapshot {
+        var s = working
+        s.vehicleMode = true
+        s.inBase = false
+        return s
+    }
+
+    static var driverInBase: ShiftSnapshot {
+        var s = driver
+        s.inBase = true
+        return s
+    }
+
     static var off: ShiftSnapshot {
         var s = ShiftSnapshot()
         s.weekWorked = 22 * 3600
@@ -75,6 +88,8 @@ enum PreviewData {
     ShiftEntry(date: .now, snapshot: PreviewData.working)
     ShiftEntry(date: .now, snapshot: PreviewData.resting)
     ShiftEntry(date: .now, snapshot: PreviewData.incident)
+    ShiftEntry(date: .now, snapshot: PreviewData.driver)
+    ShiftEntry(date: .now, snapshot: PreviewData.driverInBase)
     ShiftEntry(date: .now, snapshot: PreviewData.off)
 }
 
@@ -93,6 +108,7 @@ enum PreviewData {
 #if canImport(ActivityKit) && os(iOS)
 private let attributes = ShiftAttributes(startedAt: .now.addingTimeInterval(-3 * 3600))
 private let workingState = ShiftAttributes.ContentState(workedAnchor: .now.addingTimeInterval(-3 * 3600), workedFrozen: 0, onRest: false, restAnchor: nil, onIncident: false)
+private let driverState = ShiftAttributes.ContentState(workedAnchor: .now.addingTimeInterval(-3 * 3600), workedFrozen: 0, onRest: false, restAnchor: nil, onIncident: false, vehicleMode: true, inBase: false)
 private let restingState = ShiftAttributes.ContentState(workedAnchor: nil, workedFrozen: 2 * 3600, onRest: true, restAnchor: .now.addingTimeInterval(-9 * 60), onIncident: false)
 
 #Preview("Pantalla de bloqueo", as: .content, using: attributes) {
@@ -100,6 +116,7 @@ private let restingState = ShiftAttributes.ContentState(workedAnchor: nil, worke
 } contentStates: {
     workingState
     restingState
+    driverState
 }
 
 #Preview("Isla expandida", as: .dynamicIsland(.expanded), using: attributes) {
@@ -107,6 +124,7 @@ private let restingState = ShiftAttributes.ContentState(workedAnchor: nil, worke
 } contentStates: {
     workingState
     restingState
+    driverState
 }
 
 #Preview("Isla compacta", as: .dynamicIsland(.compact), using: attributes) {

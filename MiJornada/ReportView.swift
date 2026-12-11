@@ -9,6 +9,8 @@ struct ReportView: View {
     @Query(sort: \TimeEntry.start) private var entries: [TimeEntry]
     @Query private var marks: [DayMark]
     @Query(sort: \Incident.start) private var incidents: [Incident]
+    @Query(sort: \BaseEvent.time) private var baseEvents: [BaseEvent]
+    @Query(sort: \Stop.start) private var stops: [Stop]
     @AppStorage(Prefs.reportName) private var reportName = ""
     @AppStorage(Prefs.reportCompany) private var reportCompany = ""
 
@@ -37,7 +39,7 @@ struct ReportView: View {
     }
 
     private var days: [DaySummary] {
-        Calc.summaries(from: month, to: monthEnd, entries: entries, marks: marks, rules: rules)
+        Calc.summaries(from: month, to: monthEnd, entries: entries, marks: marks, rules: rules, rests: stops)
     }
 
     private var monthEntries: [TimeEntry] {
@@ -49,7 +51,7 @@ struct ReportView: View {
     var body: some View {
         let days = self.days
         let totals = Calc.totals(days)
-        let issues = Compliance.issues(entries: entries, marks: marks, rules: rules, days: 400)
+        let issues = Compliance.issues(entries: entries, marks: marks, rules: rules, rests: stops, days: 400)
             .filter { $0.day >= month && $0.day <= monthEnd }
         let visibleDays = days.filter { $0.worked > 0 || $0.registered > 0 || $0.mark != nil }
 
@@ -190,14 +192,15 @@ struct ReportView: View {
                 company: reportCompany.trimmingCharacters(in: .whitespacesAndNewlines),
                 rows: pdfRows(days: days),
                 totals: pdfTotals(Calc.totals(days)),
-                incidents: pdfIncidents()
+                incidents: pdfIncidents(),
+                movements: pdfMovements()
             ) else {
                 errorMessage = L("No se pudo generar el PDF.")
                 return
             }
             exportData = data
         } else {
-            exportData = ExportService.csv(entries: monthEntries, incidents: monthIncidents)
+            exportData = ExportService.csv(entries: monthEntries, incidents: monthIncidents, baseEvents: monthBase, stops: monthStops)
         }
         exportType = type
         exportName = "MiJornada-\(monthStamp)"
@@ -208,6 +211,48 @@ struct ReportView: View {
         let calendar = Calendar.current
         let end = calendar.date(byAdding: .day, value: 1, to: monthEnd) ?? monthEnd
         return incidents.filter { $0.start >= month && $0.start < end }
+    }
+
+    private var monthBase: [BaseEvent] {
+        let end = Calendar.current.date(byAdding: .day, value: 1, to: monthEnd) ?? monthEnd
+        return baseEvents.filter { $0.time >= month && $0.time < end }
+    }
+
+    private var monthStops: [Stop] {
+        let end = Calendar.current.date(byAdding: .day, value: 1, to: monthEnd) ?? monthEnd
+        return stops.filter { $0.start >= month && $0.start < end }
+    }
+
+    /// Descansos, paradas y movimientos de base del mes, en orden, una línea cada uno.
+    private func pdfMovements() -> [String] {
+        var items: [(Date, String)] = []
+        for event in monthBase {
+            let day = event.time.formatted(.dateTime.day().month(.abbreviated))
+            let hour = event.time.formatted(date: .omitted, time: .shortened)
+            var label: String
+            if event.isZone {
+                label = event.leaving ? LF("Salida de la zona %@", event.place) : LF("Entrada en la zona %@", event.place)
+            } else {
+                label = event.leaving ? L("Salida de base") : L("Vuelta a base")
+            }
+            if !event.note.isEmpty { label += " · " + event.note }
+            items.append((event.time, "\(day) · \(hour) · \(label)"))
+        }
+        for stop in monthStops {
+            let day = stop.start.formatted(.dateTime.day().month(.abbreviated))
+            let from = stop.start.formatted(date: .omitted, time: .shortened)
+            let to = stop.end.map { $0.formatted(date: .omitted, time: .shortened) } ?? "…"
+            let kind: String
+            switch stop.kind {
+            case "rest": kind = L("Descanso")
+            case "work": kind = L("Parada de trabajo")
+            default: kind = L("Parada sin clasificar")
+            }
+            var text = "\(day) · \(from)–\(to) · \(kind)"
+            if !stop.note.isEmpty { text += " · " + stop.note }
+            items.append((stop.start, text))
+        }
+        return items.sorted { $0.0 < $1.0 }.map { $0.1 }
     }
 
     private func pdfIncidents() -> [String] {

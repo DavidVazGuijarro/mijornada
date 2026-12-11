@@ -87,4 +87,47 @@ final class CalcTests: XCTestCase {
         let issues = Compliance.issues(entries: [first, second], marks: [], rules: nightRules, days: 30, now: date(2026, 12, 9, 12), calendar: calendar)
         XCTAssertFalse(issues.contains { $0.kind == .shortRest })
     }
+
+    // MARK: - Descansos fichados
+
+    func testRealRestReplacesFixedBreak() {
+        // Descanso real de 25 min a las 23:00: se descuenta ese y no la hora fija de los ajustes.
+        let entry = TimeEntry(start: date(2026, 12, 6, 19, 40), end: date(2026, 12, 7, 5, 0))
+        let rest = Stop(start: date(2026, 12, 6, 23, 0), end: date(2026, 12, 6, 23, 25), kind: "rest")
+        let figures = Calc.dayFigures(day: date(2026, 12, 6), entries: [entry], rules: nightRules, rests: [rest], now: date(2026, 12, 7, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 9 * 3600 - 25 * 60, accuracy: 1)
+        XCTAssertEqual(figures.night, 7 * 3600 - 25 * 60, accuracy: 1)
+    }
+
+    func testRestBeforePaidWindowOnlyDeductsPaidPart() {
+        // 19:50 a 20:10: solo 10 minutos caen dentro del tramo pagado (desde las 20:00).
+        let entry = TimeEntry(start: date(2026, 12, 6, 19, 40), end: date(2026, 12, 7, 5, 0))
+        let rest = Stop(start: date(2026, 12, 6, 19, 50), end: date(2026, 12, 6, 20, 10), kind: "rest")
+        let figures = Calc.dayFigures(day: date(2026, 12, 6), entries: [entry], rules: nightRules, rests: [rest], now: date(2026, 12, 7, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 9 * 3600 - 10 * 60, accuracy: 1)
+    }
+
+    func testWorkStopDoesNotDeductAndFixedBreakStillApplies() {
+        let entry = TimeEntry(start: date(2026, 12, 6, 19, 40), end: date(2026, 12, 7, 5, 0))
+        let stop = Stop(start: date(2026, 12, 6, 23, 0), end: date(2026, 12, 6, 23, 25), kind: "work")
+        let figures = Calc.dayFigures(day: date(2026, 12, 6), entries: [entry], rules: nightRules, rests: [stop], now: date(2026, 12, 7, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 8 * 3600, accuracy: 1)
+    }
+
+    func testRestCountsAsWorkWhenConfigured() {
+        var rules = nightRules
+        rules.breakCountsAsWork = true
+        let entry = TimeEntry(start: date(2026, 12, 6, 19, 40), end: date(2026, 12, 7, 5, 0))
+        let rest = Stop(start: date(2026, 12, 6, 23, 0), end: date(2026, 12, 6, 23, 25), kind: "rest")
+        let figures = Calc.dayFigures(day: date(2026, 12, 6), entries: [entry], rules: rules, rests: [rest], now: date(2026, 12, 7, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 9 * 3600, accuracy: 1)
+    }
+
+    func testOverlappingRestsAreNotCountedTwice() {
+        let entry = TimeEntry(start: date(2026, 12, 6, 19, 40), end: date(2026, 12, 7, 5, 0))
+        let first = Stop(start: date(2026, 12, 6, 23, 0), end: date(2026, 12, 6, 23, 30), kind: "rest")
+        let second = Stop(start: date(2026, 12, 6, 23, 20), end: date(2026, 12, 6, 23, 40), kind: "rest")
+        let figures = Calc.dayFigures(day: date(2026, 12, 6), entries: [entry], rules: nightRules, rests: [first, second], now: date(2026, 12, 7, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 9 * 3600 - 40 * 60, accuracy: 1)
+    }
 }

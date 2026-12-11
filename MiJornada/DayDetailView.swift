@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// Edición de un día: tipo de día (vacaciones, baja, festivo) y sus fichajes.
+/// Edición de un día: tipo de día (vacaciones, baja, festivo) y todos sus registros, que se pueden corregir o borrar.
 struct DayDetailView: View {
     let day: Date
 
@@ -12,10 +12,17 @@ struct DayDetailView: View {
     @Query private var entries: [TimeEntry]
     @Query private var marks: [DayMark]
     @Query private var incidents: [Incident]
+    @Query private var nearbyStops: [Stop]
+    @Query private var nearbyBase: [BaseEvent]
+    @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
+    @State private var target: EditTarget?
 
     init(day: Date) {
         let start = Calendar.current.startOfDay(for: day)
         let next = Calendar.current.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400)
+        // Ventana ancha para descansos, paradas y movimientos de turnos de noche; luego se filtra por fichaje.
+        let from = start.addingTimeInterval(-3 * 3600)
+        let to = start.addingTimeInterval(40 * 3600)
         self.day = start
         _entries = Query(
             filter: #Predicate<TimeEntry> { $0.start >= start && $0.start < next },
@@ -23,9 +30,34 @@ struct DayDetailView: View {
         )
         _marks = Query(filter: #Predicate<DayMark> { $0.day >= start && $0.day < next })
         _incidents = Query(
-            filter: #Predicate<Incident> { $0.start >= start && $0.start < next },
+            filter: #Predicate<Incident> { $0.start >= from && $0.start < to },
             sort: \Incident.start
         )
+        _nearbyStops = Query(filter: #Predicate<Stop> { $0.start >= from && $0.start < to }, sort: \Stop.start)
+        _nearbyBase = Query(filter: #Predicate<BaseEvent> { $0.time >= from && $0.time < to }, sort: \BaseEvent.time)
+    }
+
+    private var isVehicle: Bool { workPlace == "vehicle" }
+
+    /// Ventana de tiempo del día: la de sus fichajes (con margen) o, sin fichajes, el día natural.
+    private var dayWindow: DateInterval {
+        let calendar = Calendar.current
+        let next = calendar.date(byAdding: .day, value: 1, to: day) ?? day.addingTimeInterval(86_400)
+        guard let first = entries.map(\.start).min() else { return DateInterval(start: day, end: next) }
+        let last = entries.map { $0.end ?? Date() }.max() ?? first
+        return DateInterval(start: first.addingTimeInterval(-3 * 3600), end: max(last, first).addingTimeInterval(2 * 3600))
+    }
+
+    private var dayIncidents: [Incident] { incidents.filter { dayWindow.contains($0.start) } }
+    private var dayStops: [Stop] { nearbyStops.filter { dayWindow.contains($0.start) } }
+    private var dayBase: [BaseEvent] { nearbyBase.filter { dayWindow.contains($0.time) } }
+    private var dayRests: [Stop] { dayStops.filter { $0.kind == "rest" } }
+    private var dayOtherStops: [Stop] { dayStops.filter { $0.kind != "rest" } }
+
+    /// Hora que se propone al añadir un registro: dentro del turno si lo hay, y si no, a mediodía.
+    private var defaultNewDate: Date {
+        if let first = entries.map(\.start).min() { return first.addingTimeInterval(3600) }
+        return Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
     }
 
     private var markBinding: Binding<DayKind?> {
@@ -62,34 +94,77 @@ struct DayDetailView: View {
                             .foregroundStyle(.secondary)
                     }
                     ForEach(entries) { entry in
-                        EntryEditor(entry: entry)
+                        editable(.entry(entry)) { EntryRow(entry: entry) }
                     }
-                    .onDelete(perform: delete)
+                    .onDelete { offsets in
+                        for index in offsets { ClockService.deleteEntry(id: entries[index].id, in: context) }
+                    }
+                }
 
-                    Button {
-                        addEntry()
-                    } label: {
-                        Label("Añadir fichaje", systemImage: "plus")
+                if !dayRests.isEmpty || !entries.isEmpty {
+                    Section("Descansos") {
+                        if dayRests.isEmpty {
+                            Text("Sin descansos este día.")
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(dayRests) { stop in
+                            editable(.stop(stop)) { StopRow(stop: stop) }
+                        }
+                        .onDelete { offsets in
+                            for index in offsets { context.delete(dayRests[index]) }
+                            save()
+                        }
+                    }
+                }
+
+                if isVehicle || !dayOtherStops.isEmpty {
+                    Section("Paradas largas") {
+                        if dayOtherStops.isEmpty {
+                            Text("Sin paradas este día.")
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(dayOtherStops) { stop in
+                            editable(.stop(stop)) { StopRow(stop: stop) }
+                        }
+                        .onDelete { offsets in
+                            for index in offsets { context.delete(dayOtherStops[index]) }
+                            save()
+                        }
+                    }
+                }
+
+                if isVehicle || !dayBase.isEmpty {
+                    Section("Movimientos de base") {
+                        if dayBase.isEmpty {
+                            Text("Sin movimientos de base este día.")
+                                .foregroundStyle(.secondary)
+                        }
+                        ForEach(dayBase) { event in
+                            editable(.base(event)) { BaseRow(event: event) }
+                        }
+                        .onDelete { offsets in
+                            for index in offsets { context.delete(dayBase[index]) }
+                            save()
+                        }
                     }
                 }
 
                 Section("Incidencias") {
-                    if incidents.isEmpty {
+                    if dayIncidents.isEmpty {
                         Text("Sin incidencias este día.")
                             .foregroundStyle(.secondary)
                     }
-                    ForEach(incidents) { incident in
-                        IncidentEditor(incident: incident)
+                    ForEach(dayIncidents) { incident in
+                        editable(.incident(incident)) { IncidentRow(incident: incident) }
                     }
                     .onDelete { offsets in
-                        for index in offsets { context.delete(incidents[index]) }
+                        for index in offsets { context.delete(dayIncidents[index]) }
+                        save()
                     }
-                    Button {
-                        let start = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
-                        context.insert(Incident(start: start, end: start.addingTimeInterval(1800), text: ""))
-                    } label: {
-                        Label("Añadir incidencia", systemImage: "plus")
-                    }
+                }
+
+                Section {
+                    AddRecordMenu(defaultDate: defaultNewDate, vehicleMode: isVehicle, target: $target)
                 }
             }
             .formStyle(.grouped)
@@ -97,20 +172,44 @@ struct DayDetailView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Listo") {
-                        try? context.save()
+                        save()
                         dismiss()
                     }
                 }
             }
+            .sheet(item: $target) { item in
+                RecordEditorSheet(target: item)
+            }
         }
         #if os(macOS)
-        .frame(minWidth: 480, minHeight: 480)
+        .frame(minWidth: 520, minHeight: 520)
         #endif
+    }
+
+    /// Fila que se abre en su editor al tocarla.
+    private func editable<Row: View>(_ item: EditTarget, @ViewBuilder row: () -> Row) -> some View {
+        Button {
+            target = item
+        } label: {
+            HStack {
+                row()
+                    .multilineTextAlignment(.leading)
+                Spacer(minLength: 8)
+                Image(systemName: "pencil").font(.caption).foregroundStyle(.secondary)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func save() {
+        try? context.save()
+        ShiftSync.refresh(context)
     }
 
     @ViewBuilder
     private var daySummarySection: some View {
-        let figures = Calc.dayFigures(day: day, entries: entries, rules: reader.rules, now: Date(), calendar: .current)
+        let figures = Calc.dayFigures(day: day, entries: entries, rules: reader.rules, rests: dayRests, now: Date(), calendar: .current)
         Section("Resumen del día") {
             LabeledContent("Registrado", value: Fmt.hm(figures.registered))
             LabeledContent("Pagado", value: Fmt.hm(figures.worked))
@@ -121,87 +220,5 @@ struct DayDetailView: View {
                 LabeledContent("Sin retribuir", value: Fmt.hm(figures.registered - figures.worked))
             }
         }
-    }
-
-    private func addEntry() {
-        let calendar = Calendar.current
-        let rules = reader.rules
-        // Propone el turno habitual si lo hay (puede acabar al día siguiente).
-        let startMinutes = UserDefaults.standard.object(forKey: Prefs.shiftStart) as? Int ?? 9 * 60
-        let endMinutes = UserDefaults.standard.object(forKey: Prefs.shiftEnd) as? Int
-        let start = calendar.date(byAdding: .minute, value: startMinutes, to: day) ?? day
-        var end = start.addingTimeInterval(max(1, rules.dailyHours) * 3600)
-        if let endMinutes, let candidate = calendar.date(byAdding: .minute, value: endMinutes, to: day) {
-            end = candidate > start ? candidate : (calendar.date(byAdding: .day, value: 1, to: candidate) ?? candidate)
-        }
-        context.insert(TimeEntry(start: start, end: end))
-    }
-
-    private func delete(at offsets: IndexSet) {
-        for index in offsets { context.delete(entries[index]) }
-    }
-}
-
-private struct EntryEditor: View {
-    @Bindable var entry: TimeEntry
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            DatePicker("Entrada", selection: $entry.start, displayedComponents: .hourAndMinute)
-
-            Toggle("En curso (sin salida)", isOn: Binding(
-                get: { entry.end == nil },
-                set: { inProgress in
-                    entry.end = inProgress ? nil : entry.start.addingTimeInterval(3600)
-                }
-            ))
-
-            if entry.end != nil {
-                DatePicker("Salida", selection: Binding(
-                    get: { entry.end ?? entry.start },
-                    set: { entry.end = endDate(time: $0, after: entry.start) }
-                ), displayedComponents: .hourAndMinute)
-
-                if let end = entry.end, end > entry.start,
-                   Calendar.current.startOfDay(for: end) > Calendar.current.startOfDay(for: entry.start) {
-                    Text("La salida es al día siguiente.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-
-                if let end = entry.end, end.timeIntervalSince(entry.start) > 24 * 3600 {
-                    Text("Este tramo dura más de 24 horas. Revisa las horas.")
-                        .font(.caption)
-                        .foregroundStyle(.red)
-                }
-            }
-
-            TextField("Nota (opcional)", text: $entry.note)
-        }
-        .padding(.vertical, 4)
-    }
-}
-
-private struct IncidentEditor: View {
-    @Bindable var incident: Incident
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            TextField("¿Qué ha pasado?", text: $incident.text, axis: .vertical)
-            DatePicker("Inicio", selection: $incident.start, displayedComponents: .hourAndMinute)
-            Toggle("Resuelta", isOn: Binding(
-                get: { incident.end != nil },
-                set: { resolved in
-                    incident.end = resolved ? incident.start.addingTimeInterval(1800) : nil
-                }
-            ))
-            if incident.end != nil {
-                DatePicker("Fin", selection: Binding(
-                    get: { incident.end ?? incident.start },
-                    set: { incident.end = endDate(time: $0, after: incident.start) }
-                ), displayedComponents: .hourAndMinute)
-            }
-        }
-        .padding(.vertical, 4)
     }
 }

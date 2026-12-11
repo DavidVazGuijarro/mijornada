@@ -27,6 +27,22 @@ struct SimulationView: View {
                 Text("Los avisos con botones (Sí, he acabado; Fue descanso...) salen como notificaciones normales y se pueden pulsar.")
             }
 
+            Section {
+                Button("Activar el modo conductor") {
+                    UserDefaults.standard.set("vehicle", forKey: Prefs.workPlace)
+                    ShiftSync.refresh(context)
+                    say(L("Modo conductor activado."))
+                }
+                Button("Comprobar el inicio automático ahora") {
+                    let started = PlaceEvents.reconcileStart(context) != nil
+                    say(started ? L("Turno iniciado a la hora de inicio.") : L("No se inicia: hace falta estar en base, haber llegado cerca de la hora de inicio y que ya sea la hora."))
+                }
+            } header: {
+                Text("Modo y comprobaciones")
+            } footer: {
+                Text("Para probar el inicio automático: pon la hora de inicio unos minutos más tarde de la actual en Ajustes, pulsa Llegar a la base y espera a esa hora con la app abierta.")
+            }
+
             Section("Base y turno") {
                 Button("Llegar a la base") {
                     PlaceEvents.enter(place: L("Base (simulada)"))
@@ -58,6 +74,8 @@ struct SimulationView: View {
                 orderButton("Orden: fichar entrada o salida", .toggle)
                 orderButton("Orden: empezar o terminar descanso", .rest)
                 orderButton("Orden: abrir o cerrar incidencia", .incident)
+                orderButton("Orden: entro en base", .baseEnter)
+                orderButton("Orden: salgo de base", .baseLeave)
                 orderButton("Orden: fin de jornada", .finish)
             } header: {
                 Text("Órdenes de widget, isla dinámica y reloj")

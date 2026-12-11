@@ -55,6 +55,8 @@ final class BaseEvent {
     var place: String = ""
     /// `true` si es una zona de trabajo de la empresa y no una base.
     var isZone: Bool = false
+    /// `true` mientras falte indicar por qué saliste más tarde de lo previsto.
+    var askReason: Bool = false
 
     init(time: Date = Date(), leaving: Bool = true, note: String = "", place: String = "", isZone: Bool = false) {
         self.id = UUID()

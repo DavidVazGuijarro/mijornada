@@ -25,8 +25,9 @@ struct SettingsView: View {
     #if os(iOS)
     @ObservedObject private var geofence = GeofenceManager.shared
     @AppStorage(Prefs.geofenceOn) private var geofenceOn = false
-    @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
     #endif
+    @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
+    @AppStorage(Prefs.autoStartAtBase) private var autoStartAtBase = true
     @State private var language = AppLanguage.stored
 
     /// Lunes a domingo (valores de `Calendar.weekday`).
@@ -94,6 +95,8 @@ struct SettingsView: View {
                 } footer: {
                     Text("Te pregunta si has acabado cuando pasa la hora de salida de tu turno. Si dices que sí, la salida se registra a esa hora.")
                 }
+
+                workTypeSection
 
                 #if os(iOS)
                 autoClockSection
@@ -252,6 +255,36 @@ struct SettingsView: View {
         )
     }
 
+    @ViewBuilder
+    private var workTypeSection: some View {
+        Section {
+            Picker("Tipo de trabajo", selection: $workPlace) {
+                Text("Centro de trabajo fijo").tag("fixed")
+                Text("Conductor: base y vehículo").tag("vehicle")
+            }
+            #if os(iOS)
+            .onChange(of: workPlace) { geofence.resumeIfNeeded() }
+            #endif
+
+            if workPlace == "vehicle" {
+                Toggle("Empezar a contar sola a la hora de inicio si estoy en base", isOn: $autoStartAtBase)
+                NavigationLink {
+                    PresetsView()
+                } label: {
+                    Label("Motivos e incidencias rápidas", systemImage: "list.bullet")
+                }
+            }
+        } header: {
+            Text("Tipo de trabajo")
+        } footer: {
+            if workPlace == "vehicle" {
+                Text("Modo conductor: botones de entrada y salida de base, incidencias rápidas y paradas. El fin de jornada siempre lo marcas tú.")
+            } else {
+                Text("Entrada, descansos y salida. Los descansos fichados no cuentan como tiempo trabajado.")
+            }
+        }
+    }
+
     #if os(iOS)
     @ViewBuilder
     private var autoClockSection: some View {
@@ -268,12 +301,6 @@ struct SettingsView: View {
                 }
             ))
 
-            Picker("Tipo de trabajo", selection: $workPlace) {
-                Text("Centro de trabajo fijo").tag("fixed")
-                Text("Conductor: base y vehículo").tag("vehicle")
-            }
-            .onChange(of: workPlace) { geofence.resumeIfNeeded() }
-
             NavigationLink {
                 PlacesView()
             } label: {
@@ -289,7 +316,7 @@ struct SettingsView: View {
             Text("Fichaje automático")
         } footer: {
             if workPlace == "vehicle" {
-                Text("Ficha la entrada al salir de base, con la hora de inicio de tu turno aunque llegues antes. Anota salidas y vueltas a base y te pregunta por las paradas largas. La ubicación se queda en tu dispositivo.")
+                Text("Anota llegadas y salidas de base y te pregunta por las paradas largas. La jornada cuenta desde la hora de inicio de tu turno aunque llegues antes. La ubicación se queda en tu dispositivo.")
             } else {
                 Text("Ficha la entrada sola al llegar, a cualquier hora. Al salir de la zona no ficha: te pregunta si has acabado. La ubicación se queda en tu dispositivo.")
             }

@@ -41,6 +41,14 @@ struct DayWidgetView: View {
                 } else {
                     WidgetButton(intent: ToggleShiftIntent(), title: "Fichar entrada", symbol: "play.fill", tint: .green)
                 }
+                if snapshot.vehicleMode {
+                    WidgetButton(
+                        intent: BaseIntent(),
+                        title: snapshot.inBase ? "Salgo" : "Entro",
+                        symbol: snapshot.inBase ? "arrow.up.right.circle" : "arrow.down.left.circle",
+                        tint: .indigo
+                    )
+                }
             }
         }
         .containerBackground(.fill.tertiary, for: .widget)

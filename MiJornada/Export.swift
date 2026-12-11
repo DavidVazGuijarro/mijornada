@@ -43,7 +43,7 @@ struct ReportTotal: Identifiable {
 
 enum ExportService {
     /// CSV con separador ";" (Excel en español) y BOM para que respete los acentos.
-    static func csv(entries: [TimeEntry], incidents: [Incident] = []) -> Data {
+    static func csv(entries: [TimeEntry], incidents: [Incident] = [], baseEvents: [BaseEvent] = [], stops: [Stop] = []) -> Data {
         let dayFormatter = DateFormatter()
         dayFormatter.dateFormat = "yyyy-MM-dd"
         let timeFormatter = DateFormatter()
@@ -76,6 +76,47 @@ enum ExportService {
                 lines.append(columns.joined(separator: ";"))
             }
         }
+        if !baseEvents.isEmpty {
+            lines.append("")
+            lines.append([L("Movimiento"), L("Fecha"), L("Hora"), L("Lugar"), L("Motivo")].joined(separator: ";"))
+            for event in baseEvents.sorted(by: { $0.time < $1.time }) {
+                let kind: String
+                if event.isZone {
+                    kind = event.leaving ? L("Salida de zona") : L("Entrada en zona")
+                } else {
+                    kind = event.leaving ? L("Salida de base") : L("Entrada en base")
+                }
+                let columns = [
+                    kind,
+                    dayFormatter.string(from: event.time),
+                    timeFormatter.string(from: event.time),
+                    escape(event.place),
+                    escape(event.note)
+                ]
+                lines.append(columns.joined(separator: ";"))
+            }
+        }
+        if !stops.isEmpty {
+            lines.append("")
+            lines.append([L("Descanso o parada"), L("Fecha"), L("Inicio"), L("Fin"), L("Minutos"), L("Nota")].joined(separator: ";"))
+            for stop in stops.sorted(by: { $0.start < $1.start }) {
+                let kind: String
+                switch stop.kind {
+                case "rest": kind = L("Descanso")
+                case "work": kind = L("Parada de trabajo")
+                default: kind = L("Parada sin clasificar")
+                }
+                let columns = [
+                    kind,
+                    dayFormatter.string(from: stop.start),
+                    timeFormatter.string(from: stop.start),
+                    stop.end.map { timeFormatter.string(from: $0) } ?? "",
+                    String(Int((stop.duration(at: Date()) / 60).rounded())),
+                    escape(stop.note)
+                ]
+                lines.append(columns.joined(separator: ";"))
+            }
+        }
         let text = "\u{FEFF}" + lines.joined(separator: "\r\n") + "\r\n"
         return Data(text.utf8)
     }
@@ -94,8 +135,8 @@ enum ExportService {
 
     /// PDF de una página A4 con el resumen del mes.
     @MainActor
-    static func pdf(title: String, worker: String, company: String, rows: [ReportRow], totals: [ReportTotal], incidents: [String]) -> Data? {
-        let renderer = ImageRenderer(content: ReportPDFView(title: title, worker: worker, company: company, rows: rows, totals: totals, incidents: incidents))
+    static func pdf(title: String, worker: String, company: String, rows: [ReportRow], totals: [ReportTotal], incidents: [String], movements: [String] = []) -> Data? {
+        let renderer = ImageRenderer(content: ReportPDFView(title: title, worker: worker, company: company, rows: rows, totals: totals, incidents: incidents, movements: movements))
         let data = NSMutableData()
         var finished = false
         renderer.render { size, draw in
@@ -121,10 +162,12 @@ struct ReportPDFView: View {
     let rows: [ReportRow]
     let totals: [ReportTotal]
     let incidents: [String]
+    var movements: [String] = []
 
     /// Líneas que caben en la hoja; el resto se resume.
-    private static let maxRows = 31
+    private static let maxRows = 25
     private static let maxIncidents = 6
+    private static let maxMovements = 8
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -191,6 +234,17 @@ struct ReportPDFView: View {
                 }
                 if incidents.count > Self.maxIncidents {
                     Text("+\(incidents.count - Self.maxIncidents)").font(.system(size: 8)).foregroundStyle(.gray)
+                }
+            }
+
+            if !movements.isEmpty {
+                Divider()
+                Text("Movimientos y paradas").font(.system(size: 10, weight: .bold))
+                ForEach(Array(movements.prefix(Self.maxMovements).enumerated()), id: \.offset) { _, line in
+                    Text(line).font(.system(size: 8)).lineLimit(1)
+                }
+                if movements.count > Self.maxMovements {
+                    Text(LF("+%lld más (están todos en el CSV)", movements.count - Self.maxMovements)).font(.system(size: 8)).foregroundStyle(.gray)
                 }
             }
 
