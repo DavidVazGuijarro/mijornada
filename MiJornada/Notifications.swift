@@ -10,6 +10,7 @@ enum NotificationKind {
     static let lateOut = "LATE_OUT"          // salida de base más tarde de lo previsto
     static let stop = "STOP"                 // parada larga detectada
     static let autoIn = "AUTO_IN"      // "Entrada fichada" (con opción de deshacer)
+    static let zoneOut = "ZONE_OUT"          // salida de la zona de trabajo durante el turno
 
     static let actionFinished = "FINISHED"
     static let actionStillWorking = "STILL_WORKING"
@@ -23,6 +24,7 @@ enum NotificationKind {
     static let actionRest = "REST"
     static let actionWorkStop = "WORK_STOP"
     static let actionStopNote = "STOP_NOTE"
+    static let actionServiceOn = "SERVICE_ON"
 }
 
 /// Atiende las notificaciones y sus botones, incluso con la app cerrada.
@@ -57,6 +59,7 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
         )
 
         let rest = UNNotificationAction(identifier: NotificationKind.actionRest, title: L("Fue descanso"), options: [])
+        let serviceOn = UNNotificationAction(identifier: NotificationKind.actionServiceOn, title: L("Estoy en un servicio"), options: [])
         let workStop = UNNotificationAction(identifier: NotificationKind.actionWorkStop, title: L("Era trabajo"), options: [])
         let stopNote = UNTextInputNotificationAction(
             identifier: NotificationKind.actionStopNote,
@@ -77,7 +80,8 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
             UNNotificationCategory(identifier: NotificationKind.askIn, actions: [start], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.lateOut, actions: reasonPresets + [reason], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NotificationKind.askOut, actions: [finished, still, incident], intentIdentifiers: [], options: []),
-            UNNotificationCategory(identifier: NotificationKind.autoIn, actions: [undo], intentIdentifiers: [], options: [])
+            UNNotificationCategory(identifier: NotificationKind.autoIn, actions: [undo], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: NotificationKind.zoneOut, actions: [serviceOn], intentIdentifiers: [], options: [])
         ])
     }
 
@@ -135,6 +139,13 @@ final class NotificationCoordinator: NSObject, UNUserNotificationCenterDelegate 
                 }
                 try? context.save()
                 ShiftSync.refresh(context)
+            case NotificationKind.actionServiceOn:
+                // El servicio cuenta desde que saliste de la zona.
+                if ClockService.openServices(context).isEmpty, !ClockService.openEntries(context).isEmpty {
+                    context.insert(Stop(start: min(time, Date()), end: nil, kind: "service"))
+                    try? context.save()
+                    ShiftSync.refresh(context)
+                }
             case NotificationKind.actionUndo:
                 // Si el aviso es de un inicio automático, esa hora no se vuelve a proponer.
                 if hasTime { PlaceEvents.dismissAutoStart(at: time) }

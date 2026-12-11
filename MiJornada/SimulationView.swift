@@ -64,6 +64,10 @@ struct SimulationView: View {
                     PlaceEvents.zone(WorkPlace(name: L("Zona (simulada)"), lat: 0, lon: 0, radius: 10_000, isZone: true), entering: true)
                     say(L("Entrada en la zona simulada (solo se anota con turno abierto)."))
                 }
+                Button("Inicio o fin de servicio activo") {
+                    ClockService.toggleService(context)
+                    say(L("Servicio activo alternado (solo con turno abierto)."))
+                }
                 Button("Salir de la zona de trabajo") {
                     PlaceEvents.zone(WorkPlace(name: L("Zona (simulada)"), lat: 0, lon: 0, radius: 10_000, isZone: true), entering: false)
                     say(L("Salida de la zona simulada (solo se anota con turno abierto)."))

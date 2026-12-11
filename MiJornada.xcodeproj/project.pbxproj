@@ -48,6 +48,8 @@
 		72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC0E3BE7ACAE962979A069A /* TodayView.swift */; };
 		FB0CE19D5350404DEAC50FD1 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */; };
 		A54E9DB02C00724FCC0BBF82 /* WorkPlaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */; };
+		8DDC50E3501016B7EE1F233D /* ZoneDrawView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CB69AE9C20006725C04029F /* ZoneDrawView.swift */; };
+		E903AD6817CEE833DAE00403 /* ZoneTime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E2CC2E4D586FEADE121303B /* ZoneTime.swift */; };
 		F441AEB0B7D7FB4FD21772EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 22E35603E1CFE618F436D843 /* Assets.xcassets */; };
 		3199A8BD37B61A3AB6C069B8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 23BDE56D043022AEEA20440E /* Localizable.xcstrings */; };
 		1F7F682E2C66C5BC401DC457 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AFEBA82805A740A9A6227D27 /* InfoPlist.xcstrings */; };
@@ -98,6 +100,8 @@
 		2BC0E3BE7ACAE962979A069A /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkPlaces.swift; sourceTree = "<group>"; };
+		9CB69AE9C20006725C04029F /* ZoneDrawView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneDrawView.swift; sourceTree = "<group>"; };
+		0E2CC2E4D586FEADE121303B /* ZoneTime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneTime.swift; sourceTree = "<group>"; };
 		22E35603E1CFE618F436D843 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		23BDE56D043022AEEA20440E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		AFEBA82805A740A9A6227D27 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
@@ -172,6 +176,8 @@
 				2BC0E3BE7ACAE962979A069A /* TodayView.swift */,
 				AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */,
 				FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */,
+				9CB69AE9C20006725C04029F /* ZoneDrawView.swift */,
+				0E2CC2E4D586FEADE121303B /* ZoneTime.swift */,
 				22E35603E1CFE618F436D843 /* Assets.xcassets */,
 				23BDE56D043022AEEA20440E /* Localizable.xcstrings */,
 				AFEBA82805A740A9A6227D27 /* InfoPlist.xcstrings */,
@@ -309,6 +315,8 @@
 				72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */,
 				FB0CE19D5350404DEAC50FD1 /* WatchBridge.swift in Sources */,
 				A54E9DB02C00724FCC0BBF82 /* WorkPlaces.swift in Sources */,
+				8DDC50E3501016B7EE1F233D /* ZoneDrawView.swift in Sources */,
+				E903AD6817CEE833DAE00403 /* ZoneTime.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -34,6 +34,13 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     var places: [WorkPlace] { WorkPlaces.load() }
     var bases: [WorkPlace] { places.filter { !$0.isZone } }
     var hasSavedLocation: Bool { !bases.isEmpty }
+    var hasZones: Bool { places.contains(where: \.isZone) }
+    /// Hay algo que vigilar: una base o una zona de trabajo.
+    var hasAnyPlace: Bool { !places.isEmpty }
+
+    /// Seguimiento preciso mientras haya un turno abierto (opcional: gasta más batería).
+    var isPreciseTracking: Bool { UserDefaults.standard.bool(forKey: Prefs.preciseZoneTracking) }
+    private var isTracking = false
 
     var isAlways: Bool { authorization == .authorizedAlways }
 
@@ -41,8 +48,41 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     /// Se llama al abrir la app (también cuando el sistema la despierta por un evento de zona).
     func resumeIfNeeded() {
-        guard isEnabled, hasSavedLocation else { return }
+        guard isEnabled, hasAnyPlace else { return }
         startMonitoring()
+        syncTracking()
+        if hasZones { evaluateNow() }
+    }
+
+    /// Pide la ubicación una vez para saber si estás dentro o fuera de las zonas de trabajo.
+    func evaluateNow() {
+        guard isEnabled, hasZones else { return }
+        manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        manager.requestLocation()
+    }
+
+    /// Activa o desactiva el seguimiento continuo según haya un turno abierto y zonas dibujadas.
+    /// Solo se guarda la hora de cada entrada o salida de zona, nunca el recorrido.
+    func syncTracking() {
+        let context = AppContainer.shared.mainContext
+        let shouldTrack = isEnabled && isPreciseTracking && hasZones
+            && authorization == .authorizedAlways
+            && !ClockService.openEntries(context).isEmpty
+        guard shouldTrack != isTracking else { return }
+        isTracking = shouldTrack
+        if shouldTrack {
+            manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+            manager.distanceFilter = 100
+            manager.activityType = .automotiveNavigation
+            manager.pausesLocationUpdatesAutomatically = false
+            manager.allowsBackgroundLocationUpdates = true
+            manager.showsBackgroundLocationIndicator = true
+            manager.startUpdatingLocation()
+        } else {
+            manager.stopUpdatingLocation()
+            manager.allowsBackgroundLocationUpdates = false
+            manager.showsBackgroundLocationIndicator = false
+        }
     }
 
     func requestAuthorization() {
@@ -73,7 +113,7 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
 
     func startMonitoring() {
         stopMonitoring()
-        guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self), hasSavedLocation else { return }
+        guard CLLocationManager.isMonitoringAvailable(for: CLCircularRegion.self), hasAnyPlace else { return }
         for place in places.prefix(20) {
             let region = CLCircularRegion(
                 center: CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon),
@@ -86,9 +126,15 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
         }
         // Paradas largas fuera de la base (solo modo conductor).
         if isVehicleMode { manager.startMonitoringVisits() }
+        // Zonas dibujadas: el sistema solo vigila círculos, así que además se comprueba tu posición
+        // cada vez que cambia de forma notable (unos 500 m), incluso con la app cerrada.
+        if hasZones, CLLocationManager.significantLocationChangeMonitoringAvailable() {
+            manager.startMonitoringSignificantLocationChanges()
+        }
     }
 
     func stopMonitoring() {
+        manager.stopMonitoringSignificantLocationChanges()
         manager.stopMonitoringVisits()
         for region in manager.monitoredRegions {
             manager.stopMonitoring(for: region)
@@ -106,6 +152,7 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
             if status == .authorizedWhenInUse, self.isEnabled {
                 self.manager.requestAlwaysAuthorization()
             }
+            self.syncTracking()
         }
     }
 
@@ -130,10 +177,15 @@ final class GeofenceManager: NSObject, ObservableObject, CLLocationManagerDelega
     }
 
     nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        let coordinate = locations.last?.coordinate
+        let location = locations.last
+        let coordinate = location?.coordinate
+        let timestamp = location?.timestamp
         Task { @MainActor in
             self.locationCompletion?(coordinate)
             self.locationCompletion = nil
+            if self.isEnabled, let coordinate, let timestamp {
+                PlaceEvents.evaluateZones(at: coordinate, time: timestamp)
+            }
         }
     }
 

@@ -2661,6 +2661,111 @@
         }
       }
     },
+    "Fuera de zona sin servicio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de zona sin servicio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside the zone without a service"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora de la zona sense servei"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fóra da zona sen servizo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik kanpo, zerbitzurik gabe"
+          }
+        }
+      }
+    },
+    "Fuera de zona con servicio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de zona con servicio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside the zone on a service"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora de la zona amb servei"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fóra da zona con servizo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik kanpo, zerbitzuarekin"
+          }
+        }
+      }
+    },
+    "Pagado sin contar fuera de zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagado sin contar fuera de zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid, not counting time outside the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagat sense comptar el temps fora de la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagado sen contar o tempo fóra da zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordaindua, eremutik kanpoko denbora kontatu gabe"
+          }
+        }
+      }
+    },
     "Fichaje": {
       "extractionState": "manual",
       "localizations": {
@@ -2832,6 +2937,111 @@
           "stringUnit": {
             "state": "translated",
             "value": "Basetik irtetea"
+          }
+        }
+      }
+    },
+    "Salida de la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salida de la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sortida de la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saída da zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik irtetea"
+          }
+        }
+      }
+    },
+    "Vuelta a la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelta a la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back in the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tornada a la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volta á zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremura itzultzea"
+          }
+        }
+      }
+    },
+    "Servicio activo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servicio activo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active service"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servei actiu"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servizo activo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerbitzu aktiboa"
           }
         }
       }
@@ -3641,37 +3851,37 @@
         }
       }
     },
-    "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí.": {
+    "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo también cuenta, y evita que ese rato se anote como fuera de zona.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí."
+            "value": "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo también cuenta, y evita que ese rato se anote como fuera de zona."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A break does not count as worked time. A work stop (waiting, refuelling...) does."
+            "value": "A break does not count as worked time. A work stop (waiting, refuelling...) does. An active service also counts, and stops that time being logged as outside the zone."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un descans no compta com a temps treballat. Una parada de treball (espera, repostatge...) sí."
+            "value": "Un descans no compta com a temps treballat. Una parada de treball (espera, repostatge...) sí. Un servei actiu també compta, i evita que aquest temps s'anoti com a fora de la zona."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un descanso non conta como tempo traballado. Unha parada de traballo (espera, repostaxe...) si."
+            "value": "Un descanso non conta como tempo traballado. Unha parada de traballo (espera, repostaxe...) si. Un servizo activo tamén conta, e evita que ese tempo se anote como fóra da zona."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atsedenaldia ez da lan-denbora gisa zenbatzen. Lan-geldialdia (itxaronaldia, erregaia hartzea...) bai."
+            "value": "Atsedenaldia ez da lan-denbora gisa zenbatzen. Lan-geldialdia (itxaronaldia, erregaia hartzea...) bai. Zerbitzu aktiboa ere zenbatzen da, eta denbora hori eremutik kanpo gisa ez idaztea lortzen du."
           }
         }
       }
@@ -4092,6 +4302,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oinarri-mugimendua"
+          }
+        }
+      }
+    },
+    "Ya hay otro servicio en curso.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya hay otro servicio en curso."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is already another service in progress."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja hi ha un altre servei en curs."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xa hai outro servizo en curso."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste zerbitzu bat martxan dago jada."
           }
         }
       }
@@ -5562,6 +5807,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Atsedena izan da"
+          }
+        }
+      }
+    },
+    "Estoy en un servicio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estoy en un servicio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm on a service"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estic en un servei"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estou nun servizo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerbitzu batean nago"
           }
         }
       }
@@ -8856,37 +9136,37 @@
         }
       }
     },
-    "Has salido de la zona %@ con el turno abierto.": {
+    "Si estás en un servicio, indícalo para que este rato no cuente como fuera de zona.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Has salido de la zona %@ con el turno abierto."
+            "value": "Si estás en un servicio, indícalo para que este rato no cuente como fuera de zona."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You left the %@ zone with your shift open."
+            "value": "If you are on a service, say so, so this time does not count as outside the zone."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Has sortit de la zona %@ amb el torn obert."
+            "value": "Si ets en un servei, indica-ho perquè aquest temps no compti com a fora de la zona."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saíches da zona %@ coa quenda aberta."
+            "value": "Se estás nun servizo, indícao para que este tempo non conte como fóra da zona."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ eremutik irten zara txanda irekita duzula."
+            "value": "Zerbitzu batean bazaude, adierazi ezazu, denbora hau eremutik kanpo gisa ez zenbatzeko."
           }
         }
       }
@@ -9136,6 +9416,41 @@
         }
       }
     },
+    "Dibujada en el mapa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujada en el mapa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drawn on the map"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuixada al mapa"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debuxada no mapa"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapan marraztua"
+          }
+        }
+      }
+    },
     "Se pueden vigilar hasta 20 lugares. El sistema tarda uno o dos minutos en avisar y no es exacto en zonas pequeñas.": {
       "extractionState": "manual",
       "localizations": {
@@ -9167,6 +9482,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "20 leku arte zaindu daitezke. Sistemak minutu bat edo bi behar ditu abisatzeko eta ez da zehatza eremu txikietan."
+          }
+        }
+      }
+    },
+    "Seguimiento preciso durante el turno": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguimiento preciso durante el turno"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Precise tracking during the shift"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguiment precís durant el torn"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguimento preciso durante a quenda"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jarraipen zehatza txandan zehar"
+          }
+        }
+      }
+    },
+    "Para zonas de trabajo dibujadas. Con un turno abierto, la ubicación se comprueba con frecuencia para anotar la hora de entrada y salida de la zona con más exactitud. Gasta más batería y necesita el permiso Siempre. Solo se guarda la hora de cada cruce, nunca tu recorrido.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para zonas de trabajo dibujadas. Con un turno abierto, la ubicación se comprueba con frecuencia para anotar la hora de entrada y salida de la zona con más exactitud. Gasta más batería y necesita el permiso Siempre. Solo se guarda la hora de cada cruce, nunca tu recorrido."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For drawn work zones. While a shift is open, your location is checked often to log the time you enter and leave the zone more accurately. It uses more battery and needs the Always permission. Only the time of each crossing is saved, never your route."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per a zones de treball dibuixades. Amb un torn obert, la ubicació es comprova sovint per anotar l'hora d'entrada i sortida de la zona amb més exactitud. Gasta més bateria i necessita el permís Sempre. Només es desa l'hora de cada creuament, mai el teu recorregut."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para zonas de traballo debuxadas. Cunha quenda aberta, a localización compróbase con frecuencia para anotar a hora de entrada e saída da zona con máis exactitude. Gasta máis batería e necesita o permiso Sempre. Só se garda a hora de cada cruce, nunca o teu percorrido."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marraztutako lan-eremuetarako. Txanda irekita dagoenean, kokapena maiz egiaztatzen da eremuan sartzeko eta irteteko ordua zehatzago idazteko. Bateria gehiago erabiltzen du eta Beti baimena behar du. Zeharkaldi bakoitzaren ordua bakarrik gordetzen da, inoiz ez zure ibilbidea."
           }
         }
       }
@@ -9276,6 +9661,76 @@
         }
       }
     },
+    "Forma": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shape"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma"
+          }
+        }
+      }
+    },
+    "Círculo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Círculo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Circle"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cercle"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Círculo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zirkulua"
+          }
+        }
+      }
+    },
     "Radio": {
       "extractionState": "manual",
       "localizations": {
@@ -9311,37 +9766,37 @@
         }
       }
     },
-    "Zona de trabajo: el área que te marca la empresa. Solo se anotan tus entradas y salidas durante el turno.": {
+    "Zona de trabajo: el área donde trabajas, por ejemplo la que te marca la empresa. Se anotan tus entradas y salidas durante el turno y el tiempo que pasas fuera de ella.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zona de trabajo: el área que te marca la empresa. Solo se anotan tus entradas y salidas durante el turno."
+            "value": "Zona de trabajo: el área donde trabajas, por ejemplo la que te marca la empresa. Se anotan tus entradas y salidas durante el turno y el tiempo que pasas fuera de ella."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Work zone: the area your company assigns you. Only your entries and exits during the shift are logged."
+            "value": "Work zone: the area where you work, for example the one your company sets. Your entries and exits during the shift are logged, along with the time you spend outside it."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zona de treball: l'àrea que et marca l'empresa. Només s'anoten les teves entrades i sortides durant el torn."
+            "value": "Zona de treball: l'àrea on treballes, per exemple la que et marca l'empresa. S'anoten les teves entrades i sortides durant el torn i el temps que passes fora."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zona de traballo: a área que che marca a empresa. Só se anotan as túas entradas e saídas durante a quenda."
+            "value": "Zona de traballo: a área onde traballas, por exemplo a que che marca a empresa. Anótanse as túas entradas e saídas durante a quenda e o tempo que pasas fóra."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lan-eremua: enpresak ezartzen dizun eremua. Txandan zeharreko sarrerak eta irteerak soilik erregistratzen dira."
+            "value": "Lan-eremua: lan egiten duzun eremua, adibidez enpresak ezartzen dizuna. Txandan zehar sartzeak eta irteerak idazten dira, baita eremutik kanpo ematen duzun denbora ere."
           }
         }
       }
@@ -9377,6 +9832,111 @@
           "stringUnit": {
             "state": "translated",
             "value": "Basea: lanaldia hasi eta amaitzen duzun lekua, adibidez autoa hartzen duzunean."
+          }
+        }
+      }
+    },
+    "Superficie aproximada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superficie aproximada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Approximate area"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superfície aproximada"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superficie aproximada"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gutxi gorabeherako azalera"
+          }
+        }
+      }
+    },
+    "Contorno de la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contorno de la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zone outline"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contorn de la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contorno da zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremuaren ingerada"
+          }
+        }
+      }
+    },
+    "Puedes marcar los vértices tocando el mapa o dibujar el contorno con el dedo, y ver el mapa en satélite.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puedes marcar los vértices tocando el mapa o dibujar el contorno con el dedo, y ver el mapa en satélite."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can mark the corners by tapping the map or draw the outline with your finger, and view the map in satellite mode."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pots marcar els vèrtexs tocant el mapa o dibuixar el contorn amb el dit, i veure el mapa en satèl·lit."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podes marcar os vértices tocando o mapa ou debuxar o contorno co dedo, e ver o mapa en satélite."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erpinak mapan ukituz marka ditzakezu edo ingerada hatzarekin marraztu, eta mapa satelite-moduan ikusi."
           }
         }
       }
@@ -9661,6 +10221,41 @@
         }
       }
     },
+    "%@ km²": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km²"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km²"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km²"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km²"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ km²"
+          }
+        }
+      }
+    },
     "No se encontró nada con esa búsqueda.": {
       "extractionState": "manual",
       "localizations": {
@@ -9692,6 +10287,76 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ez da ezer aurkitu bilaketa horrekin."
+          }
+        }
+      }
+    },
+    "Editar el dibujo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar el dibujo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit the drawing"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edita el dibuix"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar o debuxo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editatu marrazkia"
+          }
+        }
+      }
+    },
+    "Dibujar la zona en el mapa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujar la zona en el mapa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw the zone on the map"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuixa la zona al mapa"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debuxar a zona no mapa"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marraztu eremua mapan"
           }
         }
       }
@@ -14561,6 +15226,76 @@
         }
       }
     },
+    "Dentro de la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro de la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dins de la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dentro da zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremuaren barruan"
+          }
+        }
+      }
+    },
+    "Marca los servicios activos: fuera de la zona, ese rato no cuenta como tiempo fuera de zona.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca los servicios activos: fuera de la zona, ese rato no cuenta como tiempo fuera de zona."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark your active services: outside the zone, that time does not count as time outside the zone."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca els serveis actius: fora de la zona, aquest temps no compta com a temps fora de la zona."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marca os servizos activos: fóra da zona, ese tempo non conta como tempo fóra da zona."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markatu zerbitzu aktiboak: eremutik kanpo, denbora hori ez da eremutik kanpoko denbora gisa zenbatzen."
+          }
+        }
+      }
+    },
     "Incidencia en curso": {
       "extractionState": "manual",
       "localizations": {
@@ -14942,6 +15677,146 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lanaldia itxita. Hurrengoa %@(e)tan hasi ahal izango duzu."
+          }
+        }
+      }
+    },
+    "Fuera de zona sin servicio: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de zona sin servicio: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside the zone without a service: %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora de la zona sense servei: %@"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fóra da zona sen servizo: %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik kanpo, zerbitzurik gabe: %@"
+          }
+        }
+      }
+    },
+    "Fuera de zona con servicio: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de zona con servicio: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside the zone on a service: %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora de la zona amb servei: %@"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fóra da zona con servizo: %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik kanpo, zerbitzuarekin: %@"
+          }
+        }
+      }
+    },
+    "Pagado sin contar fuera de zona: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagado sin contar fuera de zona: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid, not counting time outside the zone: %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagat sense comptar el temps fora de la zona: %@"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagado sen contar o tempo fóra da zona: %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordaindua, eremutik kanpoko denbora kontatu gabe: %@"
+          }
+        }
+      }
+    },
+    "Fuera de la zona desde las %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuera de la zona desde las %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outside the zone since %@"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fora de la zona des de les %@"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fóra da zona desde as %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik kanpo %@(e)tatik"
           }
         }
       }
@@ -15331,6 +16206,146 @@
         }
       }
     },
+    "Vuelvo a la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelvo a la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back in the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torno a la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volvo á zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremura itzultzen naiz"
+          }
+        }
+      }
+    },
+    "Salgo de la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salgo de la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surto de la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saio da zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik irteten naiz"
+          }
+        }
+      }
+    },
+    "Inicio servicio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio servicio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start service"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inici de servei"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicio de servizo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerbitzuaren hasiera"
+          }
+        }
+      }
+    },
+    "Fin servicio": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin servicio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End service"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fi de servei"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin de servizo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerbitzuaren amaiera"
+          }
+        }
+      }
+    },
     "Tiempo trabajado": {
       "extractionState": "manual",
       "localizations": {
@@ -15467,6 +16482,601 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sailkatu gabeko geldialdiak"
+          }
+        }
+      }
+    },
+    "Dibujar la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujar la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuixa la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debuxar a zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marraztu eremua"
+          }
+        }
+      }
+    },
+    "Hecho": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hecho"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fet"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feito"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eginda"
+          }
+        }
+      }
+    },
+    "Buscar una ciudad o dirección": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar una ciudad o dirección"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search for a city or address"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca una ciutat o adreça"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar unha cidade ou enderezo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilatu hiri edo helbide bat"
+          }
+        }
+      }
+    },
+    "Cómo dibujar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo dibujar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to draw"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com dibuixar"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como debuxar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nola marraztu"
+          }
+        }
+      }
+    },
+    "Por puntos": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por puntos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By points"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per punts"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Por puntos"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntuz puntu"
+          }
+        }
+      }
+    },
+    "A mano alzada": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mano alzada"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freehand"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mà alçada"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A man alzada"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eskuz"
+          }
+        }
+      }
+    },
+    "Borrar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu"
+          }
+        }
+      }
+    },
+    "Toca el mapa para poner los vértices de tu zona (mínimo 3).": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el mapa para poner los vértices de tu zona (mínimo 3)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the map to place the corners of your zone (at least 3)."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca el mapa per posar els vèrtexs de la teva zona (mínim 3)."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca o mapa para poñer os vértices da túa zona (mínimo 3)."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukitu mapa zure eremuaren erpinak jartzeko (gutxienez 3)."
+          }
+        }
+      }
+    },
+    "%lld vértices. Sigue tocando para añadir más o pulsa Hecho.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vértices. Sigue tocando para añadir más o pulsa Hecho."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld corners. Keep tapping to add more or press Done."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vèrtexs. Continua tocant per afegir-ne més o prem Fet."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld vértices. Segue tocando para engadir máis ou preme Feito."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld erpin. Segi ukitzen gehiago gehitzeko edo sakatu Eginda."
+          }
+        }
+      }
+    },
+    "La zona es demasiado pequeña.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La zona es demasiado pequeña."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The zone is too small."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La zona és massa petita."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A zona é demasiado pequena."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremua txikiegia da."
+          }
+        }
+      }
+    },
+    "Mueve el mapa y pulsa Dibujar para volver a trazar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve el mapa y pulsa Dibujar para volver a trazar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the map and press Draw to trace again."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mou el mapa i prem Dibuixa per tornar a traçar."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move o mapa e preme Debuxar para volver trazar."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mugitu mapa eta sakatu Marraztu berriz trazatzeko."
+          }
+        }
+      }
+    },
+    "Dibuja el contorno con el dedo. Al soltar se cierra la zona. Pulsa Mover mapa para desplazarte.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuja el contorno con el dedo. Al soltar se cierra la zona. Pulsa Mover mapa para desplazarte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw the outline with your finger. The zone closes when you lift it. Press Move map to pan."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuixa el contorn amb el dit. En deixar anar es tanca la zona. Prem Mou el mapa per desplaçar-te."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debuxa o contorno co dedo. Ao soltar péchase a zona. Preme Mover mapa para desprazarte."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marraztu ingerada hatzarekin. Askatzean eremua ixten da. Sakatu Mugitu mapa mugitzeko."
+          }
+        }
+      }
+    },
+    "El trazo es demasiado corto. Prueba otra vez.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El trazo es demasiado corto. Prueba otra vez."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The stroke is too short. Try again."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El traç és massa curt. Torna-ho a provar."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O trazo é demasiado curto. Téntao de novo."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trazua laburregia da. Saiatu berriro."
+          }
+        }
+      }
+    },
+    "Dibujar": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibujar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Draw"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dibuixa"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Debuxar"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marraztu"
+          }
+        }
+      }
+    },
+    "Mover mapa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover mapa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move map"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mou el mapa"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover mapa"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mugitu mapa"
+          }
+        }
+      }
+    },
+    "Mapa": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mapa"
+          }
+        }
+      }
+    },
+    "Satélite": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satélite"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satellite"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satèl·lit"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satélite"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sateliteak"
           }
         }
       }

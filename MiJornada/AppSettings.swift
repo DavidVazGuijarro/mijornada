@@ -36,6 +36,12 @@ enum Prefs {
     /// Listas de motivos editables (incidencias rápidas y salidas tardías de base).
     static let incidentPresets = "incidentPresets"
     static let departurePresets = "departurePresets"
+    /// Estado de la zona de trabajo la última vez que se comprobó: 1 = dentro, 0 = fuera (sin valor = desconocido).
+    static let zoneState = "zoneState"
+    /// Nombre de la última zona en la que se estuvo, para anotar la salida.
+    static let zoneLastName = "zoneLastName"
+    /// Seguimiento preciso de la ubicación mientras haya un turno abierto (gasta más batería).
+    static let preciseZoneTracking = "preciseZoneTracking"
     static let reportName = "reportName"
     static let reportCompany = "reportCompany"
     static let contractTemporary = "contractTemporary"

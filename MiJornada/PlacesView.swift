@@ -9,6 +9,7 @@ struct PlacesView: View {
     @State private var places = WorkPlaces.load()
     @State private var editing: WorkPlace?
     @State private var isNew = false
+    @AppStorage(Prefs.preciseZoneTracking) private var preciseTracking = false
 
     var body: some View {
         List {
@@ -31,7 +32,11 @@ struct PlacesView: View {
                                 } else {
                                     Text("Base")
                                 }
-                                Text(radiusText(place))
+                                if place.hasPolygon {
+                                    Text("Dibujada en el mapa")
+                                } else {
+                                    Text(radiusText(place))
+                                }
                             }
                             .font(.caption)
                             .foregroundStyle(.secondary)
@@ -44,6 +49,13 @@ struct PlacesView: View {
                 }
             } footer: {
                 Text("Se pueden vigilar hasta 20 lugares. El sistema tarda uno o dos minutos en avisar y no es exacto en zonas pequeñas.")
+            }
+
+            Section {
+                Toggle("Seguimiento preciso durante el turno", isOn: $preciseTracking)
+                    .onChange(of: preciseTracking) { GeofenceManager.shared.syncTracking() }
+            } footer: {
+                Text("Para zonas de trabajo dibujadas. Con un turno abierto, la ubicación se comprueba con frecuencia para anotar la hora de entrada y salida de la zona con más exactitud. Gasta más batería y necesita el permiso Siempre. Solo se guarda la hora de cada cruce, nunca tu recorrido.")
             }
         }
         .navigationTitle("Bases y zonas")
@@ -89,6 +101,8 @@ private struct PlaceEditor: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var hasLocation: Bool
+    @State private var drawn: Bool
+    @State private var showDraw = false
     @State private var query = ""
     @State private var results: [MKMapItem] = []
     @State private var searching = false
@@ -99,7 +113,11 @@ private struct PlaceEditor: View {
         self.isNew = isNew
         self.onSave = onSave
         _hasLocation = State(initialValue: !isNew)
+        _drawn = State(initialValue: place.hasPolygon)
     }
+
+    private var isDrawnZone: Bool { place.isZone && drawn }
+    private var canSave: Bool { isDrawnZone ? place.hasPolygon : hasLocation }
 
     private var radiusRange: ClosedRange<Double> { place.isZone ? WorkPlace.zoneRadiusRange : WorkPlace.baseRadiusRange }
     private var radiusStep: Double { place.isZone ? 1_000 : 50 }
@@ -115,21 +133,59 @@ private struct PlaceEditor: View {
                     }
                     .onChange(of: place.isZone) {
                         place.radius = place.isZone ? 10_000 : 150
+                        if !place.isZone {
+                            drawn = false
+                            place.polygon = nil
+                        }
                     }
-                    Stepper(value: $place.radius, in: radiusRange, step: radiusStep) {
-                        LabeledContent("Radio", value: place.radius >= 1_000
-                            ? LF("%lld km", Int(place.radius / 1_000))
-                            : LF("%lld m", Int(place.radius)))
+                    if place.isZone {
+                        Picker("Forma", selection: $drawn) {
+                            Text("Círculo").tag(false)
+                            Text("Dibujada en el mapa").tag(true)
+                        }
+                        .onChange(of: drawn) {
+                            if !drawn { place.polygon = nil }
+                        }
+                    }
+                    if !isDrawnZone {
+                        Stepper(value: $place.radius, in: radiusRange, step: radiusStep) {
+                            LabeledContent("Radio", value: place.radius >= 1_000
+                                ? LF("%lld km", Int(place.radius / 1_000))
+                                : LF("%lld m", Int(place.radius)))
+                        }
                     }
                 } footer: {
                     if place.isZone {
-                        Text("Zona de trabajo: el área que te marca la empresa. Solo se anotan tus entradas y salidas durante el turno.")
+                        Text("Zona de trabajo: el área donde trabajas, por ejemplo la que te marca la empresa. Se anotan tus entradas y salidas durante el turno y el tiempo que pasas fuera de ella.")
                     } else {
                         Text("Base: el sitio donde empiezas y acabas la jornada, por ejemplo donde recoges el coche.")
                     }
                 }
 
+                if isDrawnZone {
+                    Section {
+                        if place.hasPolygon {
+                            ZonePreviewMap(place: place)
+                                .listRowInsets(EdgeInsets())
+                            LabeledContent("Superficie aproximada", value: areaText)
+                        }
+                        Button {
+                            showDraw = true
+                        } label: {
+                            Label(place.hasPolygon ? LocalizedStringKey("Editar el dibujo") : LocalizedStringKey("Dibujar la zona en el mapa"),
+                                  systemImage: "scribble.variable")
+                        }
+                    } header: {
+                        Text("Contorno de la zona")
+                    } footer: {
+                        Text("Puedes marcar los vértices tocando el mapa o dibujar el contorno con el dedo, y ver el mapa en satélite.")
+                    }
+                } else {
                 Section("Ubicación") {
+                    if hasLocation {
+                        ZonePreviewMap(place: place)
+                            .listRowInsets(EdgeInsets())
+                    }
                     Button {
                         GeofenceManager.shared.currentLocation { coordinate in
                             if let coordinate {
@@ -174,8 +230,18 @@ private struct PlaceEditor: View {
                         Text(message).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
+                }
             }
             .formStyle(.grouped)
+            .fullScreenCover(isPresented: $showDraw) {
+                ZoneDrawView(
+                    initial: place.polygon ?? [],
+                    hint: hasLocation ? CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon) : nil
+                ) { points in
+                    place.setPolygon(points)
+                    hasLocation = true
+                }
+            }
             .navigationTitle(isNew ? "Nuevo lugar" : "Editar lugar")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
@@ -183,16 +249,22 @@ private struct PlaceEditor: View {
                         if place.name.trimmingCharacters(in: .whitespaces).isEmpty {
                             place.name = place.isZone ? L("Zona de trabajo") : L("Base")
                         }
+                        if !isDrawnZone { place.polygon = nil }
                         onSave(place)
                         dismiss()
                     }
-                    .disabled(!hasLocation)
+                    .disabled(!canSave)
                 }
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }
                 }
             }
         }
+    }
+
+    private var areaText: String {
+        let km2 = ZoneGeometry.area(of: place.polygon ?? []) / 1_000_000
+        return LF("%@ km²", km2.formatted(.number.precision(.fractionLength(km2 < 10 ? 1 : 0))))
     }
 
     private func search() {

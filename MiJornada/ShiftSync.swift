@@ -78,6 +78,7 @@ enum ShiftSync {
         #if os(iOS)
         LiveShift.sync(snapshot, allowStart: true)
         WatchBridge.shared.push(snapshot)
+        GeofenceManager.shared.syncTracking()
         #endif
     }
 

@@ -67,7 +67,7 @@ enum ClockService {
 
     /// ¿Hay ya alguna salida de base anotada desde `date`?
     static func hasDeparture(since date: Date, in context: ModelContext) -> Bool {
-        let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.leaving && $0.time >= date })
+        let descriptor = FetchDescriptor<BaseEvent>(predicate: #Predicate { $0.leaving && !$0.isZone && $0.time >= date })
         return ((try? context.fetchCount(descriptor)) ?? 0) > 0
     }
 
@@ -95,6 +95,34 @@ enum ClockService {
         }
         try? context.save()
         ShiftSync.refresh(context)
+    }
+
+    /// Servicios activos (con pasajero, en trayecto...) todavía en curso.
+    static func openServices(_ context: ModelContext) -> [Stop] {
+        let descriptor = FetchDescriptor<Stop>(predicate: #Predicate { $0.end == nil && $0.kind == "service" })
+        return (try? context.fetch(descriptor)) ?? []
+    }
+
+    /// Empieza o termina un servicio activo. Solo con un turno abierto. Cuenta como trabajo y, estando fuera de
+    /// la zona de trabajo, evita que ese rato se anote como "fuera de zona".
+    static func toggleService(_ context: ModelContext, at date: Date = Date()) {
+        if let open = openServices(context).first {
+            open.end = max(date, open.start)
+        } else if !openEntries(context).isEmpty {
+            context.insert(Stop(start: date, end: nil, kind: "service"))
+        }
+        try? context.save()
+        ShiftSync.refresh(context)
+    }
+
+    /// Último movimiento de zona de trabajo.
+    static func lastZoneEvent(_ context: ModelContext) -> BaseEvent? {
+        var descriptor = FetchDescriptor<BaseEvent>(
+            predicate: #Predicate { $0.isZone },
+            sortBy: [SortDescriptor(\.time, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        return try? context.fetch(descriptor).first
     }
 
     /// Abre una incidencia rápida (sin texto) o cierra la abierta.
@@ -144,7 +172,7 @@ enum ClockService {
         for incident in openIncidents(context) {
             incident.end = max(date, incident.start)
         }
-        for stop in openStops(context) {
+        for stop in openStops(context) + openServices(context) {
             stop.end = max(date, stop.start)
         }
         try? context.save()

@@ -48,8 +48,29 @@ struct ReportView: View {
         return entries.filter { $0.start >= month && $0.start < end }
     }
 
+    /// Tiempo fuera de zona del mes (solo turnos ya cerrados).
+    private var zoneMonth: ZoneTimes {
+        let now = Date()
+        let outside = ZoneTime.periods(baseEvents, now: now)
+        guard !outside.isEmpty else { return ZoneTimes() }
+        let services = ZoneTime.serviceIntervals(stops, now: now)
+        let calendar = Calendar.current
+        var byDay: [Date: [TimeEntry]] = [:]
+        for entry in monthEntries where entry.end != nil {
+            byDay[calendar.startOfDay(for: entry.start), default: []].append(entry)
+        }
+        var result = ZoneTimes()
+        for (day, list) in byDay {
+            let figures = ZoneTime.figures(day: day, entries: list, rules: rules, rests: stops, outside: outside, services: services, now: now)
+            result.outside += figures.outside
+            result.withService += figures.withService
+        }
+        return result
+    }
+
     var body: some View {
         let days = self.days
+        let zoneMonth = self.zoneMonth
         let totals = Calc.totals(days)
         let issues = Compliance.issues(entries: entries, marks: marks, rules: rules, rests: stops, days: 400)
             .filter { $0.day >= month && $0.day <= monthEnd }
@@ -70,6 +91,10 @@ struct ReportView: View {
                     if totals.night > 0 {
                         LabeledContent("Horas nocturnas", value: Fmt.hm(totals.night))
                         LabeledContent("Noches trabajadas", value: "\(totals.nightsWorked)")
+                    }
+                    if zoneMonth.outside > 0 {
+                        LabeledContent("Fuera de zona sin servicio", value: Fmt.hm(zoneMonth.outside))
+                        LabeledContent("Pagado sin contar fuera de zona", value: Fmt.hm(max(0, totals.worked - zoneMonth.outside)))
                     }
                     LabeledContent("Esperado", value: Fmt.hm(totals.expected))
                     LabeledContent("Saldo", value: Fmt.signed(totals.balance))
@@ -246,6 +271,7 @@ struct ReportView: View {
             switch stop.kind {
             case "rest": kind = L("Descanso")
             case "work": kind = L("Parada de trabajo")
+            case "service": kind = L("Servicio activo")
             default: kind = L("Parada sin clasificar")
             }
             var text = "\(day) · \(from)–\(to) · \(kind)"

@@ -216,7 +216,12 @@ enum PlaceEvents {
     static func region(id: String, entering: Bool) {
         guard let place = WorkPlaces.load().first(where: { $0.id.uuidString == id }) else { return }
         if place.isZone {
+            #if os(iOS)
+            // El sistema avisa al cruzar el círculo que envuelve la zona; la posición exacta decide si estás dentro.
+            GeofenceManager.shared.evaluateNow()
+            #else
             zone(place, entering: entering)
+            #endif
         } else if entering {
             enter(place: place.name)
         } else {
@@ -224,20 +229,51 @@ enum PlaceEvents {
         }
     }
 
-    /// Zona de trabajo marcada por la empresa: solo se anotan las entradas y salidas durante el turno.
-    static func zone(_ place: WorkPlace, entering: Bool) {
+    /// Con una ubicación nueva, comprueba si estás dentro de alguna zona de trabajo y anota el cambio.
+    /// Cuenta como "dentro" estar en cualquiera de las zonas guardadas.
+    static func evaluateZones(at coordinate: CLLocationCoordinate2D, time: Date = Date()) {
+        let zones = WorkPlaces.load().filter(\.isZone)
+        guard !zones.isEmpty else { return }
+        let now = Date()
+        let when = min(time, now)
+        let current = zones.first { ZoneGeometry.contains($0, lat: coordinate.latitude, lon: coordinate.longitude) }
+        let defaults = UserDefaults.standard
+        let previous = defaults.object(forKey: Prefs.zoneState) as? Int
+        defaults.set(current == nil ? 0 : 1, forKey: Prefs.zoneState)
+        if let current { defaults.set(current.name, forKey: Prefs.zoneLastName) }
+        // La primera lectura solo fija el estado: no se inventa una salida.
+        guard let previous, (previous == 1) != (current != nil) else { return }
+        let name = current?.name ?? (defaults.string(forKey: Prefs.zoneLastName) ?? "")
+        logZone(entering: current != nil, name: name, at: when)
+    }
+
+    /// Zona de trabajo (empresa o propia): solo se anotan las entradas y salidas durante el turno.
+    static func zone(_ place: WorkPlace, entering: Bool, at time: Date = Date()) {
+        UserDefaults.standard.set(entering ? 1 : 0, forKey: Prefs.zoneState)
+        UserDefaults.standard.set(place.name, forKey: Prefs.zoneLastName)
+        logZone(entering: entering, name: place.name, at: time)
+    }
+
+    /// Anota una salida de zona o una vuelta a ella, sin repetir el último movimiento. Devuelve el evento creado.
+    @discardableResult
+    static func logZone(entering: Bool, name: String, at time: Date = Date(), notify: Bool = true) -> BaseEvent? {
         let context = AppContainer.shared.mainContext
-        guard !ClockService.openEntries(context).isEmpty else { return }
-        ClockService.logBaseEvent(context, leaving: !entering, place: place.name, isZone: true)
-        if !entering {
+        guard !ClockService.openEntries(context).isEmpty else { return nil }
+        // Entrar sin haber salido, o salir estando ya fuera, no cambia nada.
+        let outside = ClockService.lastZoneEvent(context)?.leaving ?? false
+        guard outside == entering else { return nil }
+        let event = ClockService.logBaseEvent(context, leaving: !entering, at: time, place: name, isZone: true)
+        if !entering && notify {
             NotificationCoordinator.post(
                 id: "zone-out",
                 title: L("Fuera de la zona de trabajo"),
-                body: LF("Has salido de la zona %@ con el turno abierto.", place.name),
-                category: "",
-                userInfo: [:]
+                body: L("Si estás en un servicio, indícalo para que este rato no cuente como fuera de zona."),
+                category: NotificationKind.zoneOut,
+                userInfo: ["time": time.timeIntervalSince1970]
             )
         }
+        ShiftSync.refresh(context)
+        return event
     }
 
     static func enter(place: String, at time: Date = Date()) {

@@ -104,6 +104,7 @@ enum ExportService {
                 switch stop.kind {
                 case "rest": kind = L("Descanso")
                 case "work": kind = L("Parada de trabajo")
+                case "service": kind = L("Servicio activo")
                 default: kind = L("Parada sin clasificar")
                 }
                 let columns = [

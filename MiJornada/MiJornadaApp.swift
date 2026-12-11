@@ -29,6 +29,9 @@ struct MiJornadaApp: App {
                         CommandRunner.drain(AppContainer.shared.mainContext)
                         PlaceEvents.reconcileStart(AppContainer.shared.mainContext)
                         ShiftSync.refresh(AppContainer.shared.mainContext)
+                        #if os(iOS)
+                        GeofenceManager.shared.evaluateNow()
+                        #endif
                     }
                 }
                 .onOpenURL { url in

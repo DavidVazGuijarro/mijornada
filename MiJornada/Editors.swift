@@ -12,6 +12,7 @@ enum EditTarget: Identifiable {
     case newEntry(Date)
     case newIncident(Date)
     case newBase(Date, leaving: Bool)
+    case newZone(Date, leaving: Bool)
     case newStop(Date, kind: String)
 
     var id: String {
@@ -23,6 +24,7 @@ enum EditTarget: Identifiable {
         case .newEntry(let date): return "new-entry-\(date.timeIntervalSinceReferenceDate)"
         case .newIncident(let date): return "new-incident-\(date.timeIntervalSinceReferenceDate)"
         case .newBase(let date, let leaving): return "new-base-\(leaving)-\(date.timeIntervalSinceReferenceDate)"
+        case .newZone(let date, let leaving): return "new-zone-\(leaving)-\(date.timeIntervalSinceReferenceDate)"
         case .newStop(let date, let kind): return "new-stop-\(kind)-\(date.timeIntervalSinceReferenceDate)"
         }
     }
@@ -40,6 +42,7 @@ struct RecordEditorSheet: View {
         case .newIncident(let date): IncidentEditorView(incident: nil, defaultStart: date)
         case .base(let item): BaseEventEditorView(event: item, defaultTime: item.time, defaultLeaving: item.leaving)
         case .newBase(let date, let leaving): BaseEventEditorView(event: nil, defaultTime: date, defaultLeaving: leaving)
+        case .newZone(let date, let leaving): BaseEventEditorView(event: nil, defaultTime: date, defaultLeaving: leaving, defaultIsZone: true)
         case .stop(let item): StopEditorView(stop: item, defaultStart: item.start, defaultKind: item.kind)
         case .newStop(let date, let kind): StopEditorView(stop: nil, defaultStart: date, defaultKind: kind)
         }
@@ -63,6 +66,9 @@ struct AddRecordMenu: View {
             if vehicleMode {
                 Button { target = .newBase(defaultDate, leaving: false) } label: { Label("Entrada en base", systemImage: "arrow.down.left.circle") }
                 Button { target = .newBase(defaultDate, leaving: true) } label: { Label("Salida de base", systemImage: "arrow.up.right.circle") }
+                Button { target = .newZone(defaultDate, leaving: true) } label: { Label("Salida de la zona", systemImage: "location.slash") }
+                Button { target = .newZone(defaultDate, leaving: false) } label: { Label("Vuelta a la zona", systemImage: "location") }
+                Button { target = .newStop(defaultDate, kind: "service") } label: { Label("Servicio activo", systemImage: "car") }
                 Button { target = .newStop(defaultDate, kind: "pending") } label: { Label("Parada", systemImage: "pause.circle") }
             }
         } label: {
@@ -372,13 +378,13 @@ struct BaseEventEditorView: View {
     @State private var note: String
     @State private var isZone: Bool
 
-    init(event: BaseEvent?, defaultTime: Date, defaultLeaving: Bool) {
+    init(event: BaseEvent?, defaultTime: Date, defaultLeaving: Bool, defaultIsZone: Bool = false) {
         self.event = event
         _leaving = State(initialValue: event?.leaving ?? defaultLeaving)
         _time = State(initialValue: event?.time ?? defaultTime)
-        _place = State(initialValue: event?.place ?? PlaceEvents.defaultBaseName())
+        _place = State(initialValue: event?.place ?? (defaultIsZone ? "" : PlaceEvents.defaultBaseName()))
         _note = State(initialValue: event?.note ?? "")
-        _isZone = State(initialValue: event?.isZone ?? false)
+        _isZone = State(initialValue: event?.isZone ?? defaultIsZone)
     }
 
     var body: some View {
@@ -447,6 +453,8 @@ struct StopEditorView: View {
     @State private var end: Date
     @State private var inProgress: Bool
     @State private var note: String
+    @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
+    private var vehicleMode: Bool { workPlace == "vehicle" }
 
     init(stop: Stop?, defaultStart: Date, defaultKind: String) {
         self.stop = stop
@@ -458,17 +466,24 @@ struct StopEditorView: View {
         _note = State(initialValue: stop?.note ?? "")
     }
 
-    private var otherOpenRest: Bool {
-        ClockService.openStops(context).contains { $0.id != stop?.id }
+    /// Los descansos y los servicios pueden quedar "en curso" (sin fin), pero solo uno de cada.
+    private var canBeOpen: Bool { kind == "rest" || kind == "service" }
+
+    private var otherOpen: Bool {
+        let open = kind == "service" ? ClockService.openServices(context) : ClockService.openStops(context)
+        return open.contains { $0.id != stop?.id }
     }
 
     private var problem: LocalizedStringKey? {
-        if inProgress { return otherOpenRest ? LocalizedStringKey("Ya hay otro descanso en curso.") : nil }
+        if inProgress && canBeOpen {
+            guard otherOpen else { return nil }
+            return kind == "service" ? LocalizedStringKey("Ya hay otro servicio en curso.") : LocalizedStringKey("Ya hay otro descanso en curso.")
+        }
         return end <= start ? LocalizedStringKey("El fin tiene que ser posterior al inicio.") : nil
     }
 
     private var blocksSaving: Bool {
-        if inProgress { return otherOpenRest }
+        if inProgress && canBeOpen { return otherOpen }
         return end <= start
     }
 
@@ -485,19 +500,22 @@ struct StopEditorView: View {
                     Text("Descanso").tag("rest")
                     Text("Trabajo").tag("work")
                     Text("Sin clasificar").tag("pending")
+                    if vehicleMode || kind == "service" {
+                        Text("Servicio activo").tag("service")
+                    }
                 }
                 DatePicker("Inicio", selection: $start, displayedComponents: [.date, .hourAndMinute])
-                if kind == "rest" {
+                if canBeOpen {
                     Toggle("En curso (sin fin)", isOn: $inProgress)
                 }
-                if !(inProgress && kind == "rest") {
+                if !(inProgress && canBeOpen) {
                     DatePicker("Fin", selection: $end, displayedComponents: [.date, .hourAndMinute])
                 }
                 if let problem {
                     Text(problem).font(.caption).foregroundStyle(.red)
                 }
             } footer: {
-                Text("Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí.")
+                Text("Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo también cuenta, y evita que ese rato se anote como fuera de zona.")
             }
             Section {
                 TextField("Nota o motivo (opcional)", text: $note, axis: .vertical)
@@ -513,7 +531,7 @@ struct StopEditorView: View {
     }
 
     private func save() {
-        let open = inProgress && kind == "rest"
+        let open = inProgress && canBeOpen
         if let stop {
             stop.kind = kind
             stop.start = start
@@ -549,6 +567,7 @@ struct StopRow: View {
         switch stop.kind {
         case "rest": return LocalizedStringKey("Descanso")
         case "work": return LocalizedStringKey("Trabajo")
+        case "service": return LocalizedStringKey("Servicio activo")
         default: return LocalizedStringKey("Sin clasificar")
         }
     }

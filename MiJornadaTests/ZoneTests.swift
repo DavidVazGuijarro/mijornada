@@ -1,0 +1,167 @@
+import XCTest
+@testable import MiJornada
+
+final class ZoneTests: XCTestCase {
+    private var calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Madrid")!
+        calendar.firstWeekday = 2
+        return calendar
+    }()
+
+    private func date(_ d: Int, _ h: Int, _ min: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: 2025, month: 10, day: d, hour: h, minute: min))!
+    }
+
+    /// Sin ventana de pago ni descanso fijo: cuenta todo el tramo.
+    private var plainRules: WorkRules {
+        WorkRules(
+            dailyHours: 8, mask: 0b0111110,
+            nightStartMinutes: 22 * 60, nightEndMinutes: 6 * 60,
+            paidFromMinutes: -1, paidToMinutes: -1,
+            breakMinutes: 0, breakCountsAsWork: false
+        )
+    }
+
+    // MARK: - Geometría
+
+    /// Un cuadrilátero irregular sobre Barcelona.
+    private let polygon = [
+        ZonePoint(lat: 41.45, lon: 2.20),
+        ZonePoint(lat: 41.45, lon: 2.10),
+        ZonePoint(lat: 41.36, lon: 2.08),
+        ZonePoint(lat: 41.34, lon: 2.18)
+    ]
+
+    func testPointInsideAndOutsidePolygon() {
+        XCTAssertTrue(ZoneGeometry.contains(polygon, lat: 41.40, lon: 2.15))
+        XCTAssertFalse(ZoneGeometry.contains(polygon, lat: 41.47, lon: 2.15))   // al norte
+        XCTAssertFalse(ZoneGeometry.contains(polygon, lat: 41.40, lon: 2.25))   // al este (Badalona)
+        XCTAssertFalse(ZoneGeometry.contains(polygon, lat: 41.30, lon: 2.15))   // al sur
+    }
+
+    func testCircleZoneUsesRadius() {
+        let place = WorkPlace(name: "Zona", lat: 41.40, lon: 2.15, radius: 5_000, isZone: true)
+        XCTAssertTrue(ZoneGeometry.contains(place, lat: 41.41, lon: 2.16))
+        XCTAssertFalse(ZoneGeometry.contains(place, lat: 41.50, lon: 2.15))
+    }
+
+    func testSetPolygonUsesEnclosingCircle() {
+        var place = WorkPlace(name: "Zona", lat: 0, lon: 0, radius: 100, isZone: true)
+        place.setPolygon(polygon)
+        XCTAssertTrue(place.hasPolygon)
+        for point in polygon {
+            let distance = ZoneGeometry.distance(lat1: place.lat, lon1: place.lon, lat2: point.lat, lon2: point.lon)
+            XCTAssertLessThanOrEqual(distance, place.radius + 1)
+        }
+        XCTAssertTrue(ZoneGeometry.contains(place, lat: 41.40, lon: 2.15))
+    }
+
+    func testPolygonAreaAndUsable() {
+        XCTAssertGreaterThan(ZoneGeometry.area(of: polygon), 50_000_000)
+        XCTAssertTrue(ZoneGeometry.isUsable(polygon))
+        let tiny = [ZonePoint(lat: 41.40, lon: 2.15), ZonePoint(lat: 41.40001, lon: 2.15), ZonePoint(lat: 41.40, lon: 2.15001)]
+        XCTAssertFalse(ZoneGeometry.isUsable(tiny))
+        XCTAssertFalse(ZoneGeometry.isUsable([polygon[0], polygon[1]]))
+    }
+
+    func testSimplifyKeepsShapeAndLimitsPoints() {
+        // Un círculo de 400 puntos se reduce mucho sin perder la forma.
+        let ring = (0..<400).map { index -> ZonePoint in
+            let angle = Double(index) / 400 * 2 * Double.pi
+            return ZonePoint(lat: 41.40 + 0.05 * sin(angle), lon: 2.15 + 0.065 * cos(angle))
+        }
+        let reduced = ZoneGeometry.reduce(ring, maxCount: 40)
+        XCTAssertLessThanOrEqual(reduced.count, 40)
+        XCTAssertGreaterThanOrEqual(reduced.count, 8)
+        XCTAssertTrue(ZoneGeometry.contains(reduced, lat: 41.40, lon: 2.15))
+        XCTAssertFalse(ZoneGeometry.contains(reduced, lat: 41.47, lon: 2.15))
+    }
+
+    func testOldSavedPlacesStillDecode() throws {
+        let json = #"[{"id":"6B29FC40-CA47-4067-B31D-00DD010662DA","name":"Base","lat":41.4,"lon":2.2,"radius":150,"isZone":false}]"#
+        let places = try JSONDecoder().decode([WorkPlace].self, from: Data(json.utf8))
+        XCTAssertEqual(places.count, 1)
+        XCTAssertFalse(places[0].hasPolygon)
+    }
+
+    // MARK: - Tiempo fuera de zona
+
+    func testPeriodsPairLeavesAndReturns() {
+        let marks = [
+            ZoneTime.Mark(time: date(9, 22), leaving: true),
+            ZoneTime.Mark(time: date(9, 23), leaving: false),
+            ZoneTime.Mark(time: date(10, 2), leaving: true)
+        ]
+        let periods = ZoneTime.periods(marks, now: date(10, 3))
+        XCTAssertEqual(periods.count, 2)
+        XCTAssertEqual(periods[0].duration, 3600)
+        XCTAssertEqual(periods[1].duration, 3600)   // sigues fuera: llega hasta ahora
+    }
+
+    func testRepeatedLeavesAndStrayReturnsAreIgnored() {
+        let marks = [
+            ZoneTime.Mark(time: date(9, 21), leaving: false),   // vuelta sin salida
+            ZoneTime.Mark(time: date(9, 22), leaving: true),
+            ZoneTime.Mark(time: date(9, 22, 30), leaving: true),   // salida repetida
+            ZoneTime.Mark(time: date(9, 23), leaving: false)
+        ]
+        let periods = ZoneTime.periods(marks, now: date(10, 3))
+        XCTAssertEqual(periods.count, 1)
+        XCTAssertEqual(periods[0].start, date(9, 22))
+        XCTAssertEqual(periods[0].end, date(9, 23))
+    }
+
+    func testOutsideTimeWithoutServiceIsCounted() {
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 5))
+        let outside = [DateInterval(start: date(9, 23), end: date(10, 0, 30))]
+        let figures = ZoneTime.figures(day: date(9, 0), entries: [entry], rules: plainRules, outside: outside, services: [], now: date(10, 6), calendar: calendar)
+        XCTAssertEqual(figures.outside, 90 * 60)
+        XCTAssertEqual(figures.withService, 0)
+    }
+
+    func testServiceInsideOutsidePeriodIsNotOutsideTime() {
+        // Sales con un pasajero (servicio 23:00-23:40), lo dejas fuera de la zona y vuelves sin servicio hasta las 00:30.
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 5))
+        let outside = [DateInterval(start: date(9, 23), end: date(10, 0, 30))]
+        let services = [DateInterval(start: date(9, 23), end: date(9, 23, 40))]
+        let figures = ZoneTime.figures(day: date(9, 0), entries: [entry], rules: plainRules, outside: outside, services: services, now: date(10, 6), calendar: calendar)
+        XCTAssertEqual(figures.withService, 40 * 60)
+        XCTAssertEqual(figures.outside, 50 * 60)
+    }
+
+    func testRestsInsideOutsidePeriodAreNotCountedTwice() {
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 5))
+        let outside = [DateInterval(start: date(9, 23), end: date(10, 0, 30))]
+        let rest = Stop(start: date(9, 23, 30), end: date(10, 0), kind: "rest")
+        let figures = ZoneTime.figures(day: date(9, 0), entries: [entry], rules: plainRules, rests: [rest], outside: outside, services: [], now: date(10, 6), calendar: calendar)
+        XCTAssertEqual(figures.outside, 60 * 60)   // 90 min fuera menos 30 min de descanso
+    }
+
+    func testOutsideTimeOnlyCountsInsideTheShift() {
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 5))
+        // Sigues fuera cuando acaba el turno: solo cuenta hasta la salida.
+        let outside = [DateInterval(start: date(10, 4), end: date(10, 9))]
+        let figures = ZoneTime.figures(day: date(9, 0), entries: [entry], rules: plainRules, outside: outside, services: [], now: date(10, 10), calendar: calendar)
+        XCTAssertEqual(figures.outside, 60 * 60)
+    }
+
+    func testServiceIntervalsMergeAndUseOnlyServiceStops() {
+        let stops = [
+            Stop(start: date(9, 22), end: date(9, 22, 30), kind: "service"),
+            Stop(start: date(9, 22, 20), end: date(9, 23), kind: "service"),
+            Stop(start: date(9, 21), end: date(9, 21, 30), kind: "rest")
+        ]
+        let merged = ZoneTime.serviceIntervals(stops, now: date(10, 0))
+        XCTAssertEqual(merged.count, 1)
+        XCTAssertEqual(merged[0].duration, 3600)
+    }
+
+    func testServicesDoNotReduceWorkedTime() {
+        // Un servicio no es un descanso: no descuenta nada del tiempo pagado.
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 4))
+        let service = Stop(start: date(9, 22), end: date(9, 23), kind: "service")
+        let figures = Calc.dayFigures(day: date(9, 0), entries: [entry], rules: plainRules, rests: [service], now: date(10, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 8 * 3600)
+    }
+}

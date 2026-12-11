@@ -151,6 +151,12 @@ private struct TodayContent: View {
     private func content(now: Date) -> some View {
         let figures = Calc.dayFigures(day: focusDay, entries: focusEntries, rules: rules, rests: focusStops, now: now, calendar: .current)
         let expected = rules.expected(on: focusDay, mark: focusMark)
+        let zoneTimes = ZoneTime.figures(
+            day: focusDay, entries: focusEntries, rules: rules, rests: focusStops,
+            outside: ZoneTime.periods(recentBase, now: now),
+            services: ZoneTime.serviceIntervals(recentStops, now: now),
+            now: now
+        )
 
         VStack(spacing: 24) {
             Text(headerTitle)
@@ -226,11 +232,14 @@ private struct TodayContent: View {
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 detailLine(figures: figures)
+                zoneSummary(figures: figures, zone: zoneTimes)
             }
 
             clocksSection(now: now)
 
             lateReasonCards
+
+            zoneSection(now: now)
 
             incidentsSection
 
@@ -343,7 +352,7 @@ private struct TodayContent: View {
 
     @ViewBuilder
     private func stopsSection(now: Date) -> some View {
-        let stops = focusStops
+        let stops = focusStops.filter { $0.kind != "service" }
         if !stops.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Paradas largas")
@@ -392,6 +401,103 @@ private struct TodayContent: View {
             .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
         }
     }
+
+    // MARK: - Zona de trabajo y servicios
+
+    private var hasZones: Bool { WorkPlaces.load().contains(where: \.isZone) }
+
+    private var lastZoneEvent: BaseEvent? { recentBase.last(where: \.isZone) }
+    private var isOutsideZone: Bool { lastZoneEvent?.leaving ?? false }
+
+    private var focusServices: [Stop] { focusStops.filter { $0.kind == "service" } }
+
+    @ViewBuilder
+    private func zoneSummary(figures: (worked: TimeInterval, registered: TimeInterval, night: TimeInterval, isOpen: Bool), zone: ZoneTimes) -> some View {
+        if zone.outside > 0 || zone.withService > 0 {
+            VStack(spacing: 2) {
+                Text(LF("Fuera de zona sin servicio: %@", Fmt.hm(zone.outside)))
+                if zone.withService > 0 {
+                    Text(LF("Fuera de zona con servicio: %@", Fmt.hm(zone.withService)))
+                }
+                Text(LF("Pagado sin contar fuera de zona: %@", Fmt.hm(max(0, figures.worked - zone.outside))))
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+    }
+
+    /// Zona de trabajo y servicios activos (modo conductor, con una zona guardada o movimientos de zona).
+    @ViewBuilder
+    private func zoneSection(now: Date) -> some View {
+        let hasMovements = focusBase.contains(where: \.isZone) || !focusServices.isEmpty
+        if isVehicle && (hasZones || hasMovements) {
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Zona de trabajo")
+                    .font(.headline)
+                if isOutsideZone, let since = lastZoneEvent?.time {
+                    Label(LF("Fuera de la zona desde las %@", since.formatted(date: .omitted, time: .shortened)), systemImage: "location.slash")
+                        .font(.callout)
+                        .foregroundStyle(.orange)
+                } else if hasZones {
+                    Label("Dentro de la zona", systemImage: "location")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+                if isWorking {
+                    HStack(spacing: 10) {
+                        Button {
+                            PlaceEvents.logZone(entering: isOutsideZone, name: zoneName, notify: false)
+                        } label: {
+                            Label(isOutsideZone ? LocalizedStringKey("Vuelvo a la zona") : LocalizedStringKey("Salgo de la zona"),
+                                  systemImage: isOutsideZone ? "location" : "location.slash")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(isOutsideZone ? Color.accentColor : Color.gray)
+
+                        Button {
+                            ClockService.toggleService(context)
+                        } label: {
+                            Label(openServices.isEmpty ? LocalizedStringKey("Inicio servicio") : LocalizedStringKey("Fin servicio"),
+                                  systemImage: openServices.isEmpty ? "car" : "car.fill")
+                                .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(openServices.isEmpty ? Color.accentColor : Color.green)
+                    }
+                    Text("Marca los servicios activos: fuera de la zona, ese rato no cuenta como tiempo fuera de zona.")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
+                ForEach(focusServices) { stop in
+                    Button {
+                        target = .stop(stop)
+                    } label: {
+                        HStack {
+                            Label("Servicio activo", systemImage: "car")
+                            Spacer()
+                            Text("\(stop.start.formatted(date: .omitted, time: .shortened)) – \(stop.end.map { $0.formatted(date: .omitted, time: .shortened) } ?? L("en curso"))")
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                        }
+                        .font(.callout)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
+        }
+    }
+
+    private var zoneName: String {
+        let names = WorkPlaces.load().filter(\.isZone).map(\.name)
+        return names.count == 1 ? names[0] : (lastZoneEvent?.place ?? "")
+    }
+
+    private var openServices: [Stop] { recentStops.filter { $0.kind == "service" && $0.end == nil } }
 
     private var focusBase: [BaseEvent] {
         let calendar = Calendar.current

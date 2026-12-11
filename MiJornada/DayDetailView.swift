@@ -210,6 +210,12 @@ struct DayDetailView: View {
     @ViewBuilder
     private var daySummarySection: some View {
         let figures = Calc.dayFigures(day: day, entries: entries, rules: reader.rules, rests: dayRests, now: Date(), calendar: .current)
+        let zone = ZoneTime.figures(
+            day: day, entries: entries, rules: reader.rules, rests: dayRests,
+            outside: ZoneTime.periods(dayBase, now: Date()),
+            services: ZoneTime.serviceIntervals(dayStops, now: Date()),
+            now: Date()
+        )
         Section("Resumen del día") {
             LabeledContent("Registrado", value: Fmt.hm(figures.registered))
             LabeledContent("Pagado", value: Fmt.hm(figures.worked))
@@ -218,6 +224,13 @@ struct DayDetailView: View {
             }
             if figures.registered > figures.worked {
                 LabeledContent("Sin retribuir", value: Fmt.hm(figures.registered - figures.worked))
+            }
+            if zone.outside > 0 || zone.withService > 0 {
+                LabeledContent("Fuera de zona sin servicio", value: Fmt.hm(zone.outside))
+                if zone.withService > 0 {
+                    LabeledContent("Fuera de zona con servicio", value: Fmt.hm(zone.withService))
+                }
+                LabeledContent("Pagado sin contar fuera de zona", value: Fmt.hm(max(0, figures.worked - zone.outside)))
             }
         }
     }
