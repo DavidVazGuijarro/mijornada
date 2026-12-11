@@ -86,6 +86,20 @@ struct ReportView: View {
                     MonthHeader(month: $month) { showPaywall = true }
                 }
 
+                Section {
+                    HeroSummary(
+                        title: "Trabajado (pagado)",
+                        value: Fmt.hm(totals.worked),
+                        items: [
+                            (title: "Esperado", value: Fmt.hm(totals.expected)),
+                            (title: "Saldo", value: Fmt.signed(totals.balance)),
+                            (title: "Días trabajados", value: "\(totals.daysWorked)")
+                        ]
+                    )
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                }
+
                 Section("Resumen") {
                     LabeledContent("Trabajado (pagado)", value: Fmt.hm(totals.worked))
                     if totals.unpaid > 0 {

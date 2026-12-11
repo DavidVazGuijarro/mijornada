@@ -3431,6 +3431,41 @@
         }
       }
     },
+    "Cuánto te corresponde al terminar el contrato." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quant et correspon en acabar el contracte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you are owed when the contract ends."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuánto te corresponde al terminar el contrato."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontratua amaitzean zenbat dagokizun."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canto che corresponde ao rematar o contrato."
+          }
+        }
+      }
+    },
     "Círculo" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4862,6 +4897,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Días pendentes"
+          }
+        }
+      }
+    },
+    "Días que llevas, cuántos te quedan y cuántos te corresponden." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dies que portes, quants et queden i quants et corresponen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Days taken, days left and days you are entitled to."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Días que llevas, cuántos te quedan y cuántos te corresponden."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hartu dituzun egunak, geratzen zaizkizunak eta dagozkizunak."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Días que levas, cantos che quedan e cantos che corresponden."
           }
         }
       }
@@ -11057,6 +11127,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le a túa nómina, comproba as contas e compáraa coas túas horas."
+          }
+        }
+      }
+    },
+    "Lee tus nóminas y comprueba que las cifras cuadran." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Llegeix les teves nòmines i comprova que les xifres quadren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read your payslips and check the figures add up."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee tus nóminas y comprueba que las cifras cuadran."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Irakurri zure nominak eta egiaztatu zifrak bat datozela."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le as túas nóminas e comproba que as cifras cadran."
           }
         }
       }

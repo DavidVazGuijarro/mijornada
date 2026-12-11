@@ -6,6 +6,8 @@ struct RootView: View {
 
     var body: some View {
         shell
+        .tint(MJ.accent)
+        .fontDesign(.rounded)
         .mjSheet(isPresented: $showSetup) {
             ShiftSetupView(isFirstRun: true)
         }

@@ -6,30 +6,33 @@ import SwiftData
 struct CalculatorsView: View {
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            ScrollView {
+                VStack(spacing: 12) {
                     NavigationLink {
                         VacationView()
                     } label: {
-                        Label("Vacaciones", systemImage: "sun.max")
+                        ToolTile(title: "Vacaciones", subtitle: "Días que llevas, cuántos te quedan y cuántos te corresponden.", systemImage: "sun.max", tint: .orange)
                     }
                     NavigationLink {
                         SettlementView()
                     } label: {
-                        Label("Finiquito e indemnización", systemImage: "eurosign.circle")
+                        ToolTile(title: "Finiquito e indemnización", subtitle: "Cuánto te corresponde al terminar el contrato.", systemImage: "eurosign.circle", tint: .green)
                     }
                     NavigationLink {
                         PayslipsView()
                     } label: {
-                        Label("Nóminas", systemImage: "doc.text.magnifyingglass")
+                        ToolTile(title: "Nóminas", subtitle: "Lee tus nóminas y comprueba que las cifras cuadran.", systemImage: "doc.text.magnifyingglass", tint: .indigo)
                     }
-                }
-                Section {
                     Text("Son cálculos orientativos con la regla general. Tu convenio o tu contrato pueden mejorarla, así que compara siempre con tu documentación.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                        .padding(.top, 6)
                 }
+                .buttonStyle(.plain)
+                .padding()
+                .macReadable(640)
             }
+            .mjPageBackground()
             .navigationTitle("Calculadoras")
         }
     }

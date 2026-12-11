@@ -97,6 +97,7 @@ struct CalendarView: View {
                         main(wide: false)
                     }
                 }
+                .mjPageBackground()
                 .navigationTitle("Calendario")
                 .toolbar {
                     ToolbarItem {
@@ -406,7 +407,7 @@ struct CalendarView: View {
             .buttonStyle(.borderedProminent)
         }
         .padding()
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.12)))
+        .mjCardBackground()
     }
 
     private func apply(_ kind: DayKind?, to targets: [Date]) {
@@ -448,11 +449,11 @@ private struct StatTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.caption).foregroundStyle(.secondary)
-            Text(value).font(.title3.weight(.semibold)).monospacedDigit().foregroundStyle(tint)
+            Text(value).font(.title3.weight(.bold)).monospacedDigit().foregroundStyle(tint)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 10).fill(Color.secondary.opacity(0.1)))
+        .padding(12)
+        .mjCardBackground()
     }
 }
 
@@ -533,7 +534,7 @@ private struct DayCell: View {
         .padding(.top, 3)
         .padding(.bottom, 4)
         .frame(maxWidth: .infinity, minHeight: 56)
-        .background(RoundedRectangle(cornerRadius: 8).fill(background))
+        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(background))
         .overlay(alignment: .trailing) {
             if carryOut {
                 Image(systemName: "chevron.right").font(.system(size: 8, weight: .bold)).foregroundStyle(.secondary).padding(.trailing, 1)
