@@ -1,6 +1,7 @@
 import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
+import PDFKit
 
 struct ReportView: View {
     @EnvironmentObject private var pro: ProStore
@@ -22,6 +23,8 @@ struct ReportView: View {
     @State private var exportType: UTType = .pdf
     @State private var exportName = "MiJornada"
     @State private var errorMessage: String?
+    @State private var previewData: Data?
+    @State private var showPreview = true
 
     private var rules: WorkRules { reader.rules }
 
@@ -182,6 +185,25 @@ struct ReportView: View {
                 }
             }
             .navigationTitle("Informe")
+            #if os(macOS)
+            .inspector(isPresented: $showPreview) {
+                PDFPreview(data: previewData)
+                    .inspectorColumnWidth(min: 340, ideal: 460, max: 760)
+            }
+            .toolbar {
+                ToolbarItem {
+                    Button {
+                        previewData = makePDF()
+                        showPreview.toggle()
+                    } label: {
+                        Label("Vista previa", systemImage: "sidebar.trailing")
+                    }
+                }
+            }
+            .task(id: "\(monthStamp)-\(entries.count)-\(marks.count)-\(stops.count)-\(trips.count)-\(reportName)-\(reportCompany)") {
+                previewData = makePDF()
+            }
+            #endif
             .sheet(isPresented: $showPaywall) {
                 PaywallView()
             }
@@ -215,16 +237,7 @@ struct ReportView: View {
             return
         }
         if type == .pdf {
-            let days = self.days
-            guard let data = ExportService.pdf(
-                title: LF("Registro de jornada · %@", monthTitle),
-                worker: reportName.trimmingCharacters(in: .whitespacesAndNewlines),
-                company: reportCompany.trimmingCharacters(in: .whitespacesAndNewlines),
-                rows: pdfRows(days: days),
-                totals: pdfTotals(Calc.totals(days)),
-                incidents: pdfIncidents(),
-                movements: pdfMovements()
-            ) else {
+            guard let data = makePDF() else {
                 errorMessage = L("No se pudo generar el PDF.")
                 return
             }
@@ -235,6 +248,20 @@ struct ReportView: View {
         exportType = type
         exportName = "MiJornada-\(monthStamp)"
         showExporter = true
+    }
+
+    @MainActor
+    private func makePDF() -> Data? {
+        let days = self.days
+        return ExportService.pdf(
+            title: LF("Registro de jornada · %@", monthTitle),
+            worker: reportName.trimmingCharacters(in: .whitespacesAndNewlines),
+            company: reportCompany.trimmingCharacters(in: .whitespacesAndNewlines),
+            rows: pdfRows(days: days),
+            totals: pdfTotals(Calc.totals(days)),
+            incidents: pdfIncidents(),
+            movements: pdfMovements()
+        )
     }
 
     private var monthIncidents: [Incident] {
@@ -366,3 +393,21 @@ struct ReportView: View {
             }
     }
 }
+
+#if os(macOS)
+/// Vista previa del PDF del informe.
+struct PDFPreview: NSViewRepresentable {
+    let data: Data?
+
+    func makeNSView(context: Context) -> PDFView {
+        let view = PDFView()
+        view.autoScales = true
+        view.displayMode = .singlePageContinuous
+        return view
+    }
+
+    func updateNSView(_ view: PDFView, context: Context) {
+        view.document = data.flatMap { PDFDocument(data: $0) }
+    }
+}
+#endif

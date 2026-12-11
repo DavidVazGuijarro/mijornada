@@ -21,7 +21,7 @@ struct MiJornadaApp: App {
     }
 
     var body: some Scene {
-        WindowGroup {
+        WindowGroup(id: "main") {
             RootView()
                 .environmentObject(pro)
                 .onChange(of: scenePhase) {
@@ -43,5 +43,26 @@ struct MiJornadaApp: App {
                 }
         }
         .modelContainer(AppContainer.shared)
+        #if os(macOS)
+        .defaultSize(width: 1180, height: 780)
+        .commands { JornadaCommands() }
+        #endif
+
+        #if os(macOS)
+        MenuBarExtra {
+            MenuBarContent()
+        } label: {
+            MenuBarLabel()
+        }
+        .menuBarExtraStyle(.menu)
+        .modelContainer(AppContainer.shared)
+
+        Settings {
+            SettingsView()
+                .environmentObject(pro)
+                .modelContainer(AppContainer.shared)
+                .frame(width: 600, height: 700)
+        }
+        #endif
     }
 }

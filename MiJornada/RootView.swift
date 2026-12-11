@@ -5,6 +5,23 @@ struct RootView: View {
     @State private var showSetup = false
 
     var body: some View {
+        shell
+        .sheet(isPresented: $showSetup) {
+            ShiftSetupView(isFirstRun: true)
+        }
+        .onAppear {
+            if !onboardingDone { showSetup = true }
+        }
+        #if os(macOS)
+        .frame(minWidth: 860, minHeight: 620)
+        #endif
+    }
+
+    @ViewBuilder
+    private var shell: some View {
+        #if os(macOS)
+        MacRootView()
+        #else
         TabView {
             TodayView()
                 .tabItem { Label("Hoy", systemImage: "clock") }
@@ -17,14 +34,6 @@ struct RootView: View {
             SettingsView()
                 .tabItem { Label("Ajustes", systemImage: "gearshape") }
         }
-        .sheet(isPresented: $showSetup) {
-            ShiftSetupView(isFirstRun: true)
-        }
-        .onAppear {
-            if !onboardingDone { showSetup = true }
-        }
-        #if os(macOS)
-        .frame(minWidth: 520, minHeight: 660)
         #endif
     }
 }

@@ -4,6 +4,8 @@ import SwiftData
 /// Edición de un día: tipo de día (vacaciones, baja, festivo) y todos sus registros, que se pueden corregir o borrar.
 struct DayDetailView: View {
     let day: Date
+    /// Dentro del panel del calendario: sin botón Listo; guarda al cambiar de día.
+    var embedded = false
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -19,7 +21,8 @@ struct DayDetailView: View {
     @AppStorage(Prefs.workPlace) private var workPlace = "fixed"
     @State private var target: EditTarget?
 
-    init(day: Date) {
+    init(day: Date, embedded: Bool = false) {
+        self.embedded = embedded
         let start = Calendar.current.startOfDay(for: day)
         let next = Calendar.current.date(byAdding: .day, value: 1, to: start) ?? start.addingTimeInterval(86_400)
         // Ventana ancha para descansos, paradas y movimientos de turnos de noche; luego se filtra por fichaje.
@@ -190,13 +193,16 @@ struct DayDetailView: View {
             .formStyle(.grouped)
             .navigationTitle(day.formatted(.dateTime.weekday(.wide).day().month(.wide)).firstLetterUppercased)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Listo") {
-                        save()
-                        dismiss()
+                if !embedded {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Listo") {
+                            save()
+                            dismiss()
+                        }
                     }
                 }
             }
+            .onDisappear { if embedded { save() } }
             .sheet(item: $tripSelection) { trip in
                 TripDetailView(trip: trip)
             }

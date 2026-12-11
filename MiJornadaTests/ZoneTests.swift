@@ -254,3 +254,28 @@ final class EarlyStartTests: XCTestCase {
         XCTAssertNil(EarlyStart.check(now: date(10, 22), startMinutes: 19 * 60, rules: rules, mark: .extra, calendar: calendar))
     }
 }
+
+final class DayStatusTests: XCTestCase {
+    private var calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Madrid")!
+        return calendar
+    }()
+
+    private func day(_ d: Int) -> Date { calendar.date(from: DateComponents(year: 2026, month: 12, day: d))! }
+
+    func testStatuses() {
+        // Domingo a jueves se trabaja. Hoy: jueves 10.
+        let rules = WorkRules(dailyHours: 8, mask: 0b0011111)
+        let today = day(10)
+        func summary(_ d: Int, worked: TimeInterval = 0, mark: DayKind? = nil) -> DaySummary {
+            DaySummary(day: day(d), worked: worked, registered: worked, night: 0, expected: 8 * 3600, mark: mark, isOpen: false)
+        }
+        XCTAssertEqual(DayStatus.of(summary(9, worked: 8 * 3600), today: today, rules: rules, calendar: calendar), .worked)
+        XCTAssertEqual(DayStatus.of(summary(8, mark: .vacation), today: today, rules: rules, calendar: calendar), .absence)
+        XCTAssertEqual(DayStatus.of(summary(12, mark: .extra), today: today, rules: rules, calendar: calendar), .extra)
+        XCTAssertEqual(DayStatus.of(summary(14), today: today, rules: rules, calendar: calendar), .pending)   // lunes
+        XCTAssertEqual(DayStatus.of(summary(11), today: today, rules: rules, calendar: calendar), .none)      // viernes
+        XCTAssertEqual(DayStatus.of(summary(7), today: today, rules: rules, calendar: calendar), .none)       // pasado sin trabajo
+    }
+}

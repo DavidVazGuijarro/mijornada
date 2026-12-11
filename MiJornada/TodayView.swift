@@ -130,7 +130,7 @@ private struct TodayContent: View {
                     content(now: timeline.date)
                 }
                 .padding()
-                .frame(maxWidth: 520)
+                .frame(maxWidth: 1040)
                 .frame(maxWidth: .infinity)
             }
             .navigationTitle("Hoy")
@@ -148,6 +148,8 @@ private struct TodayContent: View {
             }
             .onAppear { PlaceEvents.reconcileStart(context) }
             .onReceive(ticker) { _ in PlaceEvents.reconcileStart(context) }
+            .onReceive(NotificationCenter.default.publisher(for: .mjStartShiftDo)) { _ in toggle() }
+            .onReceive(NotificationCenter.default.publisher(for: .mjNewRecordDo)) { _ in target = .newEntry(Date()) }
         }
     }
 
@@ -162,7 +164,7 @@ private struct TodayContent: View {
             now: now
         )
 
-        VStack(spacing: 24) {
+        let primary = VStack(spacing: 24) {
             Text(headerTitle)
                 .font(.title3)
                 .foregroundStyle(.secondary)
@@ -238,7 +240,9 @@ private struct TodayContent: View {
                 detailLine(figures: figures)
                 zoneSummary(figures: figures, zone: zoneTimes)
             }
+        }
 
+        let secondary = VStack(spacing: 24) {
             clocksSection(now: now)
 
             lateReasonCards
@@ -263,6 +267,21 @@ private struct TodayContent: View {
                     Label("Editar el día", systemImage: "pencil")
                 }
             }
+        }
+
+        // Con ventana ancha (Mac, iPad): el botón y el contador a la izquierda y el detalle a la derecha.
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .top, spacing: 36) {
+                primary.frame(width: 400)
+                secondary.frame(maxWidth: .infinity)
+            }
+            .frame(minWidth: 860)
+
+            VStack(spacing: 24) {
+                primary
+                secondary
+            }
+            .frame(maxWidth: 520)
         }
     }
 

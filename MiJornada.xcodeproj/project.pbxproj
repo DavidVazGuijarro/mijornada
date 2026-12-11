@@ -20,6 +20,7 @@
 		94951B12F48E585077DB8FB6 /* Geofence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C17AB6C01E167C748B1940E /* Geofence.swift */; };
 		1FF53322D494282344CB5B88 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05B5343433B8C1D8DB03104 /* Intents.swift */; };
 		FCF0E8DBEDB78BE8717CD0CF /* Loc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F79CA31F30725BD8DE7DC6 /* Loc.swift */; };
+		5B3BEF6EBF5F22D0C959B8BD /* MacShell.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABE79E883FE077140F0D4CDC /* MacShell.swift */; };
 		C8A6E46C905BD27CE9760411 /* MiJornadaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393145891E91ED14BC8AFC6A /* MiJornadaApp.swift */; };
 		B656484D3450F0DDBA615F47 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51BF4F1920CA133BEE19094A /* Models.swift */; };
 		C6FDD6BB36004DDE9A396531 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F981E835385D6EB50BE93 /* Notifications.swift */; };
@@ -75,6 +76,7 @@
 		3C17AB6C01E167C748B1940E /* Geofence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geofence.swift; sourceTree = "<group>"; };
 		A05B5343433B8C1D8DB03104 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
 		32F79CA31F30725BD8DE7DC6 /* Loc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loc.swift; sourceTree = "<group>"; };
+		ABE79E883FE077140F0D4CDC /* MacShell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacShell.swift; sourceTree = "<group>"; };
 		393145891E91ED14BC8AFC6A /* MiJornadaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiJornadaApp.swift; sourceTree = "<group>"; };
 		51BF4F1920CA133BEE19094A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		813F981E835385D6EB50BE93 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
@@ -154,6 +156,7 @@
 				3C17AB6C01E167C748B1940E /* Geofence.swift */,
 				A05B5343433B8C1D8DB03104 /* Intents.swift */,
 				32F79CA31F30725BD8DE7DC6 /* Loc.swift */,
+				ABE79E883FE077140F0D4CDC /* MacShell.swift */,
 				393145891E91ED14BC8AFC6A /* MiJornadaApp.swift */,
 				51BF4F1920CA133BEE19094A /* Models.swift */,
 				813F981E835385D6EB50BE93 /* Notifications.swift */,
@@ -296,6 +299,7 @@
 				94951B12F48E585077DB8FB6 /* Geofence.swift in Sources */,
 				1FF53322D494282344CB5B88 /* Intents.swift in Sources */,
 				FCF0E8DBEDB78BE8717CD0CF /* Loc.swift in Sources */,
+				5B3BEF6EBF5F22D0C959B8BD /* MacShell.swift in Sources */,
 				C8A6E46C905BD27CE9760411 /* MiJornadaApp.swift in Sources */,
 				B656484D3450F0DDBA615F47 /* Models.swift in Sources */,
 				C6FDD6BB36004DDE9A396531 /* Notifications.swift in Sources */,
