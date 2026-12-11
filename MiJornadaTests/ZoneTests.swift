@@ -164,4 +164,34 @@ final class ZoneTests: XCTestCase {
         let figures = Calc.dayFigures(day: date(9, 0), entries: [entry], rules: plainRules, rests: [service], now: date(10, 6), calendar: calendar)
         XCTAssertEqual(figures.worked, 8 * 3600)
     }
+
+    func testReturnToZoneCountsAsWorkOnlyIfMarked() {
+        // Acabas un servicio a las 23:30 fuera de la zona y entras en ella a las 00:30.
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 5))
+        let outside = [DateInterval(start: date(9, 23), end: date(10, 0, 30))]
+        let service = Stop(start: date(9, 23), end: date(9, 23, 30), kind: "service")
+
+        // Sin pulsar "Vuelta a zona de trabajo": la hora del regreso es tiempo fuera de zona.
+        let unmarked = ZoneTime.figures(
+            day: date(9, 0), entries: [entry], rules: plainRules, outside: outside,
+            services: ZoneTime.serviceIntervals([service], now: date(10, 6)), now: date(10, 6), calendar: calendar
+        )
+        XCTAssertEqual(unmarked.outside, 60 * 60)
+
+        // Pulsándola a las 23:35 y llegando a las 00:30: solo cuenta fuera el rato entre el fin del servicio y el botón.
+        let comeback = Stop(start: date(9, 23, 35), end: date(10, 0, 30), kind: "return")
+        let marked = ZoneTime.figures(
+            day: date(9, 0), entries: [entry], rules: plainRules, outside: outside,
+            services: ZoneTime.serviceIntervals([service, comeback], now: date(10, 6)), now: date(10, 6), calendar: calendar
+        )
+        XCTAssertEqual(marked.outside, 5 * 60)
+        XCTAssertEqual(marked.withService, 85 * 60)
+    }
+
+    func testReturnStopsDoNotReduceWorkedTime() {
+        let entry = TimeEntry(start: date(9, 20), end: date(10, 4))
+        let comeback = Stop(start: date(9, 22), end: date(9, 23), kind: "return")
+        let figures = Calc.dayFigures(day: date(9, 0), entries: [entry], rules: plainRules, rests: [comeback], now: date(10, 6), calendar: calendar)
+        XCTAssertEqual(figures.worked, 8 * 3600)
+    }
 }

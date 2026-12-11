@@ -352,7 +352,7 @@ private struct TodayContent: View {
 
     @ViewBuilder
     private func stopsSection(now: Date) -> some View {
-        let stops = focusStops.filter { $0.kind != "service" }
+        let stops = focusStops.filter { $0.kind != "service" && $0.kind != "return" }
         if !stops.isEmpty {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Paradas largas")
@@ -409,7 +409,8 @@ private struct TodayContent: View {
     private var lastZoneEvent: BaseEvent? { recentBase.last(where: \.isZone) }
     private var isOutsideZone: Bool { lastZoneEvent?.leaving ?? false }
 
-    private var focusServices: [Stop] { focusStops.filter { $0.kind == "service" } }
+    private var focusServices: [Stop] { focusStops.filter { $0.kind == "service" || $0.kind == "return" } }
+    private var openReturn: Stop? { recentStops.first { $0.kind == "return" && $0.end == nil } }
 
     @ViewBuilder
     private func zoneSummary(figures: (worked: TimeInterval, registered: TimeInterval, night: TimeInterval, isOpen: Bool), zone: ZoneTimes) -> some View {
@@ -435,9 +436,15 @@ private struct TodayContent: View {
                 Text("Zona de trabajo")
                     .font(.headline)
                 if isOutsideZone, let since = lastZoneEvent?.time {
-                    Label(LF("Fuera de la zona desde las %@", since.formatted(date: .omitted, time: .shortened)), systemImage: "location.slash")
-                        .font(.callout)
-                        .foregroundStyle(.orange)
+                    if let coming = openReturn {
+                        Label(LF("Volviendo a la zona desde las %@. Cuenta como trabajo hasta que llegues.", coming.start.formatted(date: .omitted, time: .shortened)), systemImage: "arrow.uturn.backward")
+                            .font(.callout)
+                            .foregroundStyle(.green)
+                    } else {
+                        Label(LF("Fuera de la zona desde las %@", since.formatted(date: .omitted, time: .shortened)), systemImage: "location.slash")
+                            .font(.callout)
+                            .foregroundStyle(.orange)
+                    }
                 } else if hasZones {
                     Label("Dentro de la zona", systemImage: "location")
                         .font(.callout)
@@ -446,10 +453,15 @@ private struct TodayContent: View {
                 if isWorking {
                     HStack(spacing: 10) {
                         Button {
-                            PlaceEvents.logZone(entering: isOutsideZone, name: zoneName, notify: false)
+                            if !isOutsideZone {
+                                PlaceEvents.logZone(entering: false, name: zoneName, notify: false)
+                            } else if openReturn != nil {
+                                PlaceEvents.logZone(entering: true, name: zoneName, notify: false)
+                            } else {
+                                ClockService.startReturn(context)
+                            }
                         } label: {
-                            Label(isOutsideZone ? LocalizedStringKey("Vuelvo a la zona") : LocalizedStringKey("Salgo de la zona"),
-                                  systemImage: isOutsideZone ? "location" : "location.slash")
+                            Label(zoneButtonTitle, systemImage: zoneButtonSymbol)
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
@@ -465,7 +477,7 @@ private struct TodayContent: View {
                         .buttonStyle(.borderedProminent)
                         .tint(openServices.isEmpty ? Color.accentColor : Color.green)
                     }
-                    Text("Marca los servicios activos: fuera de la zona, ese rato no cuenta como tiempo fuera de zona.")
+                    Text("Marca los servicios y pulsa Vuelta a zona de trabajo al volver: ese rato no cuenta como tiempo fuera de zona. Si no la pulsas, el regreso cuenta como fuera de zona.")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -474,7 +486,8 @@ private struct TodayContent: View {
                         target = .stop(stop)
                     } label: {
                         HStack {
-                            Label("Servicio activo", systemImage: "car")
+                            Label(stop.kind == "return" ? LocalizedStringKey("Regreso a la zona") : LocalizedStringKey("Servicio activo"),
+                                  systemImage: stop.kind == "return" ? "arrow.uturn.backward" : "car")
                             Spacer()
                             Text("\(stop.start.formatted(date: .omitted, time: .shortened)) – \(stop.end.map { $0.formatted(date: .omitted, time: .shortened) } ?? L("en curso"))")
                                 .monospacedDigit()
@@ -490,6 +503,16 @@ private struct TodayContent: View {
             .padding()
             .background(RoundedRectangle(cornerRadius: 12).fill(Color.secondary.opacity(0.1)))
         }
+    }
+
+    private var zoneButtonTitle: LocalizedStringKey {
+        if !isOutsideZone { return LocalizedStringKey("Salgo de la zona") }
+        return openReturn != nil ? LocalizedStringKey("Ya estoy en la zona") : LocalizedStringKey("Vuelta a zona de trabajo")
+    }
+
+    private var zoneButtonSymbol: String {
+        if !isOutsideZone { return "location.slash" }
+        return openReturn != nil ? "location" : "arrow.uturn.backward"
     }
 
     private var zoneName: String {

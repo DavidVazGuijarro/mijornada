@@ -105,6 +105,7 @@ enum ExportService {
                 case "rest": kind = L("Descanso")
                 case "work": kind = L("Parada de trabajo")
                 case "service": kind = L("Servicio activo")
+                case "return": kind = L("Regreso a la zona")
                 default: kind = L("Parada sin clasificar")
                 }
                 let columns = [

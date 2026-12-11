@@ -109,10 +109,35 @@ enum ClockService {
         if let open = openServices(context).first {
             open.end = max(date, open.start)
         } else if !openEntries(context).isEmpty {
+            for item in openReturns(context) { item.end = max(date, item.start) }
             context.insert(Stop(start: date, end: nil, kind: "service"))
         }
         try? context.save()
         ShiftSync.refresh(context)
+    }
+
+    /// Regresos a la zona de trabajo todavía en curso (se pulsó "Vuelta a zona de trabajo" y aún no has llegado).
+    static func openReturns(_ context: ModelContext) -> [Stop] {
+        let descriptor = FetchDescriptor<Stop>(predicate: #Predicate { $0.end == nil && $0.kind == "return" })
+        return (try? context.fetch(descriptor)) ?? []
+    }
+
+    /// "Vuelta a zona de trabajo": termina el servicio en curso y empieza el regreso. Ese regreso cuenta como
+    /// trabajo (no como fuera de zona) hasta que entras en la zona.
+    static func startReturn(_ context: ModelContext, at date: Date = Date()) {
+        guard !openEntries(context).isEmpty, openReturns(context).isEmpty else { return }
+        for service in openServices(context) { service.end = max(date, service.start) }
+        context.insert(Stop(start: date, end: nil, kind: "return"))
+        try? context.save()
+        ShiftSync.refresh(context)
+    }
+
+    /// Cierra los regresos en curso (al entrar en la zona o al acabar el turno).
+    static func closeReturns(_ context: ModelContext, at date: Date) {
+        let open = openReturns(context)
+        guard !open.isEmpty else { return }
+        for item in open { item.end = max(date, item.start) }
+        try? context.save()
     }
 
     /// Último movimiento de zona de trabajo.
@@ -172,7 +197,7 @@ enum ClockService {
         for incident in openIncidents(context) {
             incident.end = max(date, incident.start)
         }
-        for stop in openStops(context) + openServices(context) {
+        for stop in openStops(context) + openServices(context) + openReturns(context) {
             stop.end = max(date, stop.start)
         }
         try? context.save()

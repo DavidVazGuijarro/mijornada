@@ -3816,6 +3816,41 @@
         }
       }
     },
+    "Regreso a la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regreso a la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tornada a la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regreso á zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremura itzultzea"
+          }
+        }
+      }
+    },
     "En curso (sin fin)": {
       "extractionState": "manual",
       "localizations": {
@@ -3851,37 +3886,37 @@
         }
       }
     },
-    "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo también cuenta, y evita que ese rato se anote como fuera de zona.": {
+    "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo o el regreso a la zona de trabajo también cuentan, y evitan que ese rato se anote como fuera de zona.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo también cuenta, y evita que ese rato se anote como fuera de zona."
+            "value": "Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo o el regreso a la zona de trabajo también cuentan, y evitan que ese rato se anote como fuera de zona."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A break does not count as worked time. A work stop (waiting, refuelling...) does. An active service also counts, and stops that time being logged as outside the zone."
+            "value": "A break does not count as worked time. A work stop (waiting, refuelling...) does. An active service or the return to the work zone also count, and stop that time being logged as outside the zone."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un descans no compta com a temps treballat. Una parada de treball (espera, repostatge...) sí. Un servei actiu també compta, i evita que aquest temps s'anoti com a fora de la zona."
+            "value": "Un descans no compta com a temps treballat. Una parada de treball (espera, repostatge...) sí. Un servei actiu o la tornada a la zona de treball també compten, i eviten que aquest temps s'anoti com a fora de la zona."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un descanso non conta como tempo traballado. Unha parada de traballo (espera, repostaxe...) si. Un servizo activo tamén conta, e evita que ese tempo se anote como fóra da zona."
+            "value": "Un descanso non conta como tempo traballado. Unha parada de traballo (espera, repostaxe...) si. Un servizo activo ou o regreso á zona de traballo tamén contan, e evitan que ese tempo se anote como fóra da zona."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atsedenaldia ez da lan-denbora gisa zenbatzen. Lan-geldialdia (itxaronaldia, erregaia hartzea...) bai. Zerbitzu aktiboa ere zenbatzen da, eta denbora hori eremutik kanpo gisa ez idaztea lortzen du."
+            "value": "Atsedenaldia ez da lan-denbora gisa zenbatzen. Lan-geldialdia (itxaronaldia, erregaia hartzea...) bai. Zerbitzu aktiboa edo lan-eremura itzultzea ere zenbatzen dira, eta denbora hori eremutik kanpo gisa ez idaztea lortzen dute."
           }
         }
       }
@@ -4337,6 +4372,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Beste zerbitzu bat martxan dago jada."
+          }
+        }
+      }
+    },
+    "Ya hay otro regreso en curso.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya hay otro regreso en curso."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is already another return in progress."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja hi ha una altra tornada en curs."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xa hai outro regreso en curso."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste itzulera bat martxan dago jada."
           }
         }
       }
@@ -15261,37 +15331,37 @@
         }
       }
     },
-    "Marca los servicios activos: fuera de la zona, ese rato no cuenta como tiempo fuera de zona.": {
+    "Marca los servicios y pulsa Vuelta a zona de trabajo al volver: ese rato no cuenta como tiempo fuera de zona. Si no la pulsas, el regreso cuenta como fuera de zona.": {
       "extractionState": "manual",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marca los servicios activos: fuera de la zona, ese rato no cuenta como tiempo fuera de zona."
+            "value": "Marca los servicios y pulsa Vuelta a zona de trabajo al volver: ese rato no cuenta como tiempo fuera de zona. Si no la pulsas, el regreso cuenta como fuera de zona."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mark your active services: outside the zone, that time does not count as time outside the zone."
+            "value": "Mark your services and press Return to work zone when you head back: that time does not count as time outside the zone. If you do not press it, the trip back counts as outside the zone."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marca els serveis actius: fora de la zona, aquest temps no compta com a temps fora de la zona."
+            "value": "Marca els serveis i prem Tornada a zona de treball en tornar: aquest temps no compta com a temps fora de la zona. Si no la prems, el regrés compta com a fora de la zona."
           }
         },
         "gl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Marca os servizos activos: fóra da zona, ese tempo non conta como tempo fóra da zona."
+            "value": "Marca os servizos e preme Volta á zona de traballo ao volver: ese tempo non conta como tempo fóra da zona. Se non a premes, o regreso conta como fóra da zona."
           }
         },
         "eu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Markatu zerbitzu aktiboak: eremutik kanpo, denbora hori ez da eremutik kanpoko denbora gisa zenbatzen."
+            "value": "Markatu zerbitzuak eta sakatu Lan-eremura itzultzea itzultzean: denbora hori ez da eremutik kanpoko denbora gisa zenbatzen. Sakatzen ez baduzu, itzulera eremutik kanpo gisa zenbatzen da."
           }
         }
       }
@@ -15786,6 +15856,41 @@
         }
       }
     },
+    "Volviendo a la zona desde las %@. Cuenta como trabajo hasta que llegues.": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volviendo a la zona desde las %@. Cuenta como trabajo hasta que llegues."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heading back to the zone since %@. It counts as work until you arrive."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tornant a la zona des de les %@. Compta com a feina fins que arribis."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volvendo á zona desde as %@. Conta como traballo ata que cheges."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremura itzultzen %@(e)tatik. Lana bezala zenbatzen da iritsi arte."
+          }
+        }
+      }
+    },
     "Fuera de la zona desde las %@": {
       "extractionState": "manual",
       "localizations": {
@@ -16206,76 +16311,6 @@
         }
       }
     },
-    "Vuelvo a la zona": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vuelvo a la zona"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Back in the zone"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Torno a la zona"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Volvo á zona"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eremura itzultzen naiz"
-          }
-        }
-      }
-    },
-    "Salgo de la zona": {
-      "extractionState": "manual",
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salgo de la zona"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leaving the zone"
-          }
-        },
-        "ca": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Surto de la zona"
-          }
-        },
-        "gl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Saio da zona"
-          }
-        },
-        "eu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eremutik irteten naiz"
-          }
-        }
-      }
-    },
     "Inicio servicio": {
       "extractionState": "manual",
       "localizations": {
@@ -16342,6 +16377,111 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zerbitzuaren amaiera"
+          }
+        }
+      }
+    },
+    "Salgo de la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salgo de la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leaving the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surto de la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saio da zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremutik irteten naiz"
+          }
+        }
+      }
+    },
+    "Ya estoy en la zona": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya estoy en la zona"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm back in the zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja sóc a la zona"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xa estou na zona"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eremuan nago jada"
+          }
+        }
+      }
+    },
+    "Vuelta a zona de trabajo": {
+      "extractionState": "manual",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelta a zona de trabajo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to work zone"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tornada a zona de treball"
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volta á zona de traballo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lan-eremura itzultzea"
           }
         }
       }

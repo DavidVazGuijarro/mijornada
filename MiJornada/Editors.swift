@@ -467,17 +467,26 @@ struct StopEditorView: View {
     }
 
     /// Los descansos y los servicios pueden quedar "en curso" (sin fin), pero solo uno de cada.
-    private var canBeOpen: Bool { kind == "rest" || kind == "service" }
+    private var canBeOpen: Bool { kind == "rest" || kind == "service" || kind == "return" }
 
     private var otherOpen: Bool {
-        let open = kind == "service" ? ClockService.openServices(context) : ClockService.openStops(context)
+        let open: [Stop]
+        switch kind {
+        case "service": open = ClockService.openServices(context)
+        case "return": open = ClockService.openReturns(context)
+        default: open = ClockService.openStops(context)
+        }
         return open.contains { $0.id != stop?.id }
     }
 
     private var problem: LocalizedStringKey? {
         if inProgress && canBeOpen {
             guard otherOpen else { return nil }
-            return kind == "service" ? LocalizedStringKey("Ya hay otro servicio en curso.") : LocalizedStringKey("Ya hay otro descanso en curso.")
+            switch kind {
+            case "service": return LocalizedStringKey("Ya hay otro servicio en curso.")
+            case "return": return LocalizedStringKey("Ya hay otro regreso en curso.")
+            default: return LocalizedStringKey("Ya hay otro descanso en curso.")
+            }
         }
         return end <= start ? LocalizedStringKey("El fin tiene que ser posterior al inicio.") : nil
     }
@@ -500,8 +509,9 @@ struct StopEditorView: View {
                     Text("Descanso").tag("rest")
                     Text("Trabajo").tag("work")
                     Text("Sin clasificar").tag("pending")
-                    if vehicleMode || kind == "service" {
+                    if vehicleMode || kind == "service" || kind == "return" {
                         Text("Servicio activo").tag("service")
+                        Text("Regreso a la zona").tag("return")
                     }
                 }
                 DatePicker("Inicio", selection: $start, displayedComponents: [.date, .hourAndMinute])
@@ -515,7 +525,7 @@ struct StopEditorView: View {
                     Text(problem).font(.caption).foregroundStyle(.red)
                 }
             } footer: {
-                Text("Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo también cuenta, y evita que ese rato se anote como fuera de zona.")
+                Text("Un descanso no cuenta como tiempo trabajado. Una parada de trabajo (espera, repostaje...) sí. Un servicio activo o el regreso a la zona de trabajo también cuentan, y evitan que ese rato se anote como fuera de zona.")
             }
             Section {
                 TextField("Nota o motivo (opcional)", text: $note, axis: .vertical)
@@ -568,6 +578,7 @@ struct StopRow: View {
         case "rest": return LocalizedStringKey("Descanso")
         case "work": return LocalizedStringKey("Trabajo")
         case "service": return LocalizedStringKey("Servicio activo")
+        case "return": return LocalizedStringKey("Regreso a la zona")
         default: return LocalizedStringKey("Sin clasificar")
         }
     }

@@ -259,6 +259,8 @@ enum PlaceEvents {
     static func logZone(entering: Bool, name: String, at time: Date = Date(), notify: Bool = true) -> BaseEvent? {
         let context = AppContainer.shared.mainContext
         guard !ClockService.openEntries(context).isEmpty else { return nil }
+        // Al llegar a la zona termina el regreso que se hubiera marcado.
+        if entering { ClockService.closeReturns(context, at: time) }
         // Entrar sin haber salido, o salir estando ya fuera, no cambia nada.
         let outside = ClockService.lastZoneEvent(context)?.leaving ?? false
         guard outside == entering else { return nil }

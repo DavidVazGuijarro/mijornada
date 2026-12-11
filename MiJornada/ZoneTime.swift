@@ -4,7 +4,8 @@ import Foundation
 ///
 /// Algunas empresas (por ejemplo, las de VTC) no cuentan como trabajo el tiempo que estás fuera de la zona que
 /// te marcan y sin un servicio activo. Aquí se mide siempre, y los servicios (que se anotan como paradas de
-/// tipo "service") se descuentan del tiempo fuera de zona porque ese rato sí es trabajo.
+/// tipo "service") y los regresos a la zona (de tipo "return") se descuentan del tiempo fuera de zona porque ese
+/// rato sí es trabajo. Si acabas un servicio y no marcas la vuelta a la zona, ese trayecto cuenta como fuera.
 struct ZoneTimes: Equatable {
     /// Fuera de zona y sin servicio activo.
     var outside: TimeInterval = 0
@@ -39,9 +40,10 @@ enum ZoneTime {
         periods(events.filter(\.isZone).map { Mark(time: $0.time, leaving: $0.leaving) }, now: now)
     }
 
-    /// Servicios activos (paradas de tipo "service") fusionados. Uno en curso llega hasta `now`.
+    /// Tramos que no cuentan como fuera de zona aunque estés fuera: servicios activos y regresos a la zona
+    /// ("Vuelta a zona de trabajo"), fusionados. Uno en curso llega hasta `now`.
     static func serviceIntervals(_ stops: [Stop], now: Date) -> [DateInterval] {
-        merge(stops.filter { $0.kind == "service" }.map { DateInterval(start: $0.start, end: max($0.end ?? now, $0.start)) })
+        merge(stops.filter { $0.kind == "service" || $0.kind == "return" }.map { DateInterval(start: $0.start, end: max($0.end ?? now, $0.start)) })
     }
 
     /// Último movimiento de zona: `true` si estás fuera.
