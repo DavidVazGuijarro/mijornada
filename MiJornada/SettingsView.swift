@@ -103,6 +103,18 @@ struct SettingsView: View {
 
                 #if os(iOS)
                 autoClockSection
+                #else
+                Section {
+                    NavigationLink {
+                        PlacesView()
+                    } label: {
+                        Label("Bases y zonas", systemImage: "mappin.and.ellipse")
+                    }
+                } header: {
+                    Text("Zonas de trabajo")
+                } footer: {
+                    Text("Dibuja tu base y la zona de trabajo en un mapa. La vigilancia automática solo funciona en el iPhone.")
+                }
                 #endif
 
                 Section {

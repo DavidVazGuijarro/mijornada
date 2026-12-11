@@ -14,8 +14,12 @@ final class ProStore: ObservableObject {
 
     private var updatesTask: Task<Void, Never>?
 
+    /// Fase de pruebas: todo desbloqueado. Poner a `false` para volver a separar lo gratuito de lo Pro.
+    /// Lo que se compra de verdad se sigue guardando aparte, así que la sincronización con iCloud solo se activa con una compra real.
+    static let everythingFree = true
+
     init() {
-        isPro = UserDefaults.standard.bool(forKey: Prefs.isProCached)
+        isPro = UserDefaults.standard.bool(forKey: Prefs.isProCached) || Self.everythingFree
         updatesTask = Task { [weak self] in
             for await result in StoreKit.Transaction.updates {
                 await self?.handle(result)
@@ -109,7 +113,7 @@ final class ProStore: ObservableObject {
         #if DEBUG
         let value = value || UserDefaults.standard.bool(forKey: Self.debugForceKey)
         #endif
-        isPro = value
+        isPro = value || Self.everythingFree
         UserDefaults.standard.set(value, forKey: Prefs.isProCached)
     }
 }

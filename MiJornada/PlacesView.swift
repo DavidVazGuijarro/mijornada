@@ -1,4 +1,3 @@
-#if os(iOS)
 import SwiftUI
 import MapKit
 import CoreLocation
@@ -51,12 +50,19 @@ struct PlacesView: View {
                 Text("Se pueden vigilar hasta 20 lugares. El sistema tarda uno o dos minutos en avisar y no es exacto en zonas pequeñas.")
             }
 
+            #if os(iOS)
             Section {
                 Toggle("Seguimiento preciso durante el turno", isOn: $preciseTracking)
                     .onChange(of: preciseTracking) { GeofenceManager.shared.syncTracking() }
             } footer: {
                 Text("Para zonas de trabajo dibujadas. Con un turno abierto, la ubicación se comprueba con frecuencia para anotar la hora de entrada y salida de la zona con más exactitud. Gasta más batería y necesita el permiso Siempre. Solo se guarda la hora de cada cruce, nunca tu recorrido.")
             }
+            #else
+            Section {
+            } footer: {
+                Text("Aquí puedes dibujar las zonas en un mapa grande. La vigilancia de entradas y salidas funciona en el iPhone: para llevar las zonas allí, exporta una copia de seguridad desde Ajustes e impórtala en el iPhone.")
+            }
+            #endif
         }
         .navigationTitle("Bases y zonas")
         .toolbar {
@@ -90,7 +96,9 @@ struct PlacesView: View {
 
     private func persist() {
         WorkPlaces.save(places)
+        #if os(iOS)
         GeofenceManager.shared.resumeIfNeeded()
+        #endif
     }
 }
 
@@ -186,6 +194,7 @@ private struct PlaceEditor: View {
                         ZonePreviewMap(place: place)
                             .listRowInsets(EdgeInsets())
                     }
+                    #if os(iOS)
                     Button {
                         GeofenceManager.shared.currentLocation { coordinate in
                             if let coordinate {
@@ -200,6 +209,7 @@ private struct PlaceEditor: View {
                     } label: {
                         Label("Usar mi ubicación actual", systemImage: "location")
                     }
+                    #endif
 
                     HStack {
                         TextField("Buscar una dirección", text: $query)
@@ -233,7 +243,7 @@ private struct PlaceEditor: View {
                 }
             }
             .formStyle(.grouped)
-            .fullScreenCover(isPresented: $showDraw) {
+            .zoneDrawCover(isPresented: $showDraw) {
                 ZoneDrawView(
                     initial: place.polygon ?? [],
                     hint: hasLocation ? CLLocationCoordinate2D(latitude: place.lat, longitude: place.lon) : nil
@@ -281,4 +291,17 @@ private struct PlaceEditor: View {
         }
     }
 }
-#endif
+
+extension View {
+    /// Pantalla completa en iPhone; hoja grande en el Mac.
+    @ViewBuilder
+    func zoneDrawCover<Content: View>(isPresented: Binding<Bool>, @ViewBuilder content: @escaping () -> Content) -> some View {
+        #if os(iOS)
+        fullScreenCover(isPresented: isPresented, content: content)
+        #else
+        sheet(isPresented: isPresented) {
+            content().frame(minWidth: 820, minHeight: 620)
+        }
+        #endif
+    }
+}

@@ -1296,6 +1296,41 @@
         }
       }
     },
+    "Aquí puedes dibujar las zonas en un mapa grande. La vigilancia de entradas y salidas funciona en el iPhone: para llevar las zonas allí, exporta una copia de seguridad desde Ajustes e impórtala en el iPhone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí pots dibuixar les zones en un mapa gran. La vigilància d'entrades i sortides funciona a l'iPhone: per portar-hi les zones, exporta una còpia de seguretat des d'Ajustos i importa-la a l'iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Here you can draw zones on a large map. Entry and exit monitoring works on the iPhone: to take the zones there, export a backup from Settings and import it on the iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí puedes dibujar las zonas en un mapa grande. La vigilancia de entradas y salidas funciona en el iPhone: para llevar las zonas allí, exporta una copia de seguridad desde Ajustes e impórtala en el iPhone."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hemen eremuak mapa handi batean marraz ditzakezu. Sarreren eta irteeren zaintzak iPhonean funtzionatzen du: eremuak hara eramateko, esportatu babeskopia bat Ezarpenetatik eta inportatu iPhonean."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí podes debuxar as zonas nun mapa grande. A vixilancia de entradas e saídas funciona no iPhone: para levar as zonas alí, exporta unha copia de seguranza desde Axustes e impórtaa no iPhone."
+          }
+        }
+      }
+    },
     "Así queda tu turno" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4302,6 +4337,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Debuxa o contorno co dedo. Ao soltar péchase a zona. Preme Mover mapa para desprazarte."
+          }
+        }
+      }
+    },
+    "Dibuja tu base y la zona de trabajo en un mapa. La vigilancia automática solo funciona en el iPhone." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibuixa la teva base i la zona de treball en un mapa. La vigilància automàtica només funciona a l'iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Draw your base and work zone on a map. Automatic monitoring only works on the iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibuja tu base y la zona de trabajo en un mapa. La vigilancia automática solo funciona en el iPhone."
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marraztu zure basea eta lan-eremua mapa batean. Zaintza automatikoak iPhonean bakarrik funtzionatzen du."
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Debuxa a túa base e a zona de traballo nun mapa. A vixilancia automática só funciona no iPhone."
           }
         }
       }
@@ -20262,6 +20332,41 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zona de traballo: a área onde traballas, por exemplo a que che marca a empresa. Anótanse as túas entradas e saídas durante a quenda e o tempo que pasas fóra."
+          }
+        }
+      }
+    },
+    "Zonas de trabajo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ca" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zones de treball"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work zones"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonas de trabajo"
+          }
+        },
+        "eu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lan-eremuak"
+          }
+        },
+        "gl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zonas de traballo"
           }
         }
       }

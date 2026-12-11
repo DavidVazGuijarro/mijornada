@@ -1,4 +1,3 @@
-#if os(iOS)
 import SwiftUI
 import MapKit
 import CoreLocation
@@ -99,7 +98,9 @@ struct ZoneDrawView: View {
             .safeAreaInset(edge: .top) { searchBar }
             .safeAreaInset(edge: .bottom) { controls }
             .navigationTitle("Dibujar la zona")
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancelar") { dismiss() }
@@ -279,4 +280,3 @@ struct ZonePreviewMap: View {
         )
     }
 }
-#endif

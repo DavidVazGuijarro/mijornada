@@ -40,6 +40,8 @@ struct BackupFile: Codable {
     var baseEvents: [BaseDTO] = []
     var stops: [StopDTO] = []
     var trips: [TripDTO]? = nil
+    /// Bases y zonas de trabajo (para llevarlas de un dispositivo a otro).
+    var places: [WorkPlace]? = nil
     var payslips: [PayslipDTO] = []
     /// Ajustes (horario, turno, lugares...) en texto.
     var settings: [String: String] = [:]
@@ -115,6 +117,7 @@ enum Backup {
         file.stops = try context.fetch(FetchDescriptor<Stop>()).map {
             .init(id: $0.id, start: $0.start, end: $0.end, kind: $0.kind, note: $0.note)
         }
+        file.places = WorkPlaces.load()
         file.trips = try context.fetch(FetchDescriptor<Trip>()).map {
             .init(id: $0.id, start: $0.start, end: $0.end, note: $0.note, route: $0.routeData)
         }
@@ -176,6 +179,17 @@ enum Backup {
             item.id = dto.id
             context.insert(item)
             added += 1
+        }
+        var places = WorkPlaces.load()
+        for place in file.places ?? [] where !places.contains(where: { $0.id == place.id }) {
+            places.append(place)
+            added += 1
+        }
+        if let imported = file.places, !imported.isEmpty {
+            WorkPlaces.save(places)
+            #if os(iOS)
+            GeofenceManager.shared.resumeIfNeeded()
+            #endif
         }
         let tripIDs = Set(try context.fetch(FetchDescriptor<Trip>()).map(\.id))
         for dto in file.trips ?? [] where !tripIDs.contains(dto.id) {
