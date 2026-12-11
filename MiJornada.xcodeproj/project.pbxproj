@@ -27,6 +27,7 @@
 		0D196E6472FD5A55B394EA62 /* PayslipTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81CA2E56EDDD77E4A509AB84 /* PayslipTextExtractor.swift */; };
 		B6B86D3D6AD0112E31A4F13D /* PayslipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B9B1F61BDC9B3541C3764 /* PayslipsView.swift */; };
 		0B6AD2AFBF738D0FC1C9CD4A /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */; };
+		BE95DCC1BE685FF2AC470A87 /* PlaceEvents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6FC55CB9810863151CCBC1 /* PlaceEvents.swift */; };
 		D40DBFC32DAB5350CF9FCB08 /* PlacesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 937818AB35DEC43E2508F175 /* PlacesView.swift */; };
 		4E2829C714C7D3ECC72F718C /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505DE49A7CA3F5F01401BF80 /* ProStore.swift */; };
 		3DE461764470A4664756E9AA /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022BF465E7599C868105B144 /* Reminders.swift */; };
@@ -40,6 +41,7 @@
 		63A027C60BACA59704CA10DE /* ShiftSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81CC3E7EF0AF598CED6287A5 /* ShiftSetupView.swift */; };
 		25F34815DD176247D8EEF671 /* ShiftSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7FBCC1367451AD29E88178 /* ShiftSnapshot.swift */; };
 		D8CD796243F75E89E31AEC3A /* ShiftSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF8F35072853A8C56651810 /* ShiftSync.swift */; };
+		9E1A4301B467C04EF41A31DD /* SimulationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08840798CB3DB7D66A9BF74A /* SimulationView.swift */; };
 		72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC0E3BE7ACAE962979A069A /* TodayView.swift */; };
 		FB0CE19D5350404DEAC50FD1 /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */; };
 		A54E9DB02C00724FCC0BBF82 /* WorkPlaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */; };
@@ -72,6 +74,7 @@
 		81CA2E56EDDD77E4A509AB84 /* PayslipTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayslipTextExtractor.swift; sourceTree = "<group>"; };
 		9F8B9B1F61BDC9B3541C3764 /* PayslipsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayslipsView.swift; sourceTree = "<group>"; };
 		82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		9B6FC55CB9810863151CCBC1 /* PlaceEvents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceEvents.swift; sourceTree = "<group>"; };
 		937818AB35DEC43E2508F175 /* PlacesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlacesView.swift; sourceTree = "<group>"; };
 		505DE49A7CA3F5F01401BF80 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
 		022BF465E7599C868105B144 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
@@ -85,6 +88,7 @@
 		81CC3E7EF0AF598CED6287A5 /* ShiftSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSetupView.swift; sourceTree = "<group>"; };
 		5E7FBCC1367451AD29E88178 /* ShiftSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSnapshot.swift; sourceTree = "<group>"; };
 		EEF8F35072853A8C56651810 /* ShiftSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSync.swift; sourceTree = "<group>"; };
+		08840798CB3DB7D66A9BF74A /* SimulationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimulationView.swift; sourceTree = "<group>"; };
 		2BC0E3BE7ACAE962979A069A /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
 		AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkPlaces.swift; sourceTree = "<group>"; };
@@ -141,6 +145,7 @@
 				81CA2E56EDDD77E4A509AB84 /* PayslipTextExtractor.swift */,
 				9F8B9B1F61BDC9B3541C3764 /* PayslipsView.swift */,
 				82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */,
+				9B6FC55CB9810863151CCBC1 /* PlaceEvents.swift */,
 				937818AB35DEC43E2508F175 /* PlacesView.swift */,
 				505DE49A7CA3F5F01401BF80 /* ProStore.swift */,
 				022BF465E7599C868105B144 /* Reminders.swift */,
@@ -154,6 +159,7 @@
 				81CC3E7EF0AF598CED6287A5 /* ShiftSetupView.swift */,
 				5E7FBCC1367451AD29E88178 /* ShiftSnapshot.swift */,
 				EEF8F35072853A8C56651810 /* ShiftSync.swift */,
+				08840798CB3DB7D66A9BF74A /* SimulationView.swift */,
 				2BC0E3BE7ACAE962979A069A /* TodayView.swift */,
 				AB242D2ECAABE3B984BA7073 /* WatchBridge.swift */,
 				FF5AFAA2C3EF36C8CDD8BBF8 /* WorkPlaces.swift */,
@@ -273,6 +279,7 @@
 				0D196E6472FD5A55B394EA62 /* PayslipTextExtractor.swift in Sources */,
 				B6B86D3D6AD0112E31A4F13D /* PayslipsView.swift in Sources */,
 				0B6AD2AFBF738D0FC1C9CD4A /* PaywallView.swift in Sources */,
+				BE95DCC1BE685FF2AC470A87 /* PlaceEvents.swift in Sources */,
 				D40DBFC32DAB5350CF9FCB08 /* PlacesView.swift in Sources */,
 				4E2829C714C7D3ECC72F718C /* ProStore.swift in Sources */,
 				3DE461764470A4664756E9AA /* Reminders.swift in Sources */,
@@ -286,6 +293,7 @@
 				63A027C60BACA59704CA10DE /* ShiftSetupView.swift in Sources */,
 				25F34815DD176247D8EEF671 /* ShiftSnapshot.swift in Sources */,
 				D8CD796243F75E89E31AEC3A /* ShiftSync.swift in Sources */,
+				9E1A4301B467C04EF41A31DD /* SimulationView.swift in Sources */,
 				72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */,
 				FB0CE19D5350404DEAC50FD1 /* WatchBridge.swift in Sources */,
 				A54E9DB02C00724FCC0BBF82 /* WorkPlaces.swift in Sources */,

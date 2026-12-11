@@ -159,6 +159,18 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
 
+                #if DEBUG
+                Section {
+                    NavigationLink {
+                        SimulationView()
+                    } label: {
+                        Label("Simulación (solo desarrollo)", systemImage: "wand.and.stars")
+                    }
+                } footer: {
+                    Text("Solo aparece en compilaciones de desarrollo.")
+                }
+                #endif
+
                 Section("Aviso") {
                     Text("Mi Jornada es un registro personal. Las cifras son estimaciones orientativas y no sustituyen el registro de la empresa ni el asesoramiento de un profesional.")
                         .font(.footnote)

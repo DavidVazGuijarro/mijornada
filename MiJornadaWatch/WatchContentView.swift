@@ -65,3 +65,14 @@ struct WatchContentView: View {
         return "\(total / 3600):\(m < 10 ? "0" : "")\(m):\(s < 10 ? "0" : "")\(s)"
     }
 }
+
+#Preview("Trabajando") {
+    let model = WatchModel()
+    model.snapshot.isWorking = true
+    model.snapshot.start = .now.addingTimeInterval(-2 * 3600)
+    return WatchContentView().environmentObject(model)
+}
+
+#Preview("Sin turno") {
+    WatchContentView().environmentObject(WatchModel())
+}

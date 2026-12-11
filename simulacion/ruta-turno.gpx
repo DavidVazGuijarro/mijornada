@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ruta de ejemplo para el simulador: sales de la base, conduces, haces una parada larga y vuelves. -->
+<gpx version="1.1" creator="Mi Jornada" xmlns="http://www.topografix.com/GPX/1/1">
+  <rte>
+    <name>Turno de noche</name>
+    <rtept lat="41.4502" lon="2.2474"><name>base</name></rtept>
+    <rtept lat="41.4380" lon="2.2330"><name>ruta</name></rtept>
+    <rtept lat="41.4200" lon="2.2150"><name>ruta</name></rtept>
+    <rtept lat="41.4047" lon="2.2020"><name>parada</name></rtept>
+    <rtept lat="41.4200" lon="2.2150"><name>ruta</name></rtept>
+    <rtept lat="41.4380" lon="2.2330"><name>ruta</name></rtept>
+    <rtept lat="41.4502" lon="2.2474"><name>base</name></rtept>
+  </rte>
+</gpx>
