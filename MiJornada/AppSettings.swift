@@ -1,0 +1,80 @@
+import SwiftUI
+
+/// Claves de UserDefaults / @AppStorage.
+enum Prefs {
+    static let dailyHours = "dailyHours"
+    static let workingMask = "workingMask"
+    static let reminderInOn = "reminderInOn"
+    static let reminderInMinutes = "reminderInMinutes"
+    static let reminderOutOn = "reminderOutOn"
+    static let reminderOutMinutes = "reminderOutMinutes"
+    static let isProCached = "isProCached"
+
+    // Horario y turnos (todo en minutos desde medianoche)
+    static let shiftStart = "shiftStart"
+    static let shiftEnd = "shiftEnd"
+    /// -1 = te pagan lo mismo que registras.
+    static let paidFrom = "paidFrom"
+    static let paidTo = "paidTo"
+    static let breakMinutes = "breakMinutes"
+    static let breakCounts = "breakCounts"
+    static let nightStart = "nightStart"
+    static let nightEnd = "nightEnd"
+    static let onboardingDone = "onboardingDone"
+    static let smartExit = "smartExit"
+    static let geofenceOn = "geofenceOn"
+    static let geoLat = "geoLat"
+    static let geoLon = "geoLon"
+    static let geoRadius = "geoRadius"
+    static let reportName = "reportName"
+    static let reportCompany = "reportCompany"
+    static let contractTemporary = "contractTemporary"
+
+    // Calculadoras
+    static let vacationAnnualDays = "vacationAnnualDays"
+    static let vacationUnit = "vacationUnit"
+    /// Inicio de contrato como `timeIntervalSinceReferenceDate`; 0 = sin indicar.
+    static let contractStart = "contractStart"
+    static let annualGross = "annualGross"
+    static let payments = "payments"
+}
+
+/// Agrupa los ajustes de jornada para que las vistas se actualicen cuando cambian.
+/// Uso: `private let reader = RulesReader()` y `reader.rules`.
+struct RulesReader: DynamicProperty {
+    @AppStorage(Prefs.dailyHours) private var dailyHours: Double = 8
+    @AppStorage(Prefs.workingMask) private var mask: Int = WorkRules.defaultMask
+    @AppStorage(Prefs.nightStart) private var nightStart: Int = 22 * 60
+    @AppStorage(Prefs.nightEnd) private var nightEnd: Int = 6 * 60
+    @AppStorage(Prefs.paidFrom) private var paidFrom: Int = -1
+    @AppStorage(Prefs.paidTo) private var paidTo: Int = -1
+    @AppStorage(Prefs.breakMinutes) private var breakMinutes: Int = 0
+    @AppStorage(Prefs.breakCounts) private var breakCounts: Bool = false
+
+    var rules: WorkRules {
+        WorkRules(
+            dailyHours: dailyHours,
+            mask: mask,
+            nightStartMinutes: nightStart,
+            nightEndMinutes: nightEnd,
+            paidFromMinutes: paidFrom,
+            paidToMinutes: paidTo,
+            breakMinutes: breakMinutes,
+            breakCountsAsWork: breakCounts
+        )
+    }
+}
+
+/// Convierte "minutos desde medianoche" en una fecha de hoy, para usar con DatePicker.
+func timeBinding(_ minutes: Binding<Int>) -> Binding<Date> {
+    Binding(
+        get: {
+            let value = max(0, minutes.wrappedValue)
+            return Calendar.current.date(bySettingHour: value / 60, minute: value % 60, second: 0, of: Date()) ?? Date()
+        },
+        set: { date in
+            let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+            minutes.wrappedValue = (parts.hour ?? 0) * 60 + (parts.minute ?? 0)
+        }
+    )
+}

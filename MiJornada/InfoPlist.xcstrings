@@ -1,0 +1,74 @@
+{
+  "sourceLanguage": "es",
+  "strings": {
+    "NSLocationWhenInUseUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi Jornada usa tu ubicación para guardar dónde está tu centro de trabajo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi Jornada uses your location to save where your workplace is."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi Jornada usa la teva ubicació per desar on és el teu centre de treball."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi Jornada usa a túa ubicación para gardar onde está o teu centro de traballo."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mi Jornada-k zure kokalekua erabiltzen du zure lantokia non dagoen gordetzeko."
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para fichar al llegar al trabajo, Mi Jornada necesita saber cuándo entras o sales de la zona de tu centro de trabajo, incluso con la app cerrada. La ubicación no sale de tu dispositivo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To clock you in when you arrive at work, Mi Jornada needs to know when you enter or leave your workplace area, even with the app closed. Your location never leaves your device."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per fitxar en arribar a la feina, Mi Jornada necessita saber quan entres o surts de la zona del teu centre de treball, fins i tot amb l'app tancada. La ubicació no surt del teu dispositiu."
+          }
+        },
+        "gl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para fichar ao chegar ao traballo, Mi Jornada necesita saber cando entras ou sáes da zona do teu centro de traballo, mesmo coa app pechada. A ubicación non sae do teu dispositivo."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanera iristean fitxatzeko, Mi Jornada-k jakin behar du noiz sartzen edo irteten zaren lantokiko eremutik, aplikazioa itxita badago ere. Kokalekua ez da zure gailutik ateratzen."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

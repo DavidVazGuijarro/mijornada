@@ -1,0 +1,237 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @EnvironmentObject private var pro: ProStore
+
+    @AppStorage(Prefs.dailyHours) private var dailyHours: Double = 8
+    @AppStorage(Prefs.workingMask) private var mask: Int = WorkRules.defaultMask
+    @AppStorage(Prefs.reminderInOn) private var reminderInOn = false
+    @AppStorage(Prefs.reminderInMinutes) private var reminderInMinutes = 9 * 60
+    @AppStorage(Prefs.reminderOutOn) private var reminderOutOn = false
+    @AppStorage(Prefs.reminderOutMinutes) private var reminderOutMinutes = 17 * 60
+
+    @State private var showPaywall = false
+    @State private var showShiftSetup = false
+    @AppStorage(Prefs.smartExit) private var smartExit = true
+    @AppStorage(Prefs.reportName) private var reportName = ""
+    @AppStorage(Prefs.reportCompany) private var reportCompany = ""
+    #if os(iOS)
+    @ObservedObject private var geofence = GeofenceManager.shared
+    @AppStorage(Prefs.geofenceOn) private var geofenceOn = false
+    @AppStorage(Prefs.geoRadius) private var geoRadius: Double = 150
+    @State private var locationMessage: String?
+    #endif
+    @State private var language = AppLanguage.stored
+
+    /// Lunes a domingo (valores de `Calendar.weekday`).
+    private let weekdayOrder = [2, 3, 4, 5, 6, 7, 1]
+
+    private var reminderKey: String {
+        "\(reminderInOn)-\(reminderInMinutes)-\(reminderOutOn)-\(reminderOutMinutes)-\(mask)-\(language.rawValue)"
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Turno") {
+                    Button {
+                        showShiftSetup = true
+                    } label: {
+                        Label("Configurar turno y horario", systemImage: "moon.stars")
+                    }
+                    Text("Días, horas de entrada y salida, hora de pago, descanso y horas nocturnas.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Jornada") {
+                    Stepper(value: $dailyHours, in: 1...12, step: 0.5) {
+                        LabeledContent("Horas por día", value: "\(dailyHours.formatted()) h")
+                    }
+                    ForEach(weekdayOrder, id: \.self) { weekday in
+                        Toggle(weekdayName(weekday), isOn: weekdayBinding(weekday))
+                    }
+                    Text("Marca los días en que EMPIEZAS a trabajar.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Recordatorios") {
+                    Toggle("Avisar para fichar la entrada", isOn: $reminderInOn)
+                    if reminderInOn {
+                        DatePicker("Hora de entrada", selection: timeBinding($reminderInMinutes), displayedComponents: .hourAndMinute)
+                    }
+                    Toggle("Avisar para fichar la salida", isOn: $reminderOutOn)
+                    if reminderOutOn {
+                        DatePicker("Hora de salida", selection: timeBinding($reminderOutMinutes), displayedComponents: .hourAndMinute)
+                    }
+                    Text("Los avisos se repiten los días laborables que hayas marcado.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Idioma") {
+                    Picker("Idioma de la app", selection: $language) {
+                        ForEach(AppLanguage.allCases) { option in
+                            Text(option.displayName).tag(option)
+                        }
+                    }
+                    Text("El cambio se aplica al volver a abrir la app.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section {
+                    Toggle("Avisar si sigo con la entrada abierta al acabar el turno", isOn: $smartExit)
+                } header: {
+                    Text("Aviso de fin de turno")
+                } footer: {
+                    Text("Te pregunta si has acabado cuando pasa la hora de salida de tu turno. Si dices que sí, la salida se registra a esa hora.")
+                }
+
+                #if os(iOS)
+                autoClockSection
+                #endif
+
+                Section {
+                    TextField("Tu nombre", text: $reportName)
+                    TextField("Empresa", text: $reportCompany)
+                } header: {
+                    Text("Datos del informe")
+                } footer: {
+                    Text("Salen en la cabecera del PDF para que puedas firmarlo. Se guardan solo en este dispositivo.")
+                }
+
+                Section("Mi Jornada Pro") {
+                    if pro.isPro {
+                        Label("Pro activo", systemImage: "checkmark.seal")
+                        Text("La sincronización con iCloud se activa al reiniciar la app. Necesitas iniciar sesión en iCloud en este dispositivo.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Button {
+                            showPaywall = true
+                        } label: {
+                            Label("Desbloquear Pro", systemImage: "lock.open")
+                        }
+                    }
+                    Button("Restaurar compras") {
+                        Task { await pro.restore() }
+                    }
+                }
+
+                Section("Privacidad") {
+                    Text("Tus datos se guardan en este dispositivo. No hay cuentas, anuncios ni analítica. Con Pro se sincronizan por tu iCloud, sin pasar por ningún servidor mío.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Aviso") {
+                    Text("Mi Jornada es un registro personal. Las cifras son estimaciones orientativas y no sustituyen el registro de la empresa ni el asesoramiento de un profesional.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .formStyle(.grouped)
+            .navigationTitle("Ajustes")
+            .sheet(isPresented: $showPaywall) {
+                PaywallView()
+            }
+            .sheet(isPresented: $showShiftSetup) {
+                ShiftSetupView()
+            }
+            .onChange(of: language) {
+                AppLanguage.store(language)
+            }
+            .onChange(of: reminderKey) {
+                Task {
+                    await Reminders.reschedule(
+                        inEnabled: reminderInOn,
+                        inMinutes: reminderInMinutes,
+                        outEnabled: reminderOutOn,
+                        outMinutes: reminderOutMinutes,
+                        mask: mask,
+                        outNextDay: reminderOutMinutes <= reminderInMinutes
+                    )
+                }
+            }
+            .alert("Aviso", isPresented: Binding(
+                get: { pro.errorMessage != nil },
+                set: { if !$0 { pro.errorMessage = nil } }
+            )) {
+                Button("Aceptar", role: .cancel) {}
+            } message: {
+                Text(pro.errorMessage ?? "")
+            }
+        }
+    }
+
+    private func weekdayName(_ weekday: Int) -> String {
+        Calendar.current.weekdaySymbols[weekday - 1].firstLetterUppercased
+    }
+
+    private func weekdayBinding(_ weekday: Int) -> Binding<Bool> {
+        Binding(
+            get: { mask & (1 << (weekday - 1)) != 0 },
+            set: { enabled in
+                if enabled {
+                    mask |= (1 << (weekday - 1))
+                } else {
+                    mask &= ~(1 << (weekday - 1))
+                }
+            }
+        )
+    }
+
+    #if os(iOS)
+    @ViewBuilder
+    private var autoClockSection: some View {
+        Section {
+            Toggle("Fichar al llegar al trabajo", isOn: Binding(
+                get: { geofenceOn },
+                set: { enabled in
+                    if enabled && !pro.isPro {
+                        showPaywall = true
+                        return
+                    }
+                    geofenceOn = enabled
+                    geofence.setEnabled(enabled)
+                }
+            ))
+
+            Button {
+                geofence.saveCurrentLocation { ok in
+                    locationMessage = ok
+                        ? L("Ubicación guardada como tu centro de trabajo.")
+                        : L("No se pudo obtener tu ubicación. Revisa los permisos.")
+                }
+            } label: {
+                Label("Usar mi ubicación actual como centro de trabajo", systemImage: "location")
+            }
+
+            if geofence.hasSavedLocation {
+                Stepper(value: $geoRadius, in: 100...500, step: 50) {
+                    LabeledContent("Radio de la zona", value: LF("%lld m", Int(geoRadius)))
+                }
+                .onChange(of: geoRadius) { geofence.resumeIfNeeded() }
+            }
+
+            if let locationMessage {
+                Text(locationMessage)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            if geofenceOn && !geofence.isAlways {
+                Label("Para fichar con la app cerrada, concede el permiso de ubicación Siempre en los Ajustes del sistema.", systemImage: "exclamationmark.triangle")
+                    .font(.footnote)
+                    .foregroundStyle(.orange)
+            }
+        } header: {
+            Text("Fichaje automático")
+        } footer: {
+            Text("Ficha la entrada sola al llegar, a cualquier hora. Al salir de la zona no ficha: te pregunta si has acabado. La ubicación se queda en tu dispositivo.")
+        }
+    }
+    #endif
+}

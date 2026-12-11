@@ -1,0 +1,33 @@
+{
+  "identifier" : "5C1F7A10",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740011001",
+      "localizations" : [
+        {
+          "description" : "Historial completo, exportar PDF y CSV y sincronización con iCloud.",
+          "displayName" : "Mi Jornada Pro",
+          "locale" : "es"
+        }
+      ],
+      "productID" : "es.davidvazguijarro.mijornada.pro",
+      "referenceName" : "Mi Jornada Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

@@ -1,0 +1,425 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8B80F0910C3ED8480BFF570C /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B84BE26F34F67EDD4D2236D /* AppSettings.swift */; };
+		F08FCF2FA7AB564F76F0AC73 /* Calc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BC499BA993ADBEB8F62A144 /* Calc.swift */; };
+		70098F562283C0BD01ABA27B /* CalculatorsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA42A08732FBE5704A7F0C9 /* CalculatorsView.swift */; };
+		533D3230275DF339C6971283 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B1AB4AF60D07BDD1CF7B447 /* CalendarView.swift */; };
+		ADA13123995F0408ECD50B70 /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A0844FAE632CEA102769CF0 /* Clock.swift */; };
+		37D02C26ECD7799776D50731 /* DayDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A7725C660B558BBD1ACF2A3 /* DayDetailView.swift */; };
+		E35D2BEA84BE906E6CFDF170 /* Export.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C3EFFF591E2099255764BCB /* Export.swift */; };
+		649B9ED9305D0FB28CDDACF6 /* Finiquito.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B1401E4AD9BA9CC105A077 /* Finiquito.swift */; };
+		94951B12F48E585077DB8FB6 /* Geofence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C17AB6C01E167C748B1940E /* Geofence.swift */; };
+		1FF53322D494282344CB5B88 /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A05B5343433B8C1D8DB03104 /* Intents.swift */; };
+		FCF0E8DBEDB78BE8717CD0CF /* Loc.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F79CA31F30725BD8DE7DC6 /* Loc.swift */; };
+		C8A6E46C905BD27CE9760411 /* MiJornadaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 393145891E91ED14BC8AFC6A /* MiJornadaApp.swift */; };
+		B656484D3450F0DDBA615F47 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51BF4F1920CA133BEE19094A /* Models.swift */; };
+		C6FDD6BB36004DDE9A396531 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 813F981E835385D6EB50BE93 /* Notifications.swift */; };
+		1612C5F83D4E409A8C1C32BB /* PayslipChecks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 210D84A51681DA815BECC6C8 /* PayslipChecks.swift */; };
+		0FED0E4B68234DD3FAED845B /* PayslipParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76F1B6DECF2C204DB3E3C991 /* PayslipParser.swift */; };
+		0D196E6472FD5A55B394EA62 /* PayslipTextExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81CA2E56EDDD77E4A509AB84 /* PayslipTextExtractor.swift */; };
+		B6B86D3D6AD0112E31A4F13D /* PayslipsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F8B9B1F61BDC9B3541C3764 /* PayslipsView.swift */; };
+		0B6AD2AFBF738D0FC1C9CD4A /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */; };
+		4E2829C714C7D3ECC72F718C /* ProStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 505DE49A7CA3F5F01401BF80 /* ProStore.swift */; };
+		3DE461764470A4664756E9AA /* Reminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 022BF465E7599C868105B144 /* Reminders.swift */; };
+		ACD32B237F80B91826F4EDC2 /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBA807463CEC81CCEEB29D2 /* ReportView.swift */; };
+		D1D1D6868B4F95AE6FDA138A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4728DF248B863BFECEC8587 /* RootView.swift */; };
+		E68B17310FAB84CC7CF3B7DC /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED15D341F6E0DC16964351E /* SettingsView.swift */; };
+		63A027C60BACA59704CA10DE /* ShiftSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81CC3E7EF0AF598CED6287A5 /* ShiftSetupView.swift */; };
+		72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC0E3BE7ACAE962979A069A /* TodayView.swift */; };
+		F441AEB0B7D7FB4FD21772EA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 22E35603E1CFE618F436D843 /* Assets.xcassets */; };
+		3199A8BD37B61A3AB6C069B8 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 23BDE56D043022AEEA20440E /* Localizable.xcstrings */; };
+		1F7F682E2C66C5BC401DC457 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AFEBA82805A740A9A6227D27 /* InfoPlist.xcstrings */; };
+		DE0840472B287AD8BFD83805 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = DA0169127D87AB88D4804A73 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		45952AAAEE128F67668F472F /* MiJornada.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MiJornada.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B7051E91852B38276D16D70A /* MiJornada.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = MiJornada.storekit; sourceTree = "<group>"; };
+		2B84BE26F34F67EDD4D2236D /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		5BC499BA993ADBEB8F62A144 /* Calc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Calc.swift; sourceTree = "<group>"; };
+		3FA42A08732FBE5704A7F0C9 /* CalculatorsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorsView.swift; sourceTree = "<group>"; };
+		2B1AB4AF60D07BDD1CF7B447 /* CalendarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
+		5A0844FAE632CEA102769CF0 /* Clock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clock.swift; sourceTree = "<group>"; };
+		6A7725C660B558BBD1ACF2A3 /* DayDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayDetailView.swift; sourceTree = "<group>"; };
+		9C3EFFF591E2099255764BCB /* Export.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Export.swift; sourceTree = "<group>"; };
+		E1B1401E4AD9BA9CC105A077 /* Finiquito.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Finiquito.swift; sourceTree = "<group>"; };
+		3C17AB6C01E167C748B1940E /* Geofence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geofence.swift; sourceTree = "<group>"; };
+		A05B5343433B8C1D8DB03104 /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		32F79CA31F30725BD8DE7DC6 /* Loc.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Loc.swift; sourceTree = "<group>"; };
+		393145891E91ED14BC8AFC6A /* MiJornadaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiJornadaApp.swift; sourceTree = "<group>"; };
+		51BF4F1920CA133BEE19094A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		813F981E835385D6EB50BE93 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		210D84A51681DA815BECC6C8 /* PayslipChecks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayslipChecks.swift; sourceTree = "<group>"; };
+		76F1B6DECF2C204DB3E3C991 /* PayslipParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayslipParser.swift; sourceTree = "<group>"; };
+		81CA2E56EDDD77E4A509AB84 /* PayslipTextExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayslipTextExtractor.swift; sourceTree = "<group>"; };
+		9F8B9B1F61BDC9B3541C3764 /* PayslipsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PayslipsView.swift; sourceTree = "<group>"; };
+		82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		505DE49A7CA3F5F01401BF80 /* ProStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProStore.swift; sourceTree = "<group>"; };
+		022BF465E7599C868105B144 /* Reminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Reminders.swift; sourceTree = "<group>"; };
+		EEBA807463CEC81CCEEB29D2 /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
+		B4728DF248B863BFECEC8587 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		5ED15D341F6E0DC16964351E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		81CC3E7EF0AF598CED6287A5 /* ShiftSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiftSetupView.swift; sourceTree = "<group>"; };
+		2BC0E3BE7ACAE962979A069A /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		22E35603E1CFE618F436D843 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		23BDE56D043022AEEA20440E /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AFEBA82805A740A9A6227D27 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		DA0169127D87AB88D4804A73 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0A0B2A1619A940DA9EAE7B40 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FBEC8319D798DAF180BB528D /* MiJornada-Debug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiJornada-Debug.entitlements; sourceTree = "<group>"; };
+		1F22B81D9DC68D55A09D2A07 /* MiJornada-macOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiJornada-macOS.entitlements; sourceTree = "<group>"; };
+		9BD3397740066D2F6DAD71F9 /* MiJornada-iOS.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MiJornada-iOS.entitlements; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4F807545BF96D76BA83CE65C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F3C038E5297A8696C08FFD10 = {
+			isa = PBXGroup;
+			children = (
+				24C99772635FFE9149752A59 /* MiJornada */,
+				B7051E91852B38276D16D70A /* MiJornada.storekit */,
+				37FFB0E1C21189FCE89FC3B2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		24C99772635FFE9149752A59 /* MiJornada */ = {
+			isa = PBXGroup;
+			children = (
+				2B84BE26F34F67EDD4D2236D /* AppSettings.swift */,
+				5BC499BA993ADBEB8F62A144 /* Calc.swift */,
+				3FA42A08732FBE5704A7F0C9 /* CalculatorsView.swift */,
+				2B1AB4AF60D07BDD1CF7B447 /* CalendarView.swift */,
+				5A0844FAE632CEA102769CF0 /* Clock.swift */,
+				6A7725C660B558BBD1ACF2A3 /* DayDetailView.swift */,
+				9C3EFFF591E2099255764BCB /* Export.swift */,
+				E1B1401E4AD9BA9CC105A077 /* Finiquito.swift */,
+				3C17AB6C01E167C748B1940E /* Geofence.swift */,
+				A05B5343433B8C1D8DB03104 /* Intents.swift */,
+				32F79CA31F30725BD8DE7DC6 /* Loc.swift */,
+				393145891E91ED14BC8AFC6A /* MiJornadaApp.swift */,
+				51BF4F1920CA133BEE19094A /* Models.swift */,
+				813F981E835385D6EB50BE93 /* Notifications.swift */,
+				210D84A51681DA815BECC6C8 /* PayslipChecks.swift */,
+				76F1B6DECF2C204DB3E3C991 /* PayslipParser.swift */,
+				81CA2E56EDDD77E4A509AB84 /* PayslipTextExtractor.swift */,
+				9F8B9B1F61BDC9B3541C3764 /* PayslipsView.swift */,
+				82FF2B965613A20BFEDCC4F5 /* PaywallView.swift */,
+				505DE49A7CA3F5F01401BF80 /* ProStore.swift */,
+				022BF465E7599C868105B144 /* Reminders.swift */,
+				EEBA807463CEC81CCEEB29D2 /* ReportView.swift */,
+				B4728DF248B863BFECEC8587 /* RootView.swift */,
+				5ED15D341F6E0DC16964351E /* SettingsView.swift */,
+				81CC3E7EF0AF598CED6287A5 /* ShiftSetupView.swift */,
+				2BC0E3BE7ACAE962979A069A /* TodayView.swift */,
+				22E35603E1CFE618F436D843 /* Assets.xcassets */,
+				23BDE56D043022AEEA20440E /* Localizable.xcstrings */,
+				AFEBA82805A740A9A6227D27 /* InfoPlist.xcstrings */,
+				DA0169127D87AB88D4804A73 /* PrivacyInfo.xcprivacy */,
+				0A0B2A1619A940DA9EAE7B40 /* Info.plist */,
+				FBEC8319D798DAF180BB528D /* MiJornada-Debug.entitlements */,
+				1F22B81D9DC68D55A09D2A07 /* MiJornada-macOS.entitlements */,
+				9BD3397740066D2F6DAD71F9 /* MiJornada-iOS.entitlements */,
+			);
+			path = MiJornada;
+			sourceTree = "<group>";
+		};
+		37FFB0E1C21189FCE89FC3B2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				45952AAAEE128F67668F472F /* MiJornada.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		36FDD2C13BFD59B5FAE094A2 /* MiJornada */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 66576C862334258D0F7EDCA2 /* Build configuration list for PBXNativeTarget "MiJornada" */;
+			buildPhases = (
+				E286DF1DC42B2900F9F32A1D /* Sources */,
+				4F807545BF96D76BA83CE65C /* Frameworks */,
+				381D30C349B031EE7ADD22A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MiJornada;
+			productName = MiJornada;
+			productReference = 45952AAAEE128F67668F472F /* MiJornada.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D3C5EADFB4035283873D5885 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					36FDD2C13BFD59B5FAE094A2 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 594326E6F3E689F81D6ABD19 /* Build configuration list for PBXProject "MiJornada" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = es;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				es,
+				en,
+				ca,
+				gl,
+				eu,
+				Base,
+			);
+			mainGroup = F3C038E5297A8696C08FFD10;
+			productRefGroup = 37FFB0E1C21189FCE89FC3B2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				36FDD2C13BFD59B5FAE094A2 /* MiJornada */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		381D30C349B031EE7ADD22A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F441AEB0B7D7FB4FD21772EA /* Assets.xcassets in Resources */,
+				3199A8BD37B61A3AB6C069B8 /* Localizable.xcstrings in Resources */,
+				1F7F682E2C66C5BC401DC457 /* InfoPlist.xcstrings in Resources */,
+				DE0840472B287AD8BFD83805 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E286DF1DC42B2900F9F32A1D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8B80F0910C3ED8480BFF570C /* AppSettings.swift in Sources */,
+				F08FCF2FA7AB564F76F0AC73 /* Calc.swift in Sources */,
+				70098F562283C0BD01ABA27B /* CalculatorsView.swift in Sources */,
+				533D3230275DF339C6971283 /* CalendarView.swift in Sources */,
+				ADA13123995F0408ECD50B70 /* Clock.swift in Sources */,
+				37D02C26ECD7799776D50731 /* DayDetailView.swift in Sources */,
+				E35D2BEA84BE906E6CFDF170 /* Export.swift in Sources */,
+				649B9ED9305D0FB28CDDACF6 /* Finiquito.swift in Sources */,
+				94951B12F48E585077DB8FB6 /* Geofence.swift in Sources */,
+				1FF53322D494282344CB5B88 /* Intents.swift in Sources */,
+				FCF0E8DBEDB78BE8717CD0CF /* Loc.swift in Sources */,
+				C8A6E46C905BD27CE9760411 /* MiJornadaApp.swift in Sources */,
+				B656484D3450F0DDBA615F47 /* Models.swift in Sources */,
+				C6FDD6BB36004DDE9A396531 /* Notifications.swift in Sources */,
+				1612C5F83D4E409A8C1C32BB /* PayslipChecks.swift in Sources */,
+				0FED0E4B68234DD3FAED845B /* PayslipParser.swift in Sources */,
+				0D196E6472FD5A55B394EA62 /* PayslipTextExtractor.swift in Sources */,
+				B6B86D3D6AD0112E31A4F13D /* PayslipsView.swift in Sources */,
+				0B6AD2AFBF738D0FC1C9CD4A /* PaywallView.swift in Sources */,
+				4E2829C714C7D3ECC72F718C /* ProStore.swift in Sources */,
+				3DE461764470A4664756E9AA /* Reminders.swift in Sources */,
+				ACD32B237F80B91826F4EDC2 /* ReportView.swift in Sources */,
+				D1D1D6868B4F95AE6FDA138A /* RootView.swift in Sources */,
+				E68B17310FAB84CC7CF3B7DC /* SettingsView.swift in Sources */,
+				63A027C60BACA59704CA10DE /* ShiftSetupView.swift in Sources */,
+				72A0AC854ED169A14C420DA0 /* TodayView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A754C3E36B3309BD4A596D34 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SWIFT_VERSION = 5.0;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		0F2689CC2F1F0D154074217C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SWIFT_VERSION = 5.0;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		BADCFAAE0336061EEA999A64 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MiJornada/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mi Jornada";
+				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.productivity;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = es.davidvazguijarro.mijornada;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_ENTITLEMENTS = MiJornada/MiJornada-Debug.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+			};
+			name = Debug;
+		};
+		A01792CDB4A8B026971E2778 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MiJornada/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Mi Jornada";
+				INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.productivity;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = es.davidvazguijarro.mijornada;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_ENTITLEMENTS = MiJornada/MiJornada-macOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]" = MiJornada/MiJornada-iOS.entitlements;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = MiJornada/MiJornada-iOS.entitlements;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		594326E6F3E689F81D6ABD19 /* Build configuration list for PBXProject "MiJornada" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A754C3E36B3309BD4A596D34 /* Debug */,
+				0F2689CC2F1F0D154074217C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		66576C862334258D0F7EDCA2 /* Build configuration list for PBXNativeTarget "MiJornada" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BADCFAAE0336061EEA999A64 /* Debug */,
+				A01792CDB4A8B026971E2778 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D3C5EADFB4035283873D5885 /* Project object */;
+}
