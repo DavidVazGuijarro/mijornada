@@ -40,6 +40,25 @@ struct ShiftClocks: Equatable {
 }
 
 /// Tras acabar una jornada no se puede iniciar otra hasta la siguiente hora de inicio configurada.
+/// Aviso al iniciar jornada a mano fuera de horario: antes de la hora de inicio o en un día que no se trabaja.
+enum EarlyStart: Equatable {
+    case beforeStart(Date)
+    case nonWorkingDay
+    case markedDay(DayKind)
+
+    /// `startMinutes`: hora de inicio configurada (nil si no hay). `mark`: tipo de día marcado hoy.
+    static func check(now: Date, startMinutes: Int?, rules: WorkRules, mark: DayKind?, calendar: Calendar = .current) -> EarlyStart? {
+        if let mark, mark != .extra { return .markedDay(mark) }
+        let today = calendar.startOfDay(for: now)
+        if mark == nil, !rules.isWorkingWeekday(calendar.component(.weekday, from: now)) { return .nonWorkingDay }
+        if let minutes = startMinutes, minutes >= 0,
+           let start = calendar.date(byAdding: .minute, value: minutes, to: today), now < start {
+            return .beforeStart(start)
+        }
+        return nil
+    }
+}
+
 enum StartLock {
     /// Primera hora de inicio (`minutes` desde medianoche) posterior al fin del último turno.
     static func nextStart(after end: Date, minutes: Int, calendar: Calendar = .current) -> Date? {

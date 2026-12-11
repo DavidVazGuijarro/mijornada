@@ -213,3 +213,44 @@ final class ExtraDayTests: XCTestCase {
         XCTAssertEqual(days.first { $0.mark == .extra }?.expected, 0)
     }
 }
+
+final class EarlyStartTests: XCTestCase {
+    private var calendar: Calendar = {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Madrid")!
+        return calendar
+    }()
+
+    private var rules: WorkRules {
+        // Domingo a jueves (bit 0 = domingo): viernes y sábado no se trabajan.
+        WorkRules(
+            dailyHours: 8, mask: 0b0011111,
+            nightStartMinutes: 22 * 60, nightEndMinutes: 6 * 60,
+            paidFromMinutes: -1, paidToMinutes: -1,
+            breakMinutes: 0, breakCountsAsWork: false
+        )
+    }
+
+    private func date(_ d: Int, _ h: Int, _ m: Int = 0) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: d, hour: h, minute: m))!
+    }
+
+    func testBeforeStartAsksReason() {
+        // Jueves 10 de diciembre a las 12:00; el turno empieza a las 19:40.
+        let result = EarlyStart.check(now: date(10, 12), startMinutes: 19 * 60 + 40, rules: rules, mark: nil, calendar: calendar)
+        XCTAssertEqual(result, .beforeStart(date(10, 19, 40)))
+    }
+
+    func testAfterStartDoesNotAsk() {
+        XCTAssertNil(EarlyStart.check(now: date(10, 20, 5), startMinutes: 19 * 60 + 40, rules: rules, mark: nil, calendar: calendar))
+    }
+
+    func testNoStartConfiguredDoesNotAsk() {
+        XCTAssertNil(EarlyStart.check(now: date(10, 12), startMinutes: nil, rules: rules, mark: nil, calendar: calendar))
+    }
+
+    func testMarkedDayAsks() {
+        XCTAssertEqual(EarlyStart.check(now: date(10, 22), startMinutes: 19 * 60, rules: rules, mark: .holiday, calendar: calendar), .markedDay(.holiday))
+        XCTAssertNil(EarlyStart.check(now: date(10, 22), startMinutes: 19 * 60, rules: rules, mark: .extra, calendar: calendar))
+    }
+}

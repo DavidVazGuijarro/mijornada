@@ -36,6 +36,7 @@ enum Prefs {
     static let autoStartDismissed = "autoStartDismissed"
     /// Listas de motivos editables (incidencias rápidas y salidas tardías de base).
     static let incidentPresets = "incidentPresets"
+    static let earlyStartPresets = "earlyStartPresets"
     static let departurePresets = "departurePresets"
     /// Estado de la zona de trabajo la última vez que se comprobó: 1 = dentro, 0 = fuera (sin valor = desconocido).
     static let zoneState = "zoneState"

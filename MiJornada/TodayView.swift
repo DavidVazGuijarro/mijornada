@@ -57,6 +57,7 @@ private struct TodayContent: View {
 
     @Query private var recentEntries: [TimeEntry]
     @Query private var marks: [DayMark]
+    @State private var earlyStart: EarlyStart?
     @Query(filter: #Predicate<TimeEntry> { $0.end == nil }, sort: \TimeEntry.start)
     private var openEntries: [TimeEntry]
 
@@ -138,6 +139,9 @@ private struct TodayContent: View {
             }
             .sheet(isPresented: $showIncidentComposer) {
                 IncidentComposer()
+            }
+            .sheet(item: $earlyStart) { early in
+                EarlyStartSheet(early: early)
             }
             .sheet(item: $target) { item in
                 RecordEditorSheet(target: item)
@@ -704,6 +708,19 @@ private struct TodayContent: View {
 
     @MainActor
     private func toggle() {
+        if !isWorking {
+            let defaults = UserDefaults.standard
+            var minutes = defaults.object(forKey: Prefs.shiftStart) as? Int
+            if (minutes ?? -1) < 0, defaults.bool(forKey: Prefs.reminderInOn) {
+                minutes = defaults.object(forKey: Prefs.reminderInMinutes) as? Int
+            }
+            let today = Calendar.current.startOfDay(for: Date())
+            let todayMark = marks.first { Calendar.current.startOfDay(for: $0.day) == today }?.kind
+            if let early = EarlyStart.check(now: Date(), startMinutes: minutes, rules: rules, mark: todayMark) {
+                earlyStart = early
+                return
+            }
+        }
         ClockService.toggle(context)
     }
 }
@@ -791,5 +808,72 @@ struct LateReasonCard: View {
         event.note = value
         event.askReason = false
         try? context.save()
+    }
+}
+
+
+extension EarlyStart: Identifiable {
+    var id: String {
+        switch self {
+        case .beforeStart(let date): return "before-\(date.timeIntervalSinceReferenceDate)"
+        case .nonWorkingDay: return "non-working"
+        case .markedDay(let kind): return "marked-\(kind.rawValue)"
+        }
+    }
+}
+
+/// Pregunta el motivo cuando se inicia la jornada antes de la hora de inicio o en un día sin trabajo.
+struct EarlyStartSheet: View {
+    let early: EarlyStart
+    @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
+    @State private var reason = ""
+
+    private var message: String {
+        switch early {
+        case .beforeStart(let date):
+            return LF("Todavía no es tu hora de inicio (%@).", date.formatted(date: .omitted, time: .shortened))
+        case .nonWorkingDay:
+            return L("Hoy no es un día de trabajo en tu horario.")
+        case .markedDay(let kind):
+            return LF("Hoy está marcado como: %@.", kind.title)
+        }
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    Label(message, systemImage: "clock.badge.exclamationmark")
+                    Text("¿Por qué quieres iniciar la jornada ahora? Se guardará como nota del fichaje.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                }
+                Section("Motivo") {
+                    ReasonChips(options: Presets.list(.earlyStart)) { reason = $0 }
+                    TextField("Motivo", text: $reason, axis: .vertical)
+                }
+            }
+            .formStyle(.grouped)
+            .navigationTitle("Iniciar antes de hora")
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Iniciar jornada") {
+                        if let entry = ClockService.clockIn(context) {
+                            entry.note = reason.trimmingCharacters(in: .whitespacesAndNewlines)
+                            try? context.save()
+                        }
+                        dismiss()
+                    }
+                    .disabled(reason.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancelar") { dismiss() }
+                }
+            }
+        }
+        #if os(macOS)
+        .frame(minWidth: 420, minHeight: 360)
+        #endif
     }
 }

@@ -14,6 +14,11 @@ struct PresetsView: View {
                 footer: "Se ofrecen cuando sales de base más tarde de lo previsto. En la notificación salen los tres primeros.",
                 kind: .departure
             )
+            PresetList(
+                title: "Motivos para empezar antes",
+                footer: "Se ofrecen cuando pulsas Iniciar jornada antes de tu hora de inicio o en un día que no trabajas.",
+                kind: .earlyStart
+            )
         }
         .formStyle(.grouped)
         .navigationTitle("Motivos")
